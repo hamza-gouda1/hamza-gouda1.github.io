@@ -93,6 +93,7 @@ export const FLAGSHIP_SYSTEMS = [
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/espial" },
       { label: "crates.io (espial)", url: "https://crates.io/crates/espial" },
+      { label: "Glama MCP", url: "https://glama.ai/mcp/servers/hamza-gouda1/espial" },
       { label: "Release v0.3.1", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.3.1" },
       { label: "Agent API Docs", url: "https://github.com/hamza-gouda1/espial/blob/main/docs/AGENT_API.md" }
     ]
@@ -170,6 +171,7 @@ export const FLAGSHIP_SYSTEMS = [
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
       { label: "PyPI (asusius)", url: "https://pypi.org/project/asusius/" },
+      { label: "Glama MCP", url: "https://glama.ai/mcp/servers/hamza-gouda1/asusius" },
       { label: "Release v0.3.3", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.3" },
       { label: "Quickstart", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" }
     ]
