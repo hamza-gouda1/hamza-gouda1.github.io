@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="gaze-title gaze-desc">
+  <title id="gaze-title">gaze-turbo v0.6.1-turbo.1 FX608JHR Live Benchmarks</title>
+  <desc id="gaze-desc">Live post-v0.6.1 FX608JHR benchmarks showing PAM unlock p50 latency reduced from 537.3 ms stock to 415.5 ms default and 325.0 ms single-frame, plus daemon VSZ reduced from 839.4 MiB to 263.3 MiB, with 5 upstream PRs merged and 23 of 23 gaze doctor checks passing.</desc>
+  <defs>
+    <linearGradient id="gazeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190c11"/>
+      <stop offset="100%" stop-color="#0f070a"/>
+    </linearGradient>
+    <linearGradient id="gazeWine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d2137"/>
+      <stop offset="100%" stop-color="#9e3252"/>
+    </linearGradient>
+    <linearGradient id="gazeGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9935b"/>
+      <stop offset="100%" stop-color="#edd0a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gazeBg)"/>
+
+  <text x="60" y="62" fill="#e6c191" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" letter-spacing="1.4">RUST · V4L2 · ONNX · V0.6.1-TURBO.1 (FX608JHR)</text>
+  <text x="60" y="96" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">IR Face Unlock Latency &amp; Daemon Footprint</text>
+
+  <!-- Left panel: Latency -->
+  <rect x="60" y="128" width="330" height="270" rx="14" fill="#1e1015" stroke="#47232f" stroke-width="1"/>
+  <text x="84" y="162" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">PAM Unlock p50 Latency</text>
+
+  <text x="84" y="200" fill="#c9b3ba" font-family="system-ui, -apple-system, sans-serif" font-size="13">Stock GunduLabs/gaze v0.6.1</text>
+  <rect x="84" y="210" width="215" height="24" rx="6" fill="url(#gazeWine)"/>
+  <text x="308" y="227" fill="#e089a1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">537.3 ms</text>
+
+  <text x="84" y="264" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="13">gaze-turbo default PAM</text>
+  <rect x="84" y="274" width="166" height="24" rx="6" fill="#b84a69"/>
+  <text x="259" y="291" fill="#f7eef1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">415.5 ms</text>
+
+  <text x="84" y="328" fill="#edd0a8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">gaze-turbo single-frame</text>
+  <rect x="84" y="338" width="130" height="24" rx="6" fill="url(#gazeGold)"/>
+  <text x="223" y="355" fill="#edd0a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">325.0 ms</text>
+
+  <!-- Right panel: Daemon VSZ -->
+  <rect x="410" y="128" width="330" height="270" rx="14" fill="#1e1015" stroke="#47232f" stroke-width="1"/>
+  <text x="434" y="162" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Daemon Memory (VSZ)</text>
+
+  <text x="434" y="206" fill="#c9b3ba" font-family="system-ui, -apple-system, sans-serif" font-size="13">Stock v0.6.1 Daemon VSZ</text>
+  <rect x="434" y="218" width="218" height="26" rx="6" fill="url(#gazeWine)"/>
+  <text x="660" y="236" fill="#e089a1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">839.4 MiB</text>
+
+  <text x="434" y="278" fill="#edd0a8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">gaze-turbo Daemon VSZ (-68.6%)</text>
+  <rect x="434" y="290" width="68" height="26" rx="6" fill="url(#gazeGold)"/>
+  <text x="512" y="308" fill="#edd0a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">263.3 MiB</text>
+
+  <text x="434" y="355" fill="#c9b3ba" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Zero-copy IR · Shared ONNX pool</text>
+
+  <!-- Bottom pills -->
+  <rect x="60" y="422" width="220" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="78" y="449" fill="#edd0a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">5 Upstream PRs Merged</text>
+
+  <rect x="296" y="422" width="218" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="314" y="449" fill="#f7eef1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">#1099–#1102 · #1119</text>
+
+  <rect x="530" y="422" width="210" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="548" y="449" fill="#f7eef1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">23/23 gaze doctor pass</text>
+</svg>

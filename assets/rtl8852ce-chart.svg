@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="rtl-title rtl-desc">
+  <title id="rtl-title">rtl8852ce-bt-coex v2.0.0 A2DP Delivery Benchmark</title>
+  <desc id="rtl-desc">Comparison of A2DP audio delivery under 25 Mbit/s Wi-Fi load: stock rtw89 delivers 0 to 27 percent with 35 of 35 SET_CX_POLICY firmware refusals, while patched v2.0.0 delivers 98 to 100 percent with zero stalls on 2.4 GHz 40 MHz and 5 GHz.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190c11"/>
+      <stop offset="100%" stop-color="#0f070a"/>
+    </linearGradient>
+    <linearGradient id="wineGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c223d"/>
+      <stop offset="100%" stop-color="#b83b5e"/>
+    </linearGradient>
+    <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9935b"/>
+      <stop offset="100%" stop-color="#edd0a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  <g opacity="0.18" stroke="#8c4c60" stroke-width="1">
+    <line x1="60" y1="150" x2="740" y2="150"/>
+    <line x1="60" y1="220" x2="740" y2="220"/>
+    <line x1="60" y1="290" x2="740" y2="290"/>
+    <line x1="60" y1="360" x2="740" y2="360"/>
+  </g>
+
+  <text x="60" y="62" fill="#e6c191" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600" letter-spacing="1.4">LINUX KERNEL · RTW89 COEXISTENCE · V2.0.0</text>
+  <text x="60" y="96" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">A2DP Delivery Under 25 Mbit/s Wi-Fi Load</text>
+
+  <!-- Stock bar -->
+  <text x="60" y="168" fill="#c9b3ba" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Stock rtw89 (35/35 SET_CX_POLICY refusals)</text>
+  <rect x="60" y="182" width="540" height="32" rx="8" fill="#251319" stroke="#47232f" stroke-width="1"/>
+  <rect x="60" y="182" width="146" height="32" rx="8" fill="url(#wineGlow)"/>
+  <text x="618" y="203" fill="#e089a1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">0–27%</text>
+
+  <!-- Patched 2.4 GHz 40 MHz -->
+  <text x="60" y="254" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Patched v2.0.0 · 2.4 GHz (40 MHz) + BT A2DP</text>
+  <rect x="60" y="268" width="540" height="32" rx="8" fill="#251319" stroke="#47232f" stroke-width="1"/>
+  <rect x="60" y="268" width="532" height="32" rx="8" fill="url(#goldBar)"/>
+  <text x="618" y="289" fill="#edd0a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">98–100%</text>
+
+  <!-- Patched 5 GHz -->
+  <text x="60" y="340" fill="#f7eef1" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Patched v2.0.0 · 5 GHz + BT A2DP (0 stalls)</text>
+  <rect x="60" y="354" width="540" height="32" rx="8" fill="#251319" stroke="#47232f" stroke-width="1"/>
+  <rect x="60" y="354" width="540" height="32" rx="8" fill="url(#goldBar)"/>
+  <text x="618" y="375" fill="#edd0a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">100%</text>
+
+  <!-- Bottom pills -->
+  <rect x="60" y="422" width="215" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="78" y="449" fill="#f7eef1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">Patches 0001–0007 · RFC</text>
+
+  <rect x="292" y="422" width="215" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="310" y="449" fill="#f7eef1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">checkpatch --strict clean</text>
+
+  <rect x="524" y="422" width="216" height="44" rx="10" fill="#241319" stroke="#5b2839" stroke-width="1"/>
+  <text x="542" y="449" fill="#e6c191" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">DKMS v2.0.0 · v7.3+ check</text>
+</svg>
