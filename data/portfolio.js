@@ -24,7 +24,7 @@ export const FLAGSHIP_SYSTEMS = [
   {
     slug: "bordeaux-gnome",
     title: "Bordeaux GNOME & Atelier Studio",
-    version: "v0.4.2",
+    version: "v0.4.3",
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
     summary:
       "End-to-end GNOME 46–49 design system from top bar to GRUB, Plymouth, and GDM with zero-FBO GLSL liquid shaders (0 fps idle) and native Rust Studio tooling.",
@@ -39,23 +39,23 @@ export const FLAGSHIP_SYSTEMS = [
     },
     metrics: [
       { label: "Idle Frame Cost", value: "0 fps idle" },
-      { label: "Studio Binary", value: "795 KiB" },
-      { label: "CLI Binary", value: "865 KiB" },
+      { label: "Studio Binary", value: "777 KiB" },
+      { label: "CLI Binary", value: "846 KiB" },
       { label: "WCAG 2.1 Audit", value: "378/378 pairs" },
-      { label: "Verification", value: "31/31 checks" },
+      { label: "Verification", value: "31/31 checks · 38/38 trace" },
       { label: "Packaging", value: "Nix / Arch / Deb / RPM / Flatpak" }
     ],
     highlights: [
       "Direct-stage zero-FBO GLSL liquid notches, metaball pours, and radial SDF icon aura at 0 fps idle.",
-      "Native Rust GTK4/Libadwaita Studio control center (795 KiB) paired with a 865 KiB CLI.",
-      "378/378 WCAG 2.1 contrast pairs verified alongside a 31/31 automated check suite.",
+      "Native Rust GTK4/Libadwaita Studio control center (777 KiB) paired with an 846 KiB CLI.",
+      "378/378 WCAG 2.1 contrast pairs, 38/38 headless GNOME Shell 46 liquid-motion frame-trace QA checks (0 slow frames, 0 premature close resets), and 31/31 automated repo checks (563 GJS, 35 Python, 12 Rust).",
       "Multi-distro packaging across Nix, Arch, Deb, RPM, and Flatpak plus GRUB, Plymouth, and GDM theming with verified rollback."
     ],
     architecture:
       "Separates declarative Bordeaux color tokens and WCAG pair verification from direct-stage Clutter/Cogl shader uniforms, ensuring zero offscreen FBO allocations during steady-state desktop sessions while keeping bootloader and display-manager mutations transactionally reversible.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
-      { label: "Release v0.4.2", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.2" }
+      { label: "Release v0.4.3", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.3" }
     ]
   },
   {
