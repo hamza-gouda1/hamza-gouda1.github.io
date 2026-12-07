@@ -92,6 +92,7 @@ export const FLAGSHIP_SYSTEMS = [
       "Three-layer Rust workspace isolates credential/session adapters, burn-rate forecasting, and a read-only stdio MCP surface. The GNOME Shell indicator subscribes via D-Bus/file signals with zero background timer polling.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/espial" },
+      { label: "crates.io (espial)", url: "https://crates.io/crates/espial" },
       { label: "Release v0.3.1", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.3.1" },
       { label: "Agent API Docs", url: "https://github.com/hamza-gouda1/espial/blob/main/docs/AGENT_API.md" }
     ]
@@ -137,7 +138,7 @@ export const FLAGSHIP_SYSTEMS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v0.3.2",
+    version: "v0.3.3",
     eyebrow: "ASUS TUF & ROG Hardware Control · GTK4 + MCP",
     summary:
       "Complete ASUS TUF & ROG Linux control suite with GTK4/Libadwaita dashboard, CLI diagnostics, GNOME Quick Settings, MCP server, D3cold-safe telemetry, and 1,116 automated tests.",
@@ -168,7 +169,7 @@ export const FLAGSHIP_SYSTEMS = [
       "Routes sysfs and asus-wmi mutations through a bounded polkit helper while querying GPU/PCI power states safely without triggering unwanted D3cold wakeups on hybrid Optimus laptops.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Release v0.3.2", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.2" },
+      { label: "Release v0.3.3", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.3" },
       { label: "Quickstart", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" }
     ]
   },
