@@ -169,6 +169,7 @@ export const FLAGSHIP_SYSTEMS = [
       "Routes sysfs and asus-wmi mutations through a bounded polkit helper while querying GPU/PCI power states safely without triggering unwanted D3cold wakeups on hybrid Optimus laptops.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
+      { label: "PyPI (asusius)", url: "https://pypi.org/project/asusius/" },
       { label: "Release v0.3.3", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.3" },
       { label: "Quickstart", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" }
     ]
