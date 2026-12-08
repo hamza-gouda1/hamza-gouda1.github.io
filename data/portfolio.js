@@ -139,10 +139,10 @@ export const FLAGSHIP_SYSTEMS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v0.3.3",
+    version: "v0.3.4",
     eyebrow: "ASUS TUF & ROG Hardware Control · GTK4 + MCP",
     summary:
-      "Complete ASUS TUF & ROG Linux control suite with GTK4/Libadwaita dashboard, CLI diagnostics, GNOME Quick Settings, MCP server, D3cold-safe telemetry, and 1,116 automated tests.",
+      "Complete ASUS TUF & ROG Linux control suite with GTK4/Libadwaita dashboard, CLI diagnostics, GNOME Quick Settings, MCP server, D3cold-safe telemetry, and 1,121 automated tests.",
     categories: ["linux-desktop", "ai-mcp", "kernel-hardware"],
     stack: ["Python", "GTK 4", "Libadwaita", "polkit", "GNOME Quick Settings", "MCP"],
     media: {
@@ -153,7 +153,7 @@ export const FLAGSHIP_SYSTEMS = [
       alt: "Asusius GTK4 dashboard displaying live CPU, memory, NVIDIA RTX 5050, and Intel UHD telemetry graphs with balanced power and 90 percent charge limit pills"
     },
     metrics: [
-      { label: "Test Suite", value: "1,116 tests" },
+      { label: "Test Suite", value: "1,121 tests" },
       { label: "Power Safety", value: "D3cold-safe" },
       { label: "Privilege Boundary", value: "polkit bounds" },
       { label: "Diagnostics", value: "asusius doctor" },
@@ -164,7 +164,7 @@ export const FLAGSHIP_SYSTEMS = [
       "Unified hardware control across GTK4/Libadwaita GUI, CLI with asusius doctor, GNOME Quick Settings, and MCP server.",
       "D3cold-safe discrete GPU telemetry that avoids waking suspended NVIDIA/PCIe devices during idle polling.",
       "Strict polkit action bounds enforcement for fan curves, thermal profiles, and battery charge limits.",
-      "Backed by 1,116 automated tests and SLSA-attested source releases."
+      "Backed by 1,121 automated tests and SLSA-attested source releases."
     ],
     architecture:
       "Routes sysfs and asus-wmi mutations through a bounded polkit helper while querying GPU/PCI power states safely without triggering unwanted D3cold wakeups on hybrid Optimus laptops.",
@@ -172,7 +172,7 @@ export const FLAGSHIP_SYSTEMS = [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
       { label: "PyPI (asusius)", url: "https://pypi.org/project/asusius/" },
       { label: "Glama MCP", url: "https://glama.ai/mcp/servers/hamza-gouda1/asusius" },
-      { label: "Release v0.3.3", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.3" },
+      { label: "Release v0.3.4", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.3.4" },
       { label: "Quickstart", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" }
     ]
   },
