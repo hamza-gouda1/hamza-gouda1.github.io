@@ -332,17 +332,17 @@ export const CASE_STUDIES = [
     title: "Fabrika",
     domain: "B2B Commerce · Arabic RTL Platform",
     summary:
-      "Arabic RTL B2B wholesale car-care catalog and lead capture system built on Node 22, Express 5, and SQLite with privacy/retention workflows, automated daily backups, and 207 tests.",
-    stack: ["Node 22", "Express 5", "SQLite", "Arabic RTL", "Automated Backups"],
-    outcome: "207 automated tests passing with zero-downtime SQLite backup rotation",
+      "Arabic RTL B2B wholesale car-care catalog and lead capture system built on Node 22, Express 5, and SQLite with signed cookie/CSRF admin product & contact CRUD, privacy/retention workflows, 0600 WAL backups, and 91 behavioral tests plus Playwright Chromium E2E.",
+    stack: ["Node 22", "Express 5", "SQLite", "Playwright E2E", "Arabic RTL"],
+    outcome: "91 behavioral HTTP/SQLite tests + Playwright Chromium E2E in CI with zero-downtime SQLite backups",
     problem:
-      "B2B wholesale distributors needed a fast Arabic-first catalog and lead pipeline without heavy cloud infrastructure or fragile manual data handling.",
+      "B2B wholesale distributors needed a fast Arabic-first catalog, self-service product/WhatsApp admin management, and a reliable lead pipeline without heavy cloud infrastructure.",
     solution:
-      "Engineered a lean Node 22 + Express 5 + SQLite server with full RTL layout semantics, scheduled data-retention pruning, encrypted/rotated daily SQLite snapshots, and an end-to-end 207-test suite.",
+      "Engineered a lean Node 22 + Express 5 + SQLite SSR server with persistent additive v4 migrations, signed HttpOnly cookie + CSRF admin CRUD, proxy-safe IP extraction, 0600 online WAL backups, and Playwright Chromium E2E verification.",
     highlights: [
-      "207 automated unit and integration tests covering catalog, leads, and retention policies.",
-      "Zero-external-DB operational simplicity via WAL-mode SQLite and automated daily backups.",
-      "Native Arabic RTL UX with strict privacy and data-retention controls."
+      "91 behavioral HTTP/SQLite integration tests plus real headless Chromium Playwright E2E across desktop and mobile RTL.",
+      "Zero-external-DB operational simplicity via WAL-mode SQLite, additive migrations, and 0600 online backup rotation.",
+      "Hardened Arabic RTL admin UI for persistent product CRUD, magic-byte image uploads, and 3-channel WhatsApp/phone routing."
     ]
   }
 ];
