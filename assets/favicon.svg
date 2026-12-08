@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="wineBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3b101e"/>
-      <stop offset="55%" stop-color="#1f0a11"/>
-      <stop offset="100%" stop-color="#110609"/>
-    </linearGradient>
-    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f2d6b3"/>
-      <stop offset="100%" stop-color="#c9935b"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#wineBg)" stroke="#7c2740" stroke-width="2"/>
-  <path d="M16 19v26M16 32h13M29 19v26" fill="none" stroke="url(#goldStroke)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M48 24.5a9.5 9.5 0 1 0 1 13.5v-5.5h-7.5" fill="none" stroke="#f7eef1" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="14" fill="#070506"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="#F4DBA8" stroke-opacity="0.38" stroke-width="1.2"/>
+  <path d="M16 19v26M30 19v26M16 32h14" fill="none" stroke="#FFFBF7" stroke-width="2.6" stroke-linecap="square"/>
+  <path d="M48 24.5a9.2 9.2 0 1 0 0 15V33h-6.5" fill="none" stroke="#F4DBA8" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
