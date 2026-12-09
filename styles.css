@@ -89,12 +89,12 @@
     color-scheme: light;
   }
 
-  /* Venetian Atelier: Sunlit Roman Travertine (Light) <-> Candlelit Espresso-Obsidian (Dark) */
-  --bg: light-dark(#F4EDE3, #100A0C);
-  --bg-elev: light-dark(#EBE1D4, #160D10);
-  --surface: light-dark(#FBF7F1, #1A1014);
-  --surface-mat: light-dark(#EFE5D8, #140B0E);
-  --header-bg: light-dark(rgb(244 237 227 / 0.88), rgb(16 10 12 / 0.86));
+  /* Venetian Atelier: Sunlit Roman Travertine (Light) <-> Midnight Bordeaux (Default Dark) */
+  --bg: light-dark(#F4EDE3, #19090F);
+  --bg-elev: light-dark(#EBE1D4, #220D15);
+  --surface: light-dark(#FBF7F1, #271018);
+  --surface-mat: light-dark(#EFE5D8, #1D0B11);
+  --header-bg: light-dark(rgb(244 237 227 / 0.88), rgb(25 9 15 / 0.88));
 
   --ink: light-dark(#1F1116, #F6EFE6);
   --ink-body: light-dark(#443038, #DFD3C9);
@@ -124,13 +124,13 @@
   --radius-pill: 999px;
 }
 
-/* Optional 3rd Lighting Mood: Candlelit Bordeaux Wine (active in Dark mode when clicked) */
-:root[data-room="bordeaux"] {
-  --bg: light-dark(#F4EDE3, #19090F);
-  --bg-elev: light-dark(#EBE1D4, #220D15);
-  --surface: light-dark(#FBF7F1, #271018);
-  --surface-mat: light-dark(#EFE5D8, #1D0B11);
-  --header-bg: light-dark(rgb(244 237 227 / 0.88), rgb(25 9 15 / 0.86));
+/* Optional 3rd Lighting Mood: Obsidian Espresso (toggled in Dark mode) */
+:root[data-room="obsidian"] {
+  --bg: light-dark(#F4EDE3, #100A0C);
+  --bg-elev: light-dark(#EBE1D4, #160D10);
+  --surface: light-dark(#FBF7F1, #1A1014);
+  --surface-mat: light-dark(#EFE5D8, #140B0E);
+  --header-bg: light-dark(rgb(244 237 227 / 0.88), rgb(16 10 12 / 0.86));
 }
 
 :root {
@@ -470,7 +470,7 @@ code {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--bg) 0%, light-dark(rgb(244 237 227 / 0.88), rgb(16 10 12 / 0.86)) 40%, transparent 82%),
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 40%, transparent 82%),
     linear-gradient(180deg, transparent 58%, var(--bg) 100%);
 }
 

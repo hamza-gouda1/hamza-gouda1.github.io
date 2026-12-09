@@ -62,9 +62,9 @@ function toggleColorScheme() {
 }
 
 function syncRoomState() {
-  const isBordeaux = document.documentElement.dataset.room === "bordeaux";
-  if (roomToggle) roomToggle.setAttribute("aria-pressed", String(isBordeaux));
-  if (roomLabel) roomLabel.textContent = isBordeaux ? "Obsidian Espresso" : "Bordeaux Tint";
+  const isObsidian = document.documentElement.dataset.room === "obsidian";
+  if (roomToggle) roomToggle.setAttribute("aria-pressed", String(isObsidian));
+  if (roomLabel) roomLabel.textContent = isObsidian ? "Midnight Bordeaux" : "Obsidian Tint";
 }
 
 if (themeToggle && colorSchemeMeta) {
@@ -91,7 +91,7 @@ if (themeToggle && colorSchemeMeta) {
 if (roomToggle) {
   syncRoomState();
   roomToggle.addEventListener("click", () => {
-    const next = document.documentElement.dataset.room === "bordeaux" ? "obsidian" : "bordeaux";
+    const next = document.documentElement.dataset.room === "obsidian" ? "bordeaux" : "obsidian";
     document.documentElement.dataset.room = next;
     writeStored(ROOM_KEY, next);
     syncRoomState();
