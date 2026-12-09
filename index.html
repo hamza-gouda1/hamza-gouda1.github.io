@@ -8,12 +8,16 @@
     try {
       document.querySelector('meta[name="color-scheme"]').content =
         localStorage.getItem("color-scheme") ?? "light dark";
+      const room = localStorage.getItem("atelier-room");
+      if (room === "bordeaux" || room === "obsidian") {
+        document.documentElement.dataset.room = room;
+      }
     } catch {}
   </script>
   <title>Hamza Gouda — Systems, Linux Desktop &amp; Applied AI Engineer</title>
   <meta
     name="description"
-    content="Atelier monograph of Hamza Gouda: low-footprint Rust daemons, Linux kernel rtw89 coexistence fixes, zero-FBO GLSL GNOME surfaces, hardened MCP servers, and citation-verified GraphRAG."
+    content="Venetian Atelier Monograph of Hamza Gouda: low-footprint Rust daemons, Linux kernel rtw89 coexistence patches, zero-FBO GLSL GNOME surfaces, hardened MCP servers, and citation-verified GraphRAG."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -37,8 +41,8 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#content" class="brand" aria-label="Hamza Gouda home">
-        <img src="assets/favicon.svg" alt="" width="34" height="34" class="brand-mark">
+      <a href="#content" class="brand" aria-label="Hamza Gouda monograph home">
+        <img src="assets/favicon.svg" alt="" width="36" height="36" class="brand-mark">
         <span class="brand-text">
           <span class="brand-name">Hamza Gouda</span>
           <span class="brand-sub">Atelier Monograph · Systems &amp; AI</span>
@@ -47,38 +51,49 @@
 
       <nav aria-label="Primary" class="primary-nav">
         <a href="#systems">Exhibition</a>
-        <a href="#telemetry">Telemetry</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="#engagements">Engagements</a>
-        <a href="#contact">Contact</a>
+        <a href="#telemetry">Benchmarks</a>
+        <a href="#case-studies">Archive</a>
+        <a href="#engagements">Practice</a>
+        <a href="#contact">Correspondence</a>
       </nav>
 
       <div class="header-actions">
         <button
           type="button"
           id="palette-trigger"
-          class="palette-trigger"
-          aria-label="Open command jump palette (Ctrl+K or Command+K)"
+          class="chrome-btn"
+          aria-label="Open monograph index palette (Command+K or Ctrl+K)"
         >
-          <span class="palette-trigger-label">Jump</span>
+          <span>Index</span>
           <kbd>⌘K</kbd>
         </button>
 
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
-          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          id="room-toggle"
+          class="chrome-btn chrome-btn--wine"
+          aria-pressed="false"
+          title="Shift dark gallery wash between Candlelit Espresso and Midnight Bordeaux"
+        >
+          <span class="wine-swatch" aria-hidden="true"></span>
+          <span id="room-label">Bordeaux Tint</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="chrome-btn" aria-pressed="false">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
           </svg>
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <span class="theme-label theme-label--to-light">
             <span class="theme-label-visible" aria-hidden="true">Travertine</span>
-            <span class="visually-hidden">Switch to light travertine theme</span>
+            <span class="visually-hidden">Switch to light travertine paper theme</span>
           </span>
           <span class="theme-label theme-label--to-dark">
-            <span class="theme-label-visible" aria-hidden="true">Obsidian</span>
-            <span class="visually-hidden">Switch to dark obsidian theme</span>
+            <span class="theme-label-visible" aria-hidden="true">Atelier Dark</span>
+            <span class="visually-hidden">Switch to dark espresso atelier theme</span>
           </span>
         </button>
       </div>
@@ -93,24 +108,25 @@
           <img src="assets/art-monograph.jpg" alt="" width="1280" height="720" loading="eager" decoding="async" class="hero-sculpture">
         </picture>
         <div class="hero-scrim"></div>
+        <div class="hero-candlelight"></div>
       </div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow-monograph">
             <span class="status-dot" aria-hidden="true"></span>
-            MONOGRAPH · CAIRO (UTC+2) · EN/AR · REMOTE CONTRACTS
+            CAIRO (UTC+2) · BILINGUAL EN / AR · REMOTE CONTRACTS
           </p>
-          <h1 id="hero-heading">Systems, Linux Desktop &amp; Applied AI.</h1>
+          <h1 id="hero-heading">Systems, Linux Desktop <span class="serif-amp">&amp;</span> <em>Applied Craft.</em></h1>
           <p class="hero-lead">
-            Low-footprint Rust daemons, Linux kernel <code>rtw89</code> coexistence patches, zero-FBO GLSL surfaces for GNOME 45–49, hardened MCP tooling, and citation-verified GraphRAG.
+            I build low-footprint Rust daemons, Linux kernel <code>rtw89</code> coexistence fixes, zero-FBO GLSL desktop surfaces for GNOME 45–49, hardened MCP servers, and citation-verified GraphRAG backed by real-hardware verification.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#systems" class="btn btn-primary">Explore Exhibition</a>
-            <a href="#contact" class="btn btn-secondary">Scope a Contract</a>
-            <a href="https://github.com/hamza-gouda1" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/hamzagouda/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="#systems" class="btn btn-primary">Enter Exhibition ↓</a>
+            <a href="#contact" class="btn btn-secondary">Open Correspondence</a>
+            <a href="https://github.com/hamza-gouda1" class="btn btn-text" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/hamzagouda/" class="btn btn-text" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
 
           <hr class="hairline-rule">
@@ -122,7 +138,7 @@
             </div>
             <div class="ledger-entry">
               <dd class="ledger-value ledger-value--accent">98–100%</dd>
-              <dt>A2DP over 25 Mbit/s Wi-Fi · 35/35 FW refusals fixed</dt>
+              <dt>A2DP under 25 Mbit/s Wi-Fi · 35/35 FW refusals fixed</dt>
             </div>
             <div class="ledger-entry">
               <dd class="ledger-value">2.11 MiB</dd>
@@ -130,16 +146,16 @@
             </div>
             <div class="ledger-entry">
               <dd class="ledger-value ledger-value--accent">2,088</dd>
-              <dt>Automated tests across Asusius v0.4.0 Rust core</dt>
+              <dt>Tests passing across Asusius v0.4.0 Rust core</dt>
             </div>
           </dl>
         </div>
 
-        <aside id="hero-exhibition" class="hero-exhibition" aria-label="Interactive flagship exhibition switcher">
-          <div class="exhibition-frame">
+        <aside id="hero-exhibition" class="hero-exhibition" aria-label="Interactive exhibition passe-partout frame">
+          <div class="passe-partout">
             <div class="exhibition-topbar">
-              <span id="exhibition-plate-label" class="mono-meta">PLATE 01 / 06 · BORDEAUX v0.4.4</span>
-              <span class="mono-meta exhibition-live">0 FPS IDLE</span>
+              <span id="exhibition-plate-label" class="mono-meta">PLATE I / VI · BORDEAUX v0.4.4</span>
+              <span class="mono-meta exhibition-live">ARCHIVAL EXHIBITION</span>
             </div>
 
             <div class="exhibition-stage">
@@ -174,33 +190,33 @@
                 data-dialog-kind="system"
                 data-slug="bordeaux-gnome"
               >
-                Inspect Plate
+                Inspect Dossier
               </button>
             </div>
 
-            <div class="exhibition-tabs" role="tablist" aria-label="Select flagship exhibition plate">
+            <div class="exhibition-tabs" role="tablist" aria-label="Switch exhibition plate">
               <button type="button" role="tab" class="plate-tab is-active" aria-selected="true" data-plate-slug="bordeaux-gnome">
-                <span class="plate-num">01</span>
+                <span class="plate-num">I</span>
                 <span class="plate-name">Bordeaux</span>
               </button>
               <button type="button" role="tab" class="plate-tab" aria-selected="false" tabindex="-1" data-plate-slug="hippocrene">
-                <span class="plate-num">02</span>
+                <span class="plate-num">II</span>
                 <span class="plate-name">Hippocrene</span>
               </button>
               <button type="button" role="tab" class="plate-tab" aria-selected="false" tabindex="-1" data-plate-slug="espial">
-                <span class="plate-num">03</span>
+                <span class="plate-num">III</span>
                 <span class="plate-name">Espial</span>
               </button>
               <button type="button" role="tab" class="plate-tab" aria-selected="false" tabindex="-1" data-plate-slug="asusius">
-                <span class="plate-num">04</span>
+                <span class="plate-num">IV</span>
                 <span class="plate-name">Asusius</span>
               </button>
               <button type="button" role="tab" class="plate-tab" aria-selected="false" tabindex="-1" data-plate-slug="rtl8852ce-bt-coex">
-                <span class="plate-num">05</span>
+                <span class="plate-num">V</span>
                 <span class="plate-name">rtw89</span>
               </button>
               <button type="button" role="tab" class="plate-tab" aria-selected="false" tabindex="-1" data-plate-slug="gaze-turbo">
-                <span class="plate-num">06</span>
+                <span class="plate-num">VI</span>
                 <span class="plate-name">Gaze</span>
               </button>
             </div>
@@ -213,14 +229,14 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">PLATE CATALOGUE · 01–06</p>
-            <h2 id="systems-heading">Flagship Systems</h2>
+            <p class="section-eyebrow">MONOGRAPH EXHIBITION · PLATES I–VI</p>
+            <h2 id="systems-heading">Selected Works &amp; Live Instruments</h2>
             <p class="section-lead">
-              Production Rust, Linux kernel, GNOME desktop, and MCP tooling engineered with deterministic diagnostics and verified telemetry.
+              Every plate below pairs an open-source flagship system with a real interactive engineering instrument you can touch and test directly in the browser.
             </p>
           </div>
-          <div class="filter-bar" role="group" aria-label="Filter flagship systems by domain">
-            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Systems</button>
+          <div class="filter-bar" role="group" aria-label="Filter exhibition plates by discipline">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Plates (6)</button>
             <button type="button" class="filter-chip" data-filter="linux-desktop" aria-pressed="false">Linux Desktop</button>
             <button type="button" class="filter-chip" data-filter="rust" aria-pressed="false">Rust</button>
             <button type="button" class="filter-chip" data-filter="kernel-hardware" aria-pressed="false">Kernel &amp; Hardware</button>
@@ -231,249 +247,397 @@
 
         <p id="systems-filter-status" class="filter-status" aria-live="polite">Showing 6 of 6 flagship systems</p>
 
-        <div id="systems-grid" class="systems-grid">
-          <article id="bordeaux-gnome" class="system-card" data-categories="linux-desktop rust glsl" style="view-transition-name: card-bordeaux-gnome">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/bordeaux-desktop.webp" type="image/webp">
-                <img
-                  src="assets/bordeaux-desktop.jpg"
-                  alt="Bordeaux GNOME desktop shell showing burgundy satin wallpaper, top bar pills, Files, Terminal, and Calculator"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 01</span>
-              <span class="version-pill">v0.4.4</span>
+        <div id="systems-grid" class="exhibition-stream">
+          <!-- PLATE I: BORDEAUX GNOME -->
+          <article id="bordeaux-gnome" class="spread system-card" data-categories="linux-desktop rust glsl" style="view-transition-name: card-bordeaux-gnome">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/bordeaux-desktop.webp" type="image/webp">
+                  <img
+                    src="assets/bordeaux-desktop.jpg"
+                    alt="Bordeaux GNOME desktop shell showing burgundy satin wallpaper, top bar pills, Files, Terminal, and Calculator"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE I</span>
+                <span class="version-pill">v0.4.4</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">GNOME 46–49 Design System · Rust + GLSL</p>
-              <h3><a href="#bordeaux-gnome" class="anchor-heading">Bordeaux GNOME &amp; Atelier Studio</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">I</span>
+                <div>
+                  <p class="card-eyebrow">GNOME 46–49 Design System · Rust + GLSL</p>
+                  <h3><a href="#bordeaux-gnome" class="anchor-heading">Bordeaux GNOME &amp; Atelier Studio</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“Wine-obsidian shadow and sunlit Roman travertine — compiled deterministically across every layer from GTK4 to GDM.”</p>
               <p class="card-summary">
-                Full GNOME 46–49 design system from top bar to GRUB, Plymouth, and GDM with zero-FBO GLSL liquid shaders (0 fps idle), GNOME 49 clean APIs, and Rust Studio tooling.
+                Full GNOME 46–49 aesthetic engineering with zero-FBO GLSL liquid notches (0 fps idle), clean GNOME 49 APIs, 378/378 verified WCAG 2.1 pairs, and a 777 KiB native Rust GTK4 Studio.
               </p>
+
+              <!-- Interactive Instrument I: Live Pigment & WCAG 2.1 Swatch Tester -->
+              <div class="instrument-box" aria-label="Bordeaux pigment contrast atelier">
+                <div class="instrument-head">
+                  <span class="mono-meta">LIVE ATELIER PIGMENTS · CLICK A WELL</span>
+                  <span id="wcag-readout" class="instrument-badge">16.8 : 1 · AAA (Wine-Obsidian)</span>
+                </div>
+                <div class="pigment-row">
+                  <div class="swatch-wells" role="group" aria-label="Bordeaux pigments">
+                    <button type="button" class="swatch-btn is-active" data-swatch="wine" style="--swatch:#14090D; --fg:#F6EFE6" aria-label="Wine-Obsidian #14090D" aria-pressed="true"></button>
+                    <button type="button" class="swatch-btn" data-swatch="travertine" style="--swatch:#F4EDE3; --fg:#1F1116" aria-label="Sunlit Travertine #F4EDE3" aria-pressed="false"></button>
+                    <button type="button" class="swatch-btn" data-swatch="merlot" style="--swatch:#7E1C38; --fg:#FFFBF7" aria-label="Aged Merlot #7E1C38" aria-pressed="false"></button>
+                    <button type="button" class="swatch-btn" data-swatch="champagne" style="--swatch:#E3C592; --fg:#14090D" aria-label="Burnished Champagne #E3C592" aria-pressed="false"></button>
+                    <button type="button" class="swatch-btn" data-swatch="rose" style="--swatch:#F5859E; --fg:#14090D" aria-label="Coral Rose #F5859E" aria-pressed="false"></button>
+                  </div>
+                  <div id="pigment-specimen" class="pigment-specimen" style="--spec-bg:#14090D; --spec-fg:#F6EFE6">
+                    <span id="pigment-name" class="pigment-name">Wine-Obsidian</span>
+                    <span id="pigment-hex" class="pigment-hex">#14090D · Ink #F6EFE6</span>
+                  </div>
+                </div>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>Studio / CLI</dt><dd>777 / 846 KiB</dd></div>
                 <div><dt>WCAG 2.1</dt><dd>378 / 378 pairs</dd></div>
                 <div><dt>Motion QA</dt><dd>38 / 38 trace</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Rust</li>
-                <li>GTK4 / Libadwaita</li>
-                <li>GLSL</li>
-                <li>Nix / Arch / Deb / RPM / Flatpak</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="bordeaux-gnome">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/bordeaux-gnome" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">v0.4.4</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="bordeaux-gnome">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/bordeaux-gnome" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">Release v0.4.4 ↗</a>
               </div>
             </div>
           </article>
 
-          <article id="hippocrene" class="system-card" data-categories="linux-desktop glsl rust" style="view-transition-name: card-hippocrene">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/hippocrene-ui.webp" type="image/webp">
-                <img
-                  src="assets/hippocrene-ui.jpg"
-                  alt="Hippocrene v0.1.7 diptych showing Arabic RTL synced lyrics alongside Spotify Up Next queue controls"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 02</span>
-              <span class="version-pill">v0.1.7</span>
+          <!-- PLATE II: HIPPOCRENE -->
+          <article id="hippocrene" class="spread spread--reversed system-card" data-categories="linux-desktop glsl rust" style="view-transition-name: card-hippocrene">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/hippocrene-ui.webp" type="image/webp">
+                  <img
+                    src="assets/hippocrene-ui.jpg"
+                    alt="Hippocrene v0.1.7 diptych showing Arabic RTL synced lyrics alongside Spotify Up Next queue controls"
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE II</span>
+                <span class="version-pill">v0.1.7</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">Liquid Top-Bar Media Player · GLSL + Rust</p>
-              <h3><a href="#hippocrene" class="anchor-heading">Hippocrene</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">II</span>
+                <div>
+                  <p class="card-eyebrow">Liquid Top-Bar Media Player · GLSL + Rust</p>
+                  <h3><a href="#hippocrene" class="anchor-heading">Hippocrene</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“O for a beaker full of the warm South, full of the true, the blushful Hippocrene…” — Keats</p>
               <p class="card-summary">
-                Direct-stage GLSL + analytic damped-spring shell player (0.19% idle CPU · 0 fps idle) with Arabic RTL Pango shaping, LRCLIB synced lyrics, and PKCE Spotify queue.
+                Direct-stage GLSL liquid player with analytic damped springs (0.19% idle CPU · 0 fps idle), full Arabic RTL Pango lyrics, LRCLIB sync, and a 3.11 MiB Rust PipeWire helper.
               </p>
+
+              <!-- Interactive Instrument II: Analytic Damped-Spring & Arabic RTL Lyrics Toy -->
+              <div class="instrument-box" aria-label="Interactive damped spring and Arabic lyrics tester">
+                <div class="instrument-head">
+                  <span class="mono-meta">ANALYTIC SPRING · SETTLE TO 0 FPS</span>
+                  <span id="spring-fps-readout" class="instrument-badge">0.0 FPS · SETTLED</span>
+                </div>
+                <div class="spring-stage">
+                  <div class="spring-lyrics" dir="rtl" lang="ar">
+                    <span id="spring-arabic-line" class="spring-ar-text">ومين غيرك يداوي جروحي؟</span>
+                    <span class="spring-sub" dir="ltr">Bahaa Sultan · معايا · LRCLIB Synced</span>
+                  </div>
+                  <div class="spring-controls">
+                    <button type="button" id="pluck-spring-btn" class="btn btn-secondary btn-sm">Pluck Spring</button>
+                    <input id="spring-scrub" type="range" min="0" max="100" value="52" aria-label="Scrub lyric phase">
+                  </div>
+                </div>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>Idle Cost</dt><dd>0.19% · 0 fps</dd></div>
                 <div><dt>PipeWire</dt><dd>3.11 MiB Rust</dd></div>
                 <div><dt>Verification</dt><dd>81 / 81 · 0-leak</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>GJS / GLSL</li>
-                <li>Rust PipeWire</li>
-                <li>Arabic RTL Pango</li>
-                <li>LRCLIB + PKCE</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="hippocrene">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/hippocrene" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.7" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">v0.1.7</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="hippocrene">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/hippocrene" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.7" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">Release v0.1.7 ↗</a>
               </div>
             </div>
           </article>
 
-          <article id="espial" class="system-card" data-categories="rust ai-mcp linux-desktop" style="view-transition-name: card-espial">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/espial-ui.webp" type="image/webp">
-                <img
-                  src="assets/espial-ui.jpg"
-                  alt="Espial dark interface showing live Codex, Antigravity, and Claude quota meters with reset timers"
-                  width="1200"
-                  height="771"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 03</span>
-              <span class="version-pill">v0.3.1</span>
+          <!-- PLATE III: ESPIAL -->
+          <article id="espial" class="spread system-card" data-categories="rust ai-mcp linux-desktop" style="view-transition-name: card-espial">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/espial-ui.webp" type="image/webp">
+                  <img
+                    src="assets/espial-ui.jpg"
+                    alt="Espial dark interface showing live Codex, Antigravity, and Claude quota meters with reset timers"
+                    width="1200"
+                    height="771"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE III</span>
+                <span class="version-pill">v0.3.1</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">AI Quota Telemetry &amp; Hardened MCP · Rust</p>
-              <h3><a href="#espial" class="anchor-heading">Espial</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">III</span>
+                <div>
+                  <p class="card-eyebrow">AI Quota Telemetry &amp; Hardened MCP · Rust</p>
+                  <h3><a href="#espial" class="anchor-heading">Espial</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“Her father and myself, lawful espials, will so bestow ourselves that, seeing unseen…” — Shakespeare, <em>Hamlet</em></p>
               <p class="card-summary">
-                Multi-account AI quota monitor (Codex, Antigravity, Claude, Z.ai) with a 2.11 MiB Rust CLI/daemon, hardened read-only stdio MCP server, and zero-polling GNOME extension.
+                Quiet observation of subscription limits without intrusive proxies: a 2.11 MiB Rust daemon (0 unsafe blocks, 53 crates), hardened read-only stdio MCP server, and zero-polling GNOME extension.
               </p>
+
+              <!-- Interactive Instrument III: Lawful Espials Trust-Boundary Probe -->
+              <div class="instrument-box" aria-label="Espial read-only trust boundary probe">
+                <div class="instrument-head">
+                  <span class="mono-meta">LAWFUL ESPIALS · READ-ONLY AIRGAP</span>
+                  <span id="espial-trace-badge" class="instrument-badge">0 WRITES · LOCAL DISK ONLY</span>
+                </div>
+                <div class="espial-probe-row">
+                  <div class="espial-sources" role="group" aria-label="Select local quota source">
+                    <button type="button" class="probe-chip is-active" data-espial-src="codex" aria-pressed="true">Codex</button>
+                    <button type="button" class="probe-chip" data-espial-src="antigravity" aria-pressed="false">Antigravity</button>
+                    <button type="button" class="probe-chip" data-espial-src="claude" aria-pressed="false">Claude</button>
+                    <button type="button" class="probe-chip" data-espial-src="zai" aria-pressed="false">Z.ai</button>
+                  </div>
+                  <p id="espial-trace-readout" class="espial-trace-readout">
+                    <code>~/.codex/auth.json</code> → Rust Parser (<code>0 unsafe</code>) ┄┄ Airgap ┄┄→ <code>get_quota()</code>
+                  </p>
+                </div>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>Binary</dt><dd>2.11 MiB</dd></div>
                 <div><dt>Safety</dt><dd>0 unsafe · 53 crates</dd></div>
                 <div><dt>Registry</dt><dd>crates.io + Glama</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Rust</li>
-                <li>MCP (stdio)</li>
-                <li>espial doctor</li>
-                <li>GNOME 45–49</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="espial">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/espial" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://crates.io/crates/espial" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">crates.io</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="espial">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/espial" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://crates.io/crates/espial" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">crates.io ↗</a>
               </div>
             </div>
           </article>
 
-          <article id="asusius" class="system-card" data-categories="rust linux-desktop ai-mcp kernel-hardware" style="view-transition-name: card-asusius">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/asusius-ui.webp" type="image/webp">
-                <img
-                  src="assets/asusius-ui.jpg"
-                  alt="Asusius GTK4 and Libadwaita hardware telemetry dashboard showing CPU, memory, NVIDIA RTX 5050, and Intel UHD metrics"
-                  width="1180"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 04</span>
-              <span class="version-pill">v0.4.0</span>
+          <!-- PLATE IV: ASUSIUS -->
+          <article id="asusius" class="spread spread--reversed system-card" data-categories="rust linux-desktop ai-mcp kernel-hardware" style="view-transition-name: card-asusius">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/asusius-ui.webp" type="image/webp">
+                  <img
+                    src="assets/asusius-ui.jpg"
+                    alt="Asusius GTK4 and Libadwaita hardware telemetry dashboard showing CPU, memory, NVIDIA RTX 5050, and Intel UHD metrics"
+                    width="1180"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE IV</span>
+                <span class="version-pill">v0.4.0</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">ASUS TUF &amp; ROG Control · Rust Core + GTK4 + MCP</p>
-              <h3><a href="#asusius" class="anchor-heading">Asusius</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">IV</span>
+                <div>
+                  <p class="card-eyebrow">ASUS TUF &amp; ROG Control · Rust Core + GTK4 + MCP</p>
+                  <h3><a href="#asusius" class="anchor-heading">Asusius</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“Precision hardware telemetry that respects silicon sleep — never waking a resting dGPU just to ask if it is asleep.”</p>
               <p class="card-summary">
-                Pure-Rust hardware daemon, CLI, and <code>forbid(unsafe_code)</code> polkit helper paired with GTK4/Libadwaita UI, GNOME Quick Settings, Official MCP Registry server, and 2,088 tests.
+                Rust daemon, CLI, and 339 KiB <code>forbid(unsafe_code)</code> polkit helper paired with GTK4 UI, GNOME Quick Settings, Official MCP Registry server, and 2,088 automated tests.
               </p>
+
+              <!-- Interactive Instrument IV: D3cold Sleep Guard Toggle -->
+              <div class="instrument-box" aria-label="D3cold GPU telemetry boundary simulator">
+                <div class="instrument-head">
+                  <span class="mono-meta">SILICON BOUNDARY · D3COLD DISCIPLINE</span>
+                  <span id="d3cold-badge" class="instrument-badge">0 W · SUSPENDED (SAFE)</span>
+                </div>
+                <div class="d3cold-controls">
+                  <button type="button" class="mode-btn is-active" data-d3-mode="safe" aria-pressed="true">Asusius sysfs Gate</button>
+                  <button type="button" class="mode-btn" data-d3-mode="naive" aria-pressed="false">Naive NVML Poll</button>
+                  <span id="d3cold-detail" class="d3cold-detail">Reads PCI power_state first · Skips NVML while D3cold · Saves ~8–12 W battery</span>
+                </div>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>Test Suite</dt><dd>2,088 passing</dd></div>
                 <div><dt>Helper</dt><dd>339 KiB · 0 unsafe</dd></div>
                 <div><dt>GPU Power</dt><dd>D3cold-safe</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Rust Core</li>
-                <li>GTK4 / Libadwaita</li>
-                <li>polkit Helper</li>
-                <li>MCP Registry</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="asusius">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/asusius" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v0.4.0" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">v0.4.0</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="asusius">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/asusius" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v0.4.0" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">Release v0.4.0 ↗</a>
               </div>
             </div>
           </article>
 
-          <article id="rtl8852ce-bt-coex" class="system-card" data-categories="kernel-hardware" style="view-transition-name: card-rtl8852ce-bt-coex">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-rtl8852ce.webp" type="image/webp">
-                <img
-                  src="assets/art-rtl8852ce.jpg"
-                  alt="Translucent burgundy glass and liquid-bronze RF waves passing through an antique gold meridian"
-                  width="1120"
-                  height="630"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 05</span>
-              <span class="version-pill">v2.0.0</span>
+          <!-- PLATE V: RTL8852CE COEXISTENCE -->
+          <article id="rtl8852ce-bt-coex" class="spread system-card" data-categories="kernel-hardware" style="view-transition-name: card-rtl8852ce-bt-coex">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/art-rtl8852ce.webp" type="image/webp">
+                  <img
+                    src="assets/art-rtl8852ce.jpg"
+                    alt="Translucent burgundy glass and liquid-bronze RF waves passing through an antique gold meridian"
+                    width="1120"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE V</span>
+                <span class="version-pill">v2.0.0</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">Linux Kernel rtw89 Coexistence · C + DKMS</p>
-              <h3><a href="#rtl8852ce-bt-coex" class="anchor-heading">rtl8852ce-bt-coex</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">V</span>
+                <div>
+                  <p class="card-eyebrow">Linux Kernel rtw89 Coexistence · C + DKMS</p>
+                  <h3><a href="#rtl8852ce-bt-coex" class="anchor-heading">rtl8852ce-bt-coex</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“Where conflicting radio timetables become phase-locked silk — isolating 35 of 35 silent firmware rejections.”</p>
               <p class="card-summary">
-                Isolated Realtek WL firmware rejecting 35/35 stock <code>SET_CX_POLICY</code> commands and delivered <code>checkpatch --strict</code>-clean patches lifting A2DP to 98–100%.
+                Root-caused stock Realtek WL firmware rejecting 35/35 <code>SET_CX_POLICY</code> H2C commands and shipped <code>checkpatch --strict</code>-clean patches lifting Bluetooth A2DP delivery from 0–27% to 98–100%.
               </p>
+
+              <!-- Interactive Instrument V: Playable Coexistence TDMA Visualizer -->
+              <div id="coex-visualizer" class="instrument-box coex-box" data-state="patched" aria-label="Interactive rtw89 Bluetooth Wi-Fi coexistence simulator">
+                <div class="instrument-head">
+                  <span class="mono-meta">25 MBIT/S WI-FI LOAD · TDMA PACKET LANE</span>
+                  <div class="coex-btn-group">
+                    <button type="button" class="mode-btn is-active" data-coex-mode="patched" aria-pressed="true">Patched 98–100%</button>
+                    <button type="button" class="mode-btn" data-coex-mode="stock" aria-pressed="false">Stock 0–27%</button>
+                    <button type="button" id="coex-pause-btn" class="mode-btn">Pause</button>
+                  </div>
+                </div>
+                <div class="coex-lanes">
+                  <span class="coex-lane-label">BT A2DP</span>
+                  <div class="coex-track">
+                    <span class="coex-pulse p1"></span>
+                    <span class="coex-pulse p2"></span>
+                    <span class="coex-pulse p3"></span>
+                    <span class="coex-pulse p4"></span>
+                    <span class="coex-pulse p5"></span>
+                  </div>
+                </div>
+                <p id="coex-status-line" class="coex-status-line">Patched v2.0.0: Valid BTC slots · 0 audio stalls · Mainline v7.3+ verified</p>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>A2DP Load</dt><dd>98–100% (0 stalls)</dd></div>
                 <div><dt>FW Fixes</dt><dd>35 / 35 resolved</dd></div>
                 <div><dt>Series</dt><dd>0001–0007 + RFC</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Linux rtw89</li>
-                <li>checkpatch --strict</li>
-                <li>DKMS v2.0.0</li>
-                <li>coex-diag.sh</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="rtl8852ce-bt-coex">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/releases/tag/v2.0.0" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">v2.0.0</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="rtl8852ce-bt-coex">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/releases/tag/v2.0.0" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">Release v2.0.0 ↗</a>
               </div>
             </div>
           </article>
 
-          <article id="gaze-turbo" class="system-card" data-categories="rust kernel-hardware ai-mcp" style="view-transition-name: card-gaze-turbo">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-gaze.webp" type="image/webp">
-                <img
-                  src="assets/art-gaze.jpg"
-                  alt="Luminous optical contour sculpture representing zero-copy infrared face unlock optimization"
-                  width="1120"
-                  height="630"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-              <span class="plate-corner-tag">PLATE 06</span>
-              <span class="version-pill">v0.6.1-turbo.1</span>
+          <!-- PLATE VI: GAZE TURBO -->
+          <article id="gaze-turbo" class="spread spread--reversed system-card" data-categories="rust kernel-hardware ai-mcp" style="view-transition-name: card-gaze-turbo">
+            <div class="spread-media">
+              <div class="spread-mat">
+                <picture>
+                  <source srcset="assets/art-gaze.webp" type="image/webp">
+                  <img
+                    src="assets/art-gaze.jpg"
+                    alt="Luminous optical contour sculpture representing zero-copy infrared face unlock optimization"
+                    width="1120"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="plate-corner-tag">PLATE VI</span>
+                <span class="version-pill">v0.6.1-turbo.1</span>
+              </div>
             </div>
-            <div class="card-body">
-              <p class="card-eyebrow">Rust V4L2 / ONNX IR Face Unlock</p>
-              <h3><a href="#gaze-turbo" class="anchor-heading">gaze-turbo</a></h3>
+
+            <div class="spread-content">
+              <div class="spread-header-meta">
+                <span class="spread-roman" aria-hidden="true">VI</span>
+                <div>
+                  <p class="card-eyebrow">Rust V4L2 / ONNX IR Face Unlock</p>
+                  <h3><a href="#gaze-turbo" class="anchor-heading">gaze-turbo</a></h3>
+                </div>
+              </div>
+              <p class="spread-epigraph">“Cutting a half-second infrared shutter nearly in half by eliminating every needless copy between V4L2 and ONNX.”</p>
               <p class="card-summary">
-                Low-latency fork of <code>GunduLabs/gaze</code> with 5 upstream merged PRs (#1099–#1102, #1119), slashing FX608JHR PAM unlock p50 to 325.0 ms and VSZ by 68.6%.
+                Performance fork of <code>GunduLabs/gaze</code> with 5 upstream merged PRs (#1099–#1102, #1119), cutting FX608JHR PAM unlock p50 to 325.0 ms and daemon VSZ by 68.6%.
               </p>
+
+              <!-- Interactive Instrument VI: Real-Time Millisecond Shutter Race -->
+              <div class="instrument-box" aria-label="Real-time millisecond shutter latency race">
+                <div class="instrument-head">
+                  <span class="mono-meta">FX608JHR REAL-TIME SHUTTER RACE</span>
+                  <button type="button" id="race-trigger-btn" class="btn btn-secondary btn-sm">Run Unlock Race</button>
+                </div>
+                <div class="race-bars">
+                  <div class="race-row">
+                    <div class="race-meta"><span>Turbo Single-Frame</span><strong id="race-turbo-time">325.0 ms (−39.5%)</strong></div>
+                    <div class="race-track"><span id="race-turbo-bar" class="race-fill race-fill--gold"></span></div>
+                  </div>
+                  <div class="race-row">
+                    <div class="race-meta"><span>Stock v0.6.1 PAM</span><strong id="race-stock-time">537.3 ms baseline</strong></div>
+                    <div class="race-track"><span id="race-stock-bar" class="race-fill race-fill--coral"></span></div>
+                  </div>
+                </div>
+              </div>
+
               <dl class="metric-strip">
                 <div><dt>PAM p50</dt><dd>325.0 / 415.5 ms</dd></div>
                 <div><dt>Daemon VSZ</dt><dd>263.3 vs 839.4 MiB</dd></div>
                 <div><dt>Doctor</dt><dd>23 / 23 checks</dd></div>
               </dl>
-              <ul class="tag-list" aria-label="Technologies">
-                <li>Rust</li>
-                <li>V4L2 mmap</li>
-                <li>ONNX Runtime</li>
-                <li>5 Upstream PRs</li>
-              </ul>
+
               <div class="card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="gaze-turbo">Inspect architecture</button>
-                <a href="https://github.com/hamza-gouda1/gaze-turbo" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="https://github.com/GunduLabs/gaze" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">Upstream ↗</a>
+                <button type="button" class="btn btn-primary btn-sm" data-dialog-kind="system" data-slug="gaze-turbo">Inspect Dossier</button>
+                <a href="https://github.com/hamza-gouda1/gaze-turbo" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://github.com/GunduLabs/gaze" class="btn btn-text btn-sm" target="_blank" rel="noopener noreferrer">Upstream ↗</a>
               </div>
             </div>
           </article>
@@ -485,16 +649,16 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">MEASURED BENCHMARKS · INTERACTIVE SPECIMENS</p>
+            <p class="section-eyebrow">MEASURED SPECIMENS · INTERACTIVE LEDGER</p>
             <h2 id="telemetry-heading">Hardware Telemetry Comparator</h2>
             <p class="section-lead">
-              Inspect live empirical deltas captured directly on FX608JHR silicon, Realtek Wi-Fi/BT hardware, and stripped Rust workspace builds.
+              Toggle between empirical benchmarks captured on FX608JHR silicon, Realtek Wi-Fi/BT hardware, and stripped Rust workspace artifacts.
             </p>
           </div>
           <div class="telemetry-tabs" role="tablist" aria-label="Telemetry specimens">
-            <button type="button" role="tab" class="filter-chip is-active" aria-selected="true" data-telemetry-id="gaze">01 · Gaze Turbo IR</button>
-            <button type="button" role="tab" class="filter-chip" aria-selected="false" tabindex="-1" data-telemetry-id="coex">02 · Realtek rtw89</button>
-            <button type="button" role="tab" class="filter-chip" aria-selected="false" tabindex="-1" data-telemetry-id="footprint">03 · Daemon Footprint</button>
+            <button type="button" role="tab" class="filter-chip is-active" aria-selected="true" data-telemetry-id="gaze">I · Gaze Turbo IR</button>
+            <button type="button" role="tab" class="filter-chip" aria-selected="false" tabindex="-1" data-telemetry-id="coex">II · Realtek rtw89</button>
+            <button type="button" role="tab" class="filter-chip" aria-selected="false" tabindex="-1" data-telemetry-id="footprint">III · Binary Footprints</button>
           </div>
         </div>
 
@@ -563,7 +727,7 @@
             <p id="callout-value" class="callout-number">−68.6%</p>
             <p id="callout-detail" class="callout-detail">839.4 MiB stock → 263.3 MiB live</p>
             <hr class="hairline-rule">
-            <p class="callout-note">All measurements rendered via pure CSS compositor transforms with zero canvas polling loops.</p>
+            <p class="callout-note">Filaments scale purely via CSS GPU transform (`scaleX`) with zero idle polling.</p>
           </aside>
         </div>
       </div>
@@ -573,115 +737,90 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">PRIVATE &amp; CLIENT ARCHITECTURE</p>
-            <h2 id="cases-heading">Applied AI &amp; Systems Case Studies</h2>
+            <p class="section-eyebrow">ARCHIVAL INDEX · CLIENT &amp; RESEARCH</p>
+            <h2 id="cases-heading">Selected Case Archive</h2>
             <p class="section-lead">
               Sanitized architectural studies spanning Arabic legal GraphRAG, LoRA evaluation benchmarks, embedded automotive Android, and tested web platforms.
             </p>
           </div>
         </div>
 
-        <div class="cases-grid">
-          <article class="case-card">
-            <div class="case-top">
-              <p class="card-eyebrow">Applied AI · Arabic Legal GraphRAG</p>
-              <span class="case-code">CS-01</span>
+        <ol class="archive-ledger">
+          <li class="archive-row">
+            <span class="archive-index">I · CS-01</span>
+            <div class="archive-main">
+              <div class="archive-title-row">
+                <h3>Lex Suprema</h3>
+                <span class="archive-domain">Applied AI · Arabic Legal GraphRAG</span>
+              </div>
+              <p class="archive-summary">Arabic legal research over Egyptian legislation backed by Neo4j graph traversal, hybrid retrieval, reranking, and a deterministic article-citation validator.</p>
+              <p class="archive-outcome">Outcome: Zero unverified article citations admitted</p>
             </div>
-            <h3>Lex Suprema</h3>
-            <p class="card-summary">
-              Arabic legal research over Egyptian law backed by a Neo4j knowledge graph, hybrid vector + keyword retrieval, reranking, and a deterministic article-citation validator.
-            </p>
-            <p class="case-outcome">Zero unverified article citations admitted</p>
-            <ul class="tag-list" aria-label="Stack">
-              <li>Neo4j</li>
-              <li>Hybrid GraphRAG</li>
-              <li>Citation Validator</li>
-            </ul>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="lex-suprema">Architecture &amp; scope</button>
+            <div class="archive-action">
+              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="lex-suprema">Open Architecture ↗</button>
             </div>
-          </article>
+          </li>
 
-          <article class="case-card">
-            <div class="case-top">
-              <p class="card-eyebrow">Applied ML · Automated Essay Scoring</p>
-              <span class="case-code">CS-02</span>
+          <li class="archive-row">
+            <span class="archive-index">II · CS-02</span>
+            <div class="archive-main">
+              <div class="archive-title-row">
+                <h3>BirdSeye</h3>
+                <span class="archive-domain">Applied ML · Automated Essay Scoring</span>
+              </div>
+              <p class="archive-summary">LoRA fine-tuned Qwen3-4B scoring pipeline evaluated on a pre-registered 225-essay benchmark with a span-level human provenance UI.</p>
+              <p class="archive-outcome">Outcome: Pre-registered 225-essay benchmark parity</p>
             </div>
-            <h3>BirdSeye</h3>
-            <p class="card-summary">
-              LoRA fine-tuned Qwen3-4B automated essay scoring pipeline evaluated on a pre-registered 225-essay benchmark with a full-provenance human review interface.
-            </p>
-            <p class="case-outcome">Pre-registered 225-essay benchmark parity</p>
-            <ul class="tag-list" aria-label="Stack">
-              <li>LoRA Qwen3-4B</li>
-              <li>225-Essay Holdout</li>
-              <li>Provenance UI</li>
-            </ul>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="birdseye">Architecture &amp; scope</button>
+            <div class="archive-action">
+              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="birdseye">Open Architecture ↗</button>
             </div>
-          </article>
+          </li>
 
-          <article class="case-card">
-            <div class="case-top">
-              <p class="card-eyebrow">Embedded Android · Automotive</p>
-              <span class="case-code">CS-03</span>
+          <li class="archive-row">
+            <span class="archive-index">III · CS-03</span>
+            <div class="archive-main">
+              <div class="archive-title-row">
+                <h3>K2501 Car Launcher</h3>
+                <span class="archive-domain">Embedded Android · Automotive Head-Unit</span>
+              </div>
+              <p class="archive-summary">Userspace Java Android dashboard engineered for constrained Allwinner K2501 SoC RAM budgets and sunlit cabin touch contrast.</p>
+              <p class="archive-outcome">Outcome: Low-RAM cold-boot automotive UX</p>
             </div>
-            <h3>K2501 Car Launcher</h3>
-            <p class="card-summary">
-              Custom userspace Java Android automotive head-unit launcher engineered for Allwinner K2501 hardware constraints and high-contrast cabin touch ergonomics.
-            </p>
-            <p class="case-outcome">Low-RAM cold-boot automotive UX</p>
-            <ul class="tag-list" aria-label="Stack">
-              <li>Java</li>
-              <li>Android SDK</li>
-              <li>Allwinner K2501</li>
-            </ul>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="k2501-car-launcher">Architecture &amp; scope</button>
+            <div class="archive-action">
+              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="k2501-car-launcher">Open Architecture ↗</button>
             </div>
-          </article>
+          </li>
 
-          <article class="case-card">
-            <div class="case-top">
-              <p class="card-eyebrow">Staff Operations · Full-Stack AI</p>
-              <span class="case-code">CS-04</span>
+          <li class="archive-row">
+            <span class="archive-index">IV · CS-04</span>
+            <div class="archive-main">
+              <div class="archive-title-row">
+                <h3>Stage Hub</h3>
+                <span class="archive-domain">Staff Operations · Next.js 16 + OpenAI</span>
+              </div>
+              <p class="archive-summary">Workflow and deadline coordination platform managing 25 teachers across 6 departments with PostgreSQL/Prisma state tracking and AI-drafted reminders.</p>
+              <p class="archive-outcome">Outcome: 25 staff &amp; 6 departments synchronized</p>
             </div>
-            <h3>Stage Hub</h3>
-            <p class="card-summary">
-              Workflow and deadline coordination dashboard managing 25 teachers across 6 departments with AI-drafted reminders on Next.js 16, Prisma, PostgreSQL, and OpenAI API.
-            </p>
-            <p class="case-outcome">25 staff &amp; 6 departments synchronized</p>
-            <ul class="tag-list" aria-label="Stack">
-              <li>Next.js 16</li>
-              <li>Prisma / PostgreSQL</li>
-              <li>OpenAI API</li>
-            </ul>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="stage-hub">Architecture &amp; scope</button>
+            <div class="archive-action">
+              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="stage-hub">Open Architecture ↗</button>
             </div>
-          </article>
+          </li>
 
-          <article class="case-card">
-            <div class="case-top">
-              <p class="card-eyebrow">B2B Wholesale · Arabic RTL</p>
-              <span class="case-code">CS-05</span>
+          <li class="archive-row">
+            <span class="archive-index">V · CS-05</span>
+            <div class="archive-main">
+              <div class="archive-title-row">
+                <h3>Fabrika v2.0</h3>
+                <span class="archive-domain">B2B Wholesale · Arabic RTL</span>
+              </div>
+              <p class="archive-summary">Arabic RTL wholesale car-care catalog built with Node 22, Express 5, and WAL SQLite, signed cookie/CSRF admin CRUD, and 0600 online backups.</p>
+              <p class="archive-outcome">Outcome: 91 integration tests + Playwright Chromium E2E</p>
             </div>
-            <h3>Fabrika</h3>
-            <p class="card-summary">
-              Arabic RTL B2B wholesale platform built with Node 22, Express 5, and SQLite, featuring signed cookie/CSRF admin CRUD, 0600 WAL backups, and 91 behavioral tests + Playwright E2E.
-            </p>
-            <p class="case-outcome">91 integration tests + Playwright E2E green</p>
-            <ul class="tag-list" aria-label="Stack">
-              <li>Node 22 / Express 5</li>
-              <li>SQLite WAL</li>
-              <li>Playwright E2E</li>
-            </ul>
-            <div class="card-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="fabrika">Architecture &amp; scope</button>
+            <div class="archive-action">
+              <button type="button" class="btn btn-secondary btn-sm" data-dialog-kind="case" data-slug="fabrika">Open Architecture ↗</button>
             </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -689,117 +828,85 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-eyebrow">REMOTE CONSULTING · UTC+2 · EN / AR</p>
-            <h2 id="engagements-heading">Engagement Tracks</h2>
+            <p class="section-eyebrow">CONSULTING PRACTICE · UTC+2 · EN / AR</p>
+            <h2 id="engagements-heading">Practice Pillars</h2>
             <p class="section-lead">
-              Scoped contracts built around reproducible benchmarks, automated verification gates, and clean upstream-ready artifacts.
+              Scoped technical engagements anchored in empirical baselines, reproducible CI gates, and upstream-clean artifacts.
             </p>
           </div>
         </div>
 
-        <div class="tracks-grid">
-          <article class="track-card">
-            <p class="card-eyebrow">Track 01 · Systems &amp; Kernel</p>
+        <div class="practice-columns">
+          <article class="practice-col">
+            <p class="card-eyebrow">Pillar I · Systems &amp; Kernel</p>
             <h3>Rust &amp; Linux Systems Performance</h3>
-            <p class="card-summary">
-              Memory and latency optimization for Rust daemons, zero-copy V4L2/PipeWire/D-Bus pipelines, Linux wireless diagnostics, and DKMS packaging.
-            </p>
+            <p class="card-summary">Memory and latency profiling for Rust daemons, zero-copy V4L2/PipeWire/D-Bus pipelines, wireless diagnostics, and DKMS packaging.</p>
             <ul class="track-list">
-              <li>p50/p99 latency &amp; VSZ/RSS footprint profiling</li>
-              <li>Systemd daemons, polkit bounds &amp; doctor CLIs</li>
+              <li>p50/p99 latency &amp; VSZ/RSS footprint audits</li>
+              <li>systemd daemons, polkit bounds &amp; doctor CLIs</li>
               <li>checkpatch-clean kernel patches &amp; DKMS modules</li>
             </ul>
           </article>
 
-          <article class="track-card">
-            <p class="card-eyebrow">Track 02 · Applied AI</p>
-            <h3>AI Tooling, MCP &amp; Citation-Verified GraphRAG</h3>
-            <p class="card-summary">
-              Production AI systems built with strict verification gates: hardened read-only/bounded stdio MCP servers, Neo4j hybrid GraphRAG, and pre-registered LoRA evaluations.
-            </p>
+          <article class="practice-col">
+            <p class="card-eyebrow">Pillar II · Applied AI</p>
+            <h3>Hardened MCP &amp; Citation-Verified GraphRAG</h3>
+            <p class="card-summary">Production AI infrastructure guarded by deterministic validators: read-only stdio MCP servers, Neo4j hybrid GraphRAG, and pre-registered LoRA evals.</p>
             <ul class="track-list">
-              <li>Hardened stdio MCP servers with sanitization &amp; rate limits</li>
-              <li>Neo4j knowledge graphs + deterministic citation validators</li>
-              <li>LoRA fine-tuning &amp; provenance-backed human review UIs</li>
+              <li>Input-sanitized stdio MCP servers &amp; SLSA provenance</li>
+              <li>Neo4j statutory graphs + citation verification</li>
+              <li>LoRA fine-tuning &amp; provenance review interfaces</li>
             </ul>
           </article>
 
-          <article class="track-card">
-            <p class="card-eyebrow">Track 03 · Linux Desktop</p>
-            <h3>Native Linux Desktop, GTK4/GLSL &amp; Hardware Control</h3>
-            <p class="card-summary">
-              Native GTK4/Libadwaita applications, GNOME Shell 45–49 extensions with zero-FBO GLSL shaders, D3cold-safe telemetry, Arabic RTL shaping, and packaging.
-            </p>
+          <article class="practice-col">
+            <p class="card-eyebrow">Pillar III · Linux Craft</p>
+            <h3>GTK4/Libadwaita &amp; Zero-FBO GLSL</h3>
+            <p class="card-summary">Native Linux userlands with WCAG-verified color tokens, 0 fps idle GLSL GNOME Shell extensions, Arabic RTL Pango shaping, and multi-distro builds.</p>
             <ul class="track-list">
-              <li>GTK4/Libadwaita apps with WCAG-audited color tokens</li>
-              <li>0 fps idle GNOME Shell GLSL shaders &amp; 0-leak teardown</li>
-              <li>Nix, Arch, Deb, RPM, Flatpak &amp; SLSA release pipelines</li>
+              <li>Rust GTK4/Libadwaita apps with leak-free soak gates</li>
+              <li>GNOME Shell 45–49 GLSL craft &amp; 0-leak teardown</li>
+              <li>Nix, Arch AUR, Deb, RPM, Flatpak &amp; EGO automation</li>
             </ul>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="stack" class="section deferred-section" aria-labelledby="stack-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">TECHNICAL INDEX</p>
-            <h2 id="stack-heading">Engineering Stack</h2>
-          </div>
-        </div>
-
-        <div class="stack-grid">
-          <div class="stack-card">
+        <div id="stack" class="stack-folio">
+          <div class="stack-row">
             <h3>Systems &amp; Kernel</h3>
             <ul class="tag-list">
-              <li>Rust</li>
-              <li>C (Linux rtw89)</li>
-              <li>V4L2 / PipeWire</li>
-              <li>D-Bus / systemd</li>
-              <li>polkit</li>
-              <li>DKMS</li>
+              <li>Rust</li><li>C (Linux rtw89)</li><li>V4L2 / PipeWire</li><li>D-Bus / systemd</li><li>polkit</li><li>DKMS</li>
             </ul>
           </div>
-          <div class="stack-card">
-            <h3>Linux Desktop &amp; Graphics</h3>
+          <div class="stack-row">
+            <h3>Desktop &amp; Shaders</h3>
             <ul class="tag-list">
-              <li>GTK 4 / Libadwaita</li>
-              <li>GNOME Shell / GJS</li>
-              <li>GLSL / Cogl</li>
-              <li>Pango RTL</li>
-              <li>PyCairo</li>
-              <li>Nix / Flatpak</li>
+              <li>GTK 4 / Libadwaita</li><li>GNOME Shell / GJS</li><li>GLSL / Cogl</li><li>Pango RTL</li><li>PyCairo</li><li>Nix / Flatpak</li>
             </ul>
           </div>
-          <div class="stack-card">
-            <h3>Applied AI &amp; Full-Stack</h3>
+          <div class="stack-row">
+            <h3>Applied AI &amp; Web</h3>
             <ul class="tag-list">
-              <li>MCP (stdio)</li>
-              <li>Neo4j GraphRAG</li>
-              <li>PyTorch / LoRA</li>
-              <li>ONNX Runtime</li>
-              <li>TypeScript / Next.js</li>
-              <li>PostgreSQL / SQLite</li>
+              <li>MCP (stdio)</li><li>Neo4j GraphRAG</li><li>PyTorch / LoRA</li><li>ONNX Runtime</li><li>TypeScript / Next.js</li><li>PostgreSQL / SQLite</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section section-tinted deferred-section" aria-labelledby="contact-heading">
+    <section id="contact" class="section deferred-section" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="contact-panel">
+        <div class="correspondence-sheet">
           <div class="contact-intro">
-            <p class="section-eyebrow">AVAILABLE FOR REMOTE CONTRACTS · UTC+2</p>
-            <h2 id="contact-heading">Contract Scope Composer &amp; Direct Contact</h2>
+            <p class="section-eyebrow">CORRESPONDENCE DESK · CAIRO · UTC+2</p>
+            <h2 id="contact-heading">Draft a Scoped Inquiry</h2>
             <p class="section-lead">
-              Select a track and engagement depth below to draft a pre-populated email or copy a ready-to-send technical brief.
+              Select focus discipline and scope format to prepare a pre-addressed email or copy the brief straight to your clipboard.
             </p>
 
             <div class="composer-controls">
               <div class="composer-group">
-                <p class="composer-label">1 · Focus Track</p>
+                <p class="composer-label">I · Focus Discipline</p>
                 <div class="composer-pills" role="group" aria-label="Contract focus track">
                   <button type="button" class="filter-chip is-active" data-scope-track="rust-linux-systems" aria-pressed="true">Systems &amp; Kernel</button>
                   <button type="button" class="filter-chip" data-scope-track="ai-mcp-graphrag" aria-pressed="false">Applied AI &amp; MCP</button>
@@ -808,7 +915,7 @@
               </div>
 
               <div class="composer-group">
-                <p class="composer-label">2 · Engagement Format</p>
+                <p class="composer-label">II · Engagement Depth</p>
                 <div class="composer-pills" role="group" aria-label="Contract engagement format">
                   <button type="button" class="filter-chip is-active" data-scope-tier="audit" aria-pressed="true">1–2 Week Audit</button>
                   <button type="button" class="filter-chip" data-scope-tier="build" aria-pressed="false">Scoped Build</button>
@@ -819,15 +926,15 @@
           </div>
 
           <div class="composer-preview">
-            <p class="mono-meta">GENERATED CONTRACT BRIEF</p>
+            <p class="mono-meta">ADDRESSED TO HRAAFAT357@GMAIL.COM</p>
             <p id="scope-preview-title" class="scope-preview-title">Rust &amp; Linux Systems Performance — 1–2 Week Audit</p>
             <p id="scope-preview-body" class="scope-preview-body">
               Root-cause profiling, bottleneck reproduction, and concrete patch roadmap covering VSZ/RSS/p99 latency, systemd/polkit boundaries, or kernel DKMS fixes.
             </p>
             <div class="contact-actions">
-              <a id="scope-mailto-link" href="mailto:hraafat357@gmail.com?subject=Contract%20Inquiry%3A%20Rust%20%26%20Linux%20Systems%20Performance%20(1%E2%80%932%20Week%20Audit)" class="btn btn-primary">Send Scoped Brief ↗</a>
+              <a id="scope-mailto-link" href="mailto:hraafat357@gmail.com?subject=Contract%20Inquiry%3A%20Rust%20%26%20Linux%20Systems%20Performance%20(1%E2%80%932%20Week%20Audit)" class="btn btn-primary">Send Correspondence ↗</a>
               <button type="button" id="copy-scope-btn" class="btn btn-secondary">Copy Brief</button>
-              <button type="button" id="copy-email-btn" class="btn btn-ghost">Copy Email</button>
+              <button type="button" id="copy-email-btn" class="btn btn-text">Copy Address</button>
             </div>
             <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
           </div>
@@ -838,12 +945,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Hamza Gouda · MIT License · Zero CDNs · Zero Idle Timers · Self-Hosted Fonts.</p>
+      <p>&copy; 2026 Hamza Gouda · Venetian Atelier Monograph · Zero CDNs · Zero Idle Timers · Self-Hosted Fonts.</p>
       <nav aria-label="Footer" class="footer-nav">
         <a href="#systems">Exhibition</a>
-        <a href="#telemetry">Telemetry</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="#engagements">Engagements</a>
+        <a href="#telemetry">Benchmarks</a>
+        <a href="#case-studies">Archive</a>
+        <a href="#engagements">Practice</a>
         <a href="https://github.com/hamza-gouda1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>

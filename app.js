@@ -8,30 +8,28 @@ import {
 } from "./data/portfolio.js";
 
 const STORAGE_KEY = "color-scheme";
+const ROOM_KEY = "atelier-room";
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
 const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const themeToggle = document.getElementById("theme-toggle");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const themeToggle = document.getElementById("theme-toggle");
+const roomToggle = document.getElementById("room-toggle");
+const roomLabel = document.getElementById("room-label");
 
-function readStoredScheme() {
+function readStored(key, allowed) {
   try {
-    const val = localStorage.getItem(STORAGE_KEY);
-    return val === "light" || val === "dark" ? val : null;
+    const val = localStorage.getItem(key);
+    return allowed.includes(val) ? val : null;
   } catch {
     return null;
   }
 }
 
-function writeStoredScheme(value) {
+function writeStored(key, value) {
   try {
-    if (value === null) {
-      localStorage.removeItem(STORAGE_KEY);
-    } else {
-      localStorage.setItem(STORAGE_KEY, value);
-    }
-  } catch {
-    // Ignore storage access errors in restricted browsing contexts.
-  }
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {}
 }
 
 function getSystemScheme() {
@@ -47,23 +45,26 @@ function getEffectiveScheme() {
 
 function syncThemeToggleState() {
   if (!themeToggle) return;
-  const isDark = getEffectiveScheme() === "dark";
-  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-pressed", String(getEffectiveScheme() === "dark"));
 }
 
 function toggleColorScheme() {
   if (!colorSchemeMeta) return;
   const next = getEffectiveScheme() === "dark" ? "light" : "dark";
-  const system = getSystemScheme();
-
-  if (next === system) {
-    writeStoredScheme(null);
+  if (next === getSystemScheme()) {
+    writeStored(STORAGE_KEY, null);
     colorSchemeMeta.content = "light dark";
   } else {
-    writeStoredScheme(next);
+    writeStored(STORAGE_KEY, next);
     colorSchemeMeta.content = next;
   }
   syncThemeToggleState();
+}
+
+function syncRoomState() {
+  const isBordeaux = document.documentElement.dataset.room === "bordeaux";
+  if (roomToggle) roomToggle.setAttribute("aria-pressed", String(isBordeaux));
+  if (roomLabel) roomLabel.textContent = isBordeaux ? "Obsidian Espresso" : "Bordeaux Tint";
 }
 
 if (themeToggle && colorSchemeMeta) {
@@ -71,19 +72,46 @@ if (themeToggle && colorSchemeMeta) {
   themeToggle.addEventListener("click", toggleColorScheme);
 
   window.addEventListener("storage", (event) => {
-    if (event.key !== null && event.key !== STORAGE_KEY) return;
-    const stored = readStoredScheme();
-    colorSchemeMeta.content = stored ?? "light dark";
-    syncThemeToggleState();
+    if (event.key === STORAGE_KEY || event.key === null) {
+      const stored = readStored(STORAGE_KEY, ["light", "dark"]);
+      colorSchemeMeta.content = stored ?? "light dark";
+      syncThemeToggleState();
+    }
+    if (event.key === ROOM_KEY || event.key === null) {
+      const r = readStored(ROOM_KEY, ["bordeaux", "obsidian"]);
+      if (r) document.documentElement.dataset.room = r;
+      else delete document.documentElement.dataset.room;
+      syncRoomState();
+    }
   });
 
-  // Never clear stored override on matchMedia changes; only refresh UI state.
-  darkMediaQuery.addEventListener("change", () => {
-    syncThemeToggleState();
+  darkMediaQuery.addEventListener("change", syncThemeToggleState);
+}
+
+if (roomToggle) {
+  syncRoomState();
+  roomToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.room === "bordeaux" ? "obsidian" : "bordeaux";
+    document.documentElement.dataset.room = next;
+    writeStored(ROOM_KEY, next);
+    syncRoomState();
   });
 }
 
-// DOM Helper Utilities (strictly avoiding innerHTML / string injection)
+// Subtle pointer candlelight drift on Hero (zero idle rAF loops)
+const heroEl = document.querySelector(".hero");
+const heroCandle = document.querySelector(".hero-candlelight");
+if (heroEl && heroCandle && !reducedMotionQuery.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  heroEl.addEventListener("pointermove", (event) => {
+    const rect = heroEl.getBoundingClientRect();
+    const xPct = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+    const yPct = Math.round(((event.clientY - rect.top) / rect.height) * 100);
+    heroCandle.style.setProperty("--lx", `${xPct}%`);
+    heroCandle.style.setProperty("--ly", `${yPct}%`);
+  });
+}
+
+// DOM Helper Utilities (strictly avoiding innerHTML)
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -93,9 +121,7 @@ function el(tag, className, text) {
 
 function buildTagList(items) {
   const ul = el("ul", "tag-list");
-  for (const item of items) {
-    ul.appendChild(el("li", "", item));
-  }
+  for (const item of items) ul.appendChild(el("li", "", item));
   return ul;
 }
 
@@ -130,7 +156,8 @@ function withViewTransition(callback) {
   }
 }
 
-// 1. Hero 6-Plate Exhibition Switcher
+// Hero 6-Plate Exhibition Switcher
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 const plateTabs = Array.from(document.querySelectorAll(".plate-tab[data-plate-slug]"));
 const exhibitionPlateLabel = document.getElementById("exhibition-plate-label");
 const exhibitionSource = document.getElementById("exhibition-source");
@@ -140,17 +167,18 @@ const exhibitionStat = document.getElementById("exhibition-stat");
 const exhibitionInspectBtn = document.getElementById("exhibition-inspect-btn");
 
 function setExhibitionPlate(slug) {
-  const system = FLAGSHIP_SYSTEMS.find((item) => item.slug === slug);
-  if (!system || !exhibitionImg || !exhibitionSource) return;
+  const idx = FLAGSHIP_SYSTEMS.findIndex((item) => item.slug === slug);
+  if (idx < 0 || !exhibitionImg || !exhibitionSource) return;
+  const system = FLAGSHIP_SYSTEMS[idx];
 
-  const update = () => {
+  withViewTransition(() => {
     exhibitionSource.srcset = system.media.webp ?? "";
     exhibitionImg.src = system.media.fallback;
     exhibitionImg.alt = system.media.alt;
     exhibitionImg.width = system.media.width;
     exhibitionImg.height = system.media.height;
     if (exhibitionPlateLabel) {
-      exhibitionPlateLabel.textContent = `PLATE ${system.plate} / 06 · ${system.version.toUpperCase()}`;
+      exhibitionPlateLabel.textContent = `PLATE ${ROMAN[idx]} / VI · ${system.version.toUpperCase()}`;
     }
     if (exhibitionTitle) exhibitionTitle.textContent = system.title;
     if (exhibitionStat) exhibitionStat.textContent = system.captionStat;
@@ -162,15 +190,11 @@ function setExhibitionPlate(slug) {
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
     }
-  };
-
-  withViewTransition(update);
+  });
 }
 
 for (const tab of plateTabs) {
-  tab.addEventListener("click", () => {
-    setExhibitionPlate(tab.dataset.plateSlug ?? "");
-  });
+  tab.addEventListener("click", () => setExhibitionPlate(tab.dataset.plateSlug ?? ""));
   tab.addEventListener("keydown", (event) => {
     const idx = plateTabs.indexOf(tab);
     let nextIdx = -1;
@@ -186,13 +210,13 @@ for (const tab of plateTabs) {
   });
 }
 
-// 2. Flagship Systems Filter + View Transitions + Fine-Pointer Card Spotlight
+// Exhibition Spread Filtering (View Transitions)
 const filterButtons = Array.from(document.querySelectorAll(".filter-chip[data-filter]"));
 const systemCards = Array.from(document.querySelectorAll("#systems-grid .system-card"));
 const filterStatus = document.getElementById("systems-filter-status");
 
 function applyFilter(filterId) {
-  const update = () => {
+  withViewTransition(() => {
     let visibleCount = 0;
     for (const card of systemCards) {
       const categories = (card.dataset.categories ?? "").split(/\s+/).filter(Boolean);
@@ -200,43 +224,258 @@ function applyFilter(filterId) {
       card.hidden = !matches;
       if (matches) visibleCount += 1;
     }
-
     for (const button of filterButtons) {
       const active = button.dataset.filter === filterId;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     }
-
     if (filterStatus) {
-      const activeLabel = filterButtons.find((b) => b.dataset.filter === filterId)?.textContent?.trim() ?? "All Systems";
+      const activeLabel = filterButtons.find((b) => b.dataset.filter === filterId)?.textContent?.trim() ?? "All Plates";
       filterStatus.textContent =
         filterId === "all"
           ? `Showing ${visibleCount} of ${systemCards.length} flagship systems`
           : `Showing ${visibleCount} of ${systemCards.length} flagship systems for ${activeLabel}`;
     }
-  };
-
-  withViewTransition(update);
+  });
 }
 
 for (const button of filterButtons) {
-  button.addEventListener("click", () => {
-    applyFilter(button.dataset.filter ?? "all");
+  button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all"));
+}
+
+// =========================================================================
+// Playable Studio Instruments Embedded Inside Spreads I–VI
+// =========================================================================
+
+// Instrument I: Bordeaux Pigment & WCAG 2.1 Atelier
+const PIGMENT_SPECIMENS = {
+  wine: { name: "Wine-Obsidian", bg: "#14090D", fg: "#F6EFE6", wcag: "16.8 : 1 · AAA (Wine-Obsidian)" },
+  travertine: { name: "Sunlit Travertine", bg: "#F4EDE3", fg: "#1F1116", wcag: "15.1 : 1 · AAA (Travertine Paper)" },
+  merlot: { name: "Aged Merlot", bg: "#7E1C38", fg: "#FFFBF7", wcag: "8.9 : 1 · AAA (Merlot Accent)" },
+  champagne: { name: "Burnished Champagne", bg: "#E3C592", fg: "#14090D", wcag: "11.4 : 1 · AAA (Antique Gold)" },
+  rose: { name: "Coral Rose", bg: "#F5859E", fg: "#14090D", wcag: "7.8 : 1 · AAA (Telemetry Coral)" }
+};
+
+const swatchButtons = Array.from(document.querySelectorAll(".swatch-btn[data-swatch]"));
+const pigmentSpecimen = document.getElementById("pigment-specimen");
+const pigmentName = document.getElementById("pigment-name");
+const pigmentHex = document.getElementById("pigment-hex");
+const wcagReadout = document.getElementById("wcag-readout");
+
+for (const btn of swatchButtons) {
+  btn.addEventListener("click", () => {
+    const spec = PIGMENT_SPECIMENS[btn.dataset.swatch ?? "wine"];
+    if (!spec) return;
+    for (const s of swatchButtons) {
+      const active = s === btn;
+      s.classList.toggle("is-active", active);
+      s.setAttribute("aria-pressed", String(active));
+    }
+    if (pigmentSpecimen) {
+      pigmentSpecimen.style.setProperty("--spec-bg", spec.bg);
+      pigmentSpecimen.style.setProperty("--spec-fg", spec.fg);
+    }
+    if (pigmentName) pigmentName.textContent = spec.name;
+    if (pigmentHex) pigmentHex.textContent = `${spec.bg} · Ink ${spec.fg}`;
+    if (wcagReadout) wcagReadout.textContent = spec.wcag;
   });
 }
 
-const systemsGrid = document.getElementById("systems-grid");
-if (systemsGrid && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  systemsGrid.addEventListener("pointermove", (event) => {
-    const card = event.target instanceof Element ? event.target.closest(".system-card") : null;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${Math.round(event.clientX - rect.left)}px`);
-    card.style.setProperty("--my", `${Math.round(event.clientY - rect.top)}px`);
+// Instrument II: Hippocrene Analytic Damped-Spring & Arabic RTL Lyrics Toy
+const ARABIC_VERSES = [
+  "في يومي، في نومي",
+  "وقلبي وروحي",
+  "ومين غيرك يداوي جروحي؟",
+  "أنا ما أنساش دفا حضنك",
+  "وطبطبتك على قلبي"
+];
+const springLine = document.getElementById("spring-arabic-line");
+const springFps = document.getElementById("spring-fps-readout");
+const pluckBtn = document.getElementById("pluck-spring-btn");
+const springScrub = document.getElementById("spring-scrub");
+let springRaf = 0;
+
+if (springScrub && springLine) {
+  springScrub.addEventListener("input", () => {
+    const val = Number(springScrub.value);
+    const idx = Math.min(ARABIC_VERSES.length - 1, Math.floor((val / 100) * ARABIC_VERSES.length));
+    springLine.textContent = ARABIC_VERSES[idx];
   });
 }
 
-// 3. Interactive Hardware Telemetry Comparator
+if (pluckBtn && springLine && springFps) {
+  pluckBtn.addEventListener("click", () => {
+    cancelAnimationFrame(springRaf);
+    const nextIdx = (ARABIC_VERSES.indexOf(springLine.textContent ?? "") + 1) % ARABIC_VERSES.length;
+    springLine.textContent = ARABIC_VERSES[nextIdx];
+    if (springScrub) springScrub.value = String(Math.round(((nextIdx + 0.5) / ARABIC_VERSES.length) * 100));
+
+    if (reducedMotionQuery.matches) {
+      springFps.textContent = "0.0 FPS · SETTLED (REDUCED)";
+      return;
+    }
+
+    const t0 = performance.now();
+    let prevTs = t0;
+    const step = (now) => {
+      const dt = Math.max(1, now - prevTs);
+      prevTs = now;
+      const elapsedS = (now - t0) / 1000;
+      // Analytic critically-damped harmonic envelope matching Hippocrene design
+      const envelope = Math.exp(-4.8 * elapsedS);
+      const disp = 14 * envelope * Math.cos(17 * elapsedS);
+      const scale = 1 + 0.04 * envelope * Math.cos(14 * elapsedS);
+      springLine.style.setProperty("--spring-y", `${disp.toFixed(2)}px`);
+      springLine.style.setProperty("--spring-s", scale.toFixed(4));
+      const fps = Math.min(165, Math.round(1000 / dt));
+      if (envelope > 0.012 && elapsedS < 1.35) {
+        springFps.textContent = `${fps}.0 FPS · SPRINGING`;
+        springRaf = requestAnimationFrame(step);
+      } else {
+        springLine.style.setProperty("--spring-y", "0px");
+        springLine.style.setProperty("--spring-s", "1");
+        springFps.textContent = "0.0 FPS · SETTLED";
+      }
+    };
+    springRaf = requestAnimationFrame(step);
+  });
+}
+
+// Instrument III: Espial Trust-Boundary Source Probe
+const ESPIAL_TRACES = {
+  codex: { path: "~/.codex/auth.json", tool: "get_quota()", badge: "0 WRITES · 45% WEEK LEFT" },
+  antigravity: { path: "local Antigravity store", tool: "recommend_account()", badge: "0 WRITES · MULTI-ACCOUNT" },
+  claude: { path: "~/.claude/.credentials.json", tool: "get_quota_history()", badge: "0 WRITES · ZERO MITM" },
+  zai: { path: "local Z.ai store", tool: "get_alerts()", badge: "0 WRITES · SANITIZED STDIO" }
+};
+const probeChips = Array.from(document.querySelectorAll(".probe-chip[data-espial-src]"));
+const espialTraceReadout = document.getElementById("espial-trace-readout");
+const espialTraceBadge = document.getElementById("espial-trace-badge");
+
+for (const chip of probeChips) {
+  chip.addEventListener("click", () => {
+    const info = ESPIAL_TRACES[chip.dataset.espialSrc ?? "codex"];
+    if (!info || !espialTraceReadout) return;
+    for (const c of probeChips) {
+      const active = c === chip;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", String(active));
+    }
+    const codeSrc = document.createElement("code");
+    codeSrc.textContent = info.path;
+    const codeSafe = document.createElement("code");
+    codeSafe.textContent = "0 unsafe";
+    const codeTool = document.createElement("code");
+    codeTool.textContent = info.tool;
+    espialTraceReadout.replaceChildren(
+      codeSrc,
+      document.createTextNode(" → Rust Parser ("),
+      codeSafe,
+      document.createTextNode(") ┄┄ Airgap ┄┄→ "),
+      codeTool
+    );
+    if (espialTraceBadge) espialTraceBadge.textContent = info.badge;
+  });
+}
+
+// Instrument IV: Asusius D3cold Sleep Guard Toggle
+const d3Buttons = Array.from(document.querySelectorAll("[data-d3-mode]"));
+const d3Badge = document.getElementById("d3cold-badge");
+const d3Detail = document.getElementById("d3cold-detail");
+
+for (const btn of d3Buttons) {
+  btn.addEventListener("click", () => {
+    const isSafe = btn.dataset.d3Mode === "safe";
+    for (const b of d3Buttons) {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    }
+    if (d3Badge) d3Badge.textContent = isSafe ? "0 W · SUSPENDED (SAFE)" : "~10 W · WOKEN EVERY TICK";
+    if (d3Detail) {
+      d3Detail.textContent = isSafe
+        ? "Reads PCI power_state first · Skips NVML while D3cold · Saves ~8–12 W battery"
+        : "Unconditional NVML/CUDA init wakes PCIe D0 repeatedly — draining battery & heating laptop";
+    }
+  });
+}
+
+// Instrument V: rtw89 TDMA Visualizer + IntersectionObserver Pause + WCAG 2.2.2 Pause Button
+const coexBox = document.getElementById("coex-visualizer");
+const coexButtons = Array.from(document.querySelectorAll("[data-coex-mode]"));
+const coexPauseBtn = document.getElementById("coex-pause-btn");
+const coexStatusLine = document.getElementById("coex-status-line");
+let coexUserPaused = false;
+
+function syncCoexPause(offscreen) {
+  if (!coexBox) return;
+  coexBox.classList.toggle("is-paused", coexUserPaused || offscreen);
+}
+
+for (const btn of coexButtons) {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.coexMode === "stock" ? "stock" : "patched";
+    for (const b of coexButtons) {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    }
+    if (coexBox) coexBox.dataset.state = mode;
+    if (coexStatusLine) {
+      coexStatusLine.textContent =
+        mode === "patched"
+          ? "Patched v2.0.0: Valid BTC slots · 0 audio stalls · Mainline v7.3+ verified"
+          : "Stock rtw89: 35/35 SET_CX_POLICY FW refusals · Severe A2DP drops under 25 Mbit/s Wi-Fi";
+    }
+  });
+}
+
+if (coexPauseBtn) {
+  coexPauseBtn.addEventListener("click", () => {
+    coexUserPaused = !coexUserPaused;
+    coexPauseBtn.textContent = coexUserPaused ? "Play" : "Pause";
+    syncCoexPause(false);
+  });
+}
+
+if (coexBox && "IntersectionObserver" in window) {
+  const obs = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      syncCoexPause(!entry.isIntersecting);
+    }
+  }, { threshold: 0.05 });
+  obs.observe(coexBox);
+}
+
+// Instrument VI: Gaze Turbo Real-Time Millisecond Shutter Race
+const raceBtn = document.getElementById("race-trigger-btn");
+const raceTurboBar = document.getElementById("race-turbo-bar");
+const raceStockBar = document.getElementById("race-stock-bar");
+const raceTurboTime = document.getElementById("race-turbo-time");
+const raceStockTime = document.getElementById("race-stock-time");
+
+if (raceBtn && raceTurboBar && raceStockBar) {
+  raceBtn.addEventListener("click", () => {
+    if (reducedMotionQuery.matches) {
+      raceTurboBar.style.setProperty("--race-scale", "0.605");
+      raceStockBar.style.setProperty("--race-scale", "1");
+      return;
+    }
+    raceTurboBar.style.transition = "none";
+    raceStockBar.style.transition = "none";
+    raceTurboBar.style.setProperty("--race-scale", "0");
+    raceStockBar.style.setProperty("--race-scale", "0");
+    void raceTurboBar.offsetWidth;
+    raceTurboBar.style.transition = "transform 325ms cubic-bezier(0.22, 1, 0.36, 1)";
+    raceStockBar.style.transition = "transform 537ms linear";
+    raceTurboBar.style.setProperty("--race-scale", "0.605");
+    raceStockBar.style.setProperty("--race-scale", "1");
+    if (raceTurboTime) raceTurboTime.textContent = "325.0 ms WINNER (−39.5%)";
+    if (raceStockTime) raceStockTime.textContent = "537.3 ms stock (+212.3 ms slower)";
+  });
+}
+
+// Interactive Hardware Telemetry Comparator
 const telemetryTabs = Array.from(document.querySelectorAll("[data-telemetry-id]"));
 const telemetryEyebrow = document.getElementById("telemetry-eyebrow");
 const telemetryTitle = document.getElementById("telemetry-title");
@@ -249,7 +488,6 @@ const calloutValue = document.getElementById("callout-value");
 const calloutDetail = document.getElementById("callout-detail");
 
 let activeSpecimenId = "gaze";
-let activeModeId = "latency";
 
 function renderTelemetryRows(mode) {
   if (!telemetryBars) return;
@@ -281,7 +519,6 @@ function renderTelemetrySpecimen(specimenId, modeId) {
   const spec = TELEMETRY_SPECIMENS.find((s) => s.id === specimenId) ?? TELEMETRY_SPECIMENS[0];
   const mode = spec.modes.find((m) => m.id === modeId) ?? spec.modes[0];
   activeSpecimenId = spec.id;
-  activeModeId = mode.id;
 
   if (telemetryEyebrow) telemetryEyebrow.textContent = spec.eyebrow;
   if (telemetryTitle) telemetryTitle.textContent = spec.title;
@@ -314,9 +551,7 @@ function renderTelemetrySpecimen(specimenId, modeId) {
 }
 
 for (const tab of telemetryTabs) {
-  tab.addEventListener("click", () => {
-    renderTelemetrySpecimen(tab.dataset.telemetryId ?? "gaze", "");
-  });
+  tab.addEventListener("click", () => renderTelemetrySpecimen(tab.dataset.telemetryId ?? "gaze", ""));
   tab.addEventListener("keydown", (event) => {
     const idx = telemetryTabs.indexOf(tab);
     let nextIdx = -1;
@@ -338,7 +573,7 @@ if (telemetryModes) {
   });
 }
 
-// 4. Interactive Contract Scope Composer
+// Correspondence Desk / Scope Composer
 const scopeTrackButtons = Array.from(document.querySelectorAll("[data-scope-track]"));
 const scopeTierButtons = Array.from(document.querySelectorAll("[data-scope-tier]"));
 const scopePreviewTitle = document.getElementById("scope-preview-title");
@@ -405,7 +640,7 @@ if (copyScopeBtn && copyEmailStatus) {
       await navigator.clipboard.writeText(`To: ${PROFILE.email}\nSubject: ${subject}\n\n${body}`);
       copyEmailStatus.textContent = `Copied scoped brief (${subject}) to clipboard.`;
     } catch {
-      copyEmailStatus.textContent = `Send directly to ${PROFILE.email} — ${subject}`;
+      copyEmailStatus.textContent = `Direct address: ${PROFILE.email} — ${subject}`;
     }
   });
 }
@@ -421,7 +656,7 @@ if (copyEmailBtn && copyEmailStatus) {
   });
 }
 
-// 5. Native Top-Layer <dialog> Exit Animation Fallback + Dual-Mode Inspector / Command Palette
+// Native Top-Layer <dialog> Exit Animation Fallback + Dual-Mode Inspector / Index Palette
 const detailDialog = document.getElementById("detail-dialog");
 const dialogEyebrow = document.getElementById("dialog-eyebrow");
 const dialogTitle = document.getElementById("dialog-title");
@@ -487,9 +722,7 @@ function buildSystemDialogContent(system) {
   const highlightsSection = el("section", "dialog-section");
   highlightsSection.appendChild(el("h2", "", "Verified Engineering Highlights"));
   const ul = el("ul", "dialog-list");
-  for (const point of system.highlights) {
-    ul.appendChild(el("li", "", point));
-  }
+  for (const point of system.highlights) ul.appendChild(el("li", "", point));
   highlightsSection.appendChild(ul);
   fragment.appendChild(highlightsSection);
 
@@ -513,10 +746,10 @@ function buildSystemDialogContent(system) {
   const prev = FLAGSHIP_SYSTEMS[(idx - 1 + FLAGSHIP_SYSTEMS.length) % FLAGSHIP_SYSTEMS.length];
   const next = FLAGSHIP_SYSTEMS[(idx + 1) % FLAGSHIP_SYSTEMS.length];
   const stepGroup = el("div", "dialog-step-group");
-  const prevBtn = el("button", "btn btn-ghost btn-sm", `← ${prev.plate}`);
+  const prevBtn = el("button", "btn btn-secondary btn-sm", `← Plate ${ROMAN[(idx - 1 + FLAGSHIP_SYSTEMS.length) % FLAGSHIP_SYSTEMS.length]}`);
   prevBtn.type = "button";
   prevBtn.addEventListener("click", () => openDetailDialog("system", prev.slug));
-  const nextBtn = el("button", "btn btn-ghost btn-sm", `Plate ${next.plate} →`);
+  const nextBtn = el("button", "btn btn-secondary btn-sm", `Plate ${ROMAN[(idx + 1) % FLAGSHIP_SYSTEMS.length]} →`);
   nextBtn.type = "button";
   nextBtn.addEventListener("click", () => openDetailDialog("system", next.slug));
   stepGroup.append(prevBtn, nextBtn);
@@ -551,9 +784,7 @@ function buildCaseDialogContent(study) {
   const highlightsSection = el("section", "dialog-section");
   highlightsSection.appendChild(el("h2", "", "Implementation & Verification"));
   const ul = el("ul", "dialog-list");
-  for (const item of study.highlights) {
-    ul.appendChild(el("li", "", item));
-  }
+  for (const item of study.highlights) ul.appendChild(el("li", "", item));
   highlightsSection.appendChild(ul);
   fragment.appendChild(highlightsSection);
 
@@ -567,20 +798,19 @@ function buildCaseDialogContent(study) {
   mailLink.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(`Inquiry: ${study.title}`)}`;
   ctaRow.appendChild(mailLink);
   fragment.appendChild(ctaRow);
-
   return fragment;
 }
 
 function getCommandEntries() {
   const entries = [];
-  for (const s of FLAGSHIP_SYSTEMS) {
+  FLAGSHIP_SYSTEMS.forEach((s, idx) => {
     entries.push({
       title: s.title,
-      meta: `PLATE ${s.plate} · ${s.version}`,
+      meta: `PLATE ${ROMAN[idx]} · ${s.version}`,
       keywords: `${s.title} ${s.eyebrow} ${s.stack.join(" ")}`.toLowerCase(),
       run: () => openDetailDialog("system", s.slug)
     });
-  }
+  });
   for (const c of CASE_STUDIES) {
     entries.push({
       title: c.title,
@@ -600,8 +830,8 @@ function getCommandEntries() {
       }
     },
     {
-      title: "Jump to Contract Scope Composer",
-      meta: "HIRE / CONTACT",
+      title: "Jump to Correspondence Desk",
+      meta: "CONTRACT / EMAIL",
       keywords: "contact hire contract scope email".toLowerCase(),
       run: async () => {
         await closeTopLayer(detailDialog);
@@ -609,9 +839,9 @@ function getCommandEntries() {
       }
     },
     {
-      title: "Toggle Obsidian / Travertine Theme",
-      meta: "APPEARANCE",
-      keywords: "theme dark light obsidian travertine color scheme".toLowerCase(),
+      title: "Switch Atelier Dark / Sunlit Travertine",
+      meta: "LIGHTING",
+      keywords: "theme dark light travertine espresso bordeaux".toLowerCase(),
       run: () => toggleColorScheme()
     }
   );
@@ -622,8 +852,8 @@ function openCommandPalette() {
   if (!detailDialog || !dialogEyebrow || !dialogTitle || !dialogBody) return;
   detailDialog.dataset.mode = "palette";
   detailDialog.removeAttribute("data-closing");
-  dialogEyebrow.textContent = "MONOGRAPH NAVIGATION · KEYBOARD JUMP";
-  dialogTitle.textContent = "Jump to Plate, Study, or Action";
+  dialogEyebrow.textContent = "MONOGRAPH INDEX · KEYBOARD JUMP";
+  dialogTitle.textContent = "Jump to Plate, Study, or Instrument";
 
   const entries = getCommandEntries();
   let selectedIdx = 0;
@@ -632,8 +862,8 @@ function openCommandPalette() {
   const input = document.createElement("input");
   input.type = "search";
   input.className = "palette-input";
-  input.placeholder = "Type a project (bordeaux, hippocrene, espial, rtw89, lex suprema)…";
-  input.setAttribute("aria-label", "Filter plates, case studies, and actions");
+  input.placeholder = "Type a work (bordeaux, hippocrene, espial, rtw89, lex suprema)…";
+  input.setAttribute("aria-label", "Filter exhibition plates, case studies, and actions");
   wrap.appendChild(input);
 
   const resultsBox = el("div", "palette-results");
@@ -642,7 +872,7 @@ function openCommandPalette() {
   function renderResults() {
     const frag = document.createDocumentFragment();
     if (filtered.length === 0) {
-      frag.appendChild(el("p", "card-summary", "No matching plates or commands."));
+      frag.appendChild(el("p", "card-summary", "No matching plates or entries."));
     } else {
       selectedIdx = Math.max(0, Math.min(selectedIdx, filtered.length - 1));
       filtered.forEach((entry, idx) => {
@@ -692,9 +922,10 @@ function openDetailDialog(kind, slug) {
   detailDialog.removeAttribute("data-closing");
 
   if (kind === "system") {
-    const system = FLAGSHIP_SYSTEMS.find((item) => item.slug === slug);
-    if (!system) return;
-    dialogEyebrow.textContent = `PLATE ${system.plate} · ${system.eyebrow} · ${system.version}`;
+    const idx = FLAGSHIP_SYSTEMS.findIndex((item) => item.slug === slug);
+    if (idx < 0) return;
+    const system = FLAGSHIP_SYSTEMS[idx];
+    dialogEyebrow.textContent = `PLATE ${ROMAN[idx]} · ${system.eyebrow} · ${system.version}`;
     dialogTitle.textContent = system.title;
     dialogBody.replaceChildren(buildSystemDialogContent(system));
   } else if (kind === "case") {
@@ -716,9 +947,7 @@ document.addEventListener("click", (event) => {
   openDetailDialog(trigger.dataset.dialogKind ?? "", trigger.dataset.slug ?? "");
 });
 
-if (paletteTrigger) {
-  paletteTrigger.addEventListener("click", openCommandPalette);
-}
+if (paletteTrigger) paletteTrigger.addEventListener("click", openCommandPalette);
 
 document.addEventListener("keydown", (event) => {
   const mod = event.metaKey || event.ctrlKey;
@@ -743,9 +972,8 @@ if (detailDialog) {
     detailDialog.returnValue = "";
   });
 
-  // Safari fallback for closedby="any": dismiss only when pointerdown & click occur outside dialog rect.
+  // Safari fallback for closedby="any"
   let backdropPointerDown = false;
-
   detailDialog.addEventListener("pointerdown", (event) => {
     if (event.target !== detailDialog) {
       backdropPointerDown = false;
@@ -753,10 +981,8 @@ if (detailDialog) {
     }
     const rect = detailDialog.getBoundingClientRect();
     backdropPointerDown =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
+      event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom;
   });
 
   detailDialog.addEventListener("click", (event) => {
@@ -766,17 +992,13 @@ if (detailDialog) {
     }
     const rect = detailDialog.getBoundingClientRect();
     const clickedOutside =
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom;
+      event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom;
     backdropPointerDown = false;
-    if (clickedOutside) {
-      closeTopLayer(detailDialog);
-    }
+    if (clickedOutside) closeTopLayer(detailDialog);
   });
 }
 
-// Initialize telemetry & composer state once without touching DOM animations on load
+// Initialize static view once
 renderTelemetrySpecimen("gaze", "latency");
 syncScopeComposer();
