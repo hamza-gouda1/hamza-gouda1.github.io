@@ -51,13 +51,15 @@ export const FLAGSHIP_SYSTEMS = [
       "Direct-stage zero-FBO GLSL liquid notches, metaball pours, and radial SDF icon aura at 0 fps idle.",
       "GNOME 49 compatibility verified (removed deprecated Meta.Window.get_maximized / MaximizeFlags paths).",
       "Native Rust GTK4/Libadwaita Studio control center (777 KiB) paired with an 846 KiB CLI.",
-      "378/378 WCAG 2.1 pairs, 38/38 headless GNOME Shell 46 frame-trace QA checks, and 31/31 automated repo checks."
+      "378/378 WCAG 2.1 pairs, 38/38 headless GNOME Shell 46 frame-trace QA checks, and 31/31 automated repo checks.",
+      "Featured in fosslife/awesome-ricing (PR #97 merged) alongside 2 dash-to-dock fixes merged in XDock."
     ],
     architecture:
       "Separates declarative Bordeaux color tokens and WCAG pair verification from direct-stage Clutter/Cogl shader uniforms, ensuring zero offscreen FBO allocations during steady-state desktop sessions while keeping bootloader and display-manager mutations transactionally reversible.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
-      { label: "Release v0.4.4", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" }
+      { label: "Release v0.4.4", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" },
+      { label: "awesome-ricing (Merged)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
     ]
   },
   {
@@ -130,7 +132,7 @@ export const FLAGSHIP_SYSTEMS = [
       "2.11 MiB stripped Rust CLI and daemon across 53 crates with strictly 0 unsafe blocks.",
       "Hardened read-only stdio MCP server with input sanitization, bounded output, and rate limits.",
       "Zero-polling GNOME Shell 45–49 indicator plus espial doctor self-diagnostics.",
-      "Published on crates.io and Glama MCP directory with SLSA provenance and EGO archives."
+      "Published on crates.io, Glama, and mcpservers.org with SLSA provenance and EGO archives."
     ],
     architecture:
       "Three-layer Rust workspace isolates local state parsing, burn-rate forecasting, and a read-only stdio MCP surface. The GNOME Shell indicator subscribes via D-Bus/file signals with zero background timer polling.",
@@ -172,7 +174,7 @@ export const FLAGSHIP_SYSTEMS = [
     highlights: [
       "Rust workspace core (`asusius-cli`, `asusiusd` 2.34 MiB, `asusius-helper` 339 KiB `forbid(unsafe_code)`) with SO_PEERCRED `0600` IPC.",
       "D3cold-safe discrete GPU telemetry + Wake-Culprit Detector + Transaction Scenario rollback.",
-      "Registered on Official MCP Registry (`io.github.hamza-gouda1/asusius`), PyPI, and Glama MCP.",
+      "Registered on Official MCP Registry (`io.github.hamza-gouda1/asusius`), PyPI, Glama, mcpservers.org, Serverdex (#2/445 IoT & Devices · Grade A), and mcprush (Grade A).",
       "Backed by 2,088 automated Rust, Python, and GJS tests plus SLSA-attested release archives."
     ],
     architecture:
@@ -182,7 +184,8 @@ export const FLAGSHIP_SYSTEMS = [
       { label: "PyPI (asusius)", url: "https://pypi.org/project/asusius/" },
       { label: "Glama MCP", url: "https://glama.ai/mcp/servers/hamza-gouda1/asusius" },
       { label: "mcpservers.org", url: "https://mcpservers.org/servers/hamza-gouda1/asusius" },
-      { label: "Serverdex (#2 IoT)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
+      { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
+      { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" },
       { label: "Release v0.4.0", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v0.4.0" },
       { label: "Quickstart", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" }
     ]
