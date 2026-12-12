@@ -187,7 +187,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-gaze.jpg",
       width: 1200,
       height: 750,
-      alt: "Matte obsidian laptop bezel awakening with a monochrome optical sensor beside an 850 nm ruby-crimson infrared pinpoint pulse"
+      alt: "Low-key chiaroscuro portrait swept by an 850 nm ruby-crimson horizontal infrared scan band revealing monochrome eye clarity"
     },
     metrics: [
       { label: "Upstream PRs", value: "5 merged" },
@@ -224,7 +224,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/espial-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Espial dark GNOME monitor displaying Codex and Antigravity quota bars, reset countdowns, and account switch recommendations"
+      alt: "Venetian ochre watchtower circular travertine oculus with a brushed champagne-brass spyglass telescope angled downward scanning a golden-hour sea"
     },
     metrics: [
       { label: "Stripped Binary", value: "2.11 MiB" },
