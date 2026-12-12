@@ -155,18 +155,24 @@ def main() -> int:
         if dlg.get("aria-labelledby") != "dialog-title":
             fail("Dialog must reference aria-labelledby='dialog-title'", errors)
 
-    # 5. Flagship anchor IDs
+    # 5. Flagship & commercial anchor IDs
     expected_slugs = [
+        "birdseye",
+        "lex-suprema",
         "bordeaux-gnome",
         "espial",
         "hippocrene",
         "asusius",
         "rtl8852ce-bt-coex",
         "gaze-turbo",
+        "fabrika",
+        "stage-hub",
     ]
     for slug in expected_slugs:
         if slug not in parser.ids:
             fail(f"Missing flagship anchor ID #{slug}", errors)
+    if not (ROOT / "assets" / "Hamza_Gouda_CV.pdf").is_file():
+        fail("Missing assets/Hamza_Gouda_CV.pdf", errors)
 
     # 6. Images & LCP attributes
     lcp_found = False
