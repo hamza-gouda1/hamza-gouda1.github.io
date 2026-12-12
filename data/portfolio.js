@@ -330,8 +330,8 @@ export const COMMERCIAL_WORK = [
     title: "Fabrika — B2B Arabic RTL Wholesale Platform",
     version: "v2.0 · Paid Client",
     summary:
-      "Arabic RTL wholesale ordering catalog and admin back-office built with Node 22, Express 5, and SQLite v4 CRUD: magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 0600 WAL backups, and 91 behavioral integration tests + Playwright Chromium E2E.",
-    stack: "Node 22 · Express 5 · SQLite · Playwright E2E · 91 Tests",
+      "Arabic RTL wholesale ordering catalog and admin back-office built with Node 22, Express 5, and SQLite v4 CRUD: magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 0600 WAL backups, 91 behavioral integration tests, and 2 Playwright Chromium E2E tests.",
+    stack: "Node 22 · Express 5 · SQLite · Playwright E2E · 93 Tests",
     ctaLabel: "Scope a similar B2B build",
     ctaUrl: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint"
   },
