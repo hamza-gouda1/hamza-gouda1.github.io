@@ -349,10 +349,10 @@ export const COMMERCIAL_WORK = [
 
 export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "GunduLabs/gaze (#1099–#1102, #1119)", scope: "V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
+  { repo: "gtk-rs/gtk4-rs (#2413)", scope: "Preserve GObject refcount in gdk::Surface::destroy (merged by @sdroege)", status: "Merged" },
   { repo: "fosslife/awesome-ricing (#97)", scope: "Bordeaux GNOME design system inclusion", status: "Merged" },
   { repo: "dmzoneill-forks/xdock (dash-to-dock #2817–#2818)", scope: "RTL workspace scroll & overview switching", status: "Merged" },
-  { repo: "ubuntu/dash-to-dock (#2816–#2818)", scope: "Disable-animations wiggle stop, RTL & overview scroll", status: "Open PRs" },
-  { repo: "gtk-rs/gtk4-rs (#2413)", scope: "Preserve GObject refcount in gdk::Surface::destroy", status: "Open PR" }
+  { repo: "ubuntu/dash-to-dock (#2816–#2818)", scope: "Disable-animations wiggle stop, RTL & overview scroll", status: "Open PRs" }
 ];
 
 export const ENGAGEMENTS = [
