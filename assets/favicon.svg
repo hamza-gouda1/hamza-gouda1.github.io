@@ -1,40 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <radialGradient id="bordeaux-well" cx="38%" cy="32%" r="72%">
-      <stop offset="0%" stop-color="#31101C"/>
-      <stop offset="58%" stop-color="#19090F"/>
-      <stop offset="100%" stop-color="#110509"/>
-    </radialGradient>
-    <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FAF0D4"/>
-      <stop offset="48%" stop-color="#E3C592"/>
-      <stop offset="100%" stop-color="#9A723A"/>
-    </linearGradient>
-    <linearGradient id="ivory-arc" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C9BBB3"/>
-      <stop offset="50%" stop-color="#FFFBF5"/>
-      <stop offset="100%" stop-color="#E8DDD3"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Midnight Bordeaux medallion -->
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bordeaux-well)"/>
-  <rect x="3.5" y="3.5" width="57" height="57" rx="13.5" fill="none" stroke="url(#gold-foil)" stroke-width="1.35" stroke-opacity="0.78"/>
-
-  <!-- Delicate subtle meridian halo -->
-  <circle cx="32" cy="32" r="14.5" fill="none" stroke="#E3C592" stroke-width="0.7" stroke-opacity="0.30"/>
-
-  <!-- Crossed watchmaker astrolabe ellipses -->
-  <ellipse cx="32" cy="32" rx="20.5" ry="8.2" transform="rotate(-34 32 32)" fill="none" stroke="url(#ivory-arc)" stroke-width="1.35" stroke-opacity="0.90"/>
-  <ellipse cx="32" cy="32" rx="20.5" ry="8.2" transform="rotate(34 32 32)" fill="none" stroke="url(#gold-foil)" stroke-width="1.55"/>
-
-  <!-- Tapered vertical meridian needle -->
-  <path d="M32 8.5 L33.15 32 L32 55.5 L30.85 32 Z" fill="url(#gold-foil)" fill-opacity="0.92"/>
-
-  <!-- Centered faceted ruby-merlot diamond prism -->
-  <polygon points="32,25 38.5,32 32,39 25.5,32" fill="#8E2A44" stroke="#E3C592" stroke-width="0.9"/>
-  <polygon points="32,25 32,32 25.5,32" fill="#F5859E"/>
-  <polygon points="32,25 38.5,32 32,32" fill="#D94B70"/>
-  <polygon points="25.5,32 32,32 32,39" fill="#B53154"/>
-  <circle cx="32" cy="32" r="1.15" fill="#FFFBF5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="#151110" stroke="#3A2B29" stroke-width="1"/>
+  <path fill="#F2ECE4" d="M4.800 22.081L4.800 9.919L7.026 9.919L7.026 14.989L12.148 14.989L12.148 9.919L14.374 9.919L14.374 22.081L12.148 22.081L12.148 16.925L7.026 16.925L7.026 22.081Z"/>
+  <path fill="#F2ECE4" d="M21.874 22.355C20.720 22.355 19.727 22.083 18.894 21.542C18.060 20.999 17.424 20.254 16.984 19.306C16.544 18.358 16.324 17.262 16.324 16.017C16.324 14.796 16.549 13.706 17.000 12.746C17.452 11.786 18.100 11.030 18.945 10.476C19.790 9.923 20.806 9.645 21.993 9.645C23.021 9.645 23.886 9.823 24.588 10.177C25.291 10.531 25.853 11.021 26.275 11.650C26.698 12.278 26.995 13.003 27.166 13.824L24.837 13.945C24.711 13.226 24.425 12.652 23.980 12.224C23.535 11.796 22.878 11.582 22.011 11.582C21.234 11.582 20.598 11.781 20.101 12.181C19.604 12.581 19.233 13.115 18.988 13.783C18.742 14.451 18.620 15.195 18.620 16.017C18.620 16.862 18.739 17.616 18.979 18.279C19.218 18.940 19.593 19.463 20.101 19.845C20.609 20.228 21.252 20.420 22.028 20.420C22.633 20.420 23.152 20.294 23.586 20.043C24.020 19.791 24.363 19.449 24.614 19.015C24.866 18.581 25.002 18.090 25.025 17.542L22.028 17.542L22.028 15.812L27.200 15.812L27.200 22.081L25.761 22.081L25.660 20.247C25.351 20.888 24.857 21.399 24.177 21.782C23.498 22.164 22.730 22.355 21.874 22.355Z"/>
 </svg>
