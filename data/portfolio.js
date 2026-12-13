@@ -95,11 +95,11 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.1.0",
+    version: "v1.5.1",
     eyebrow: "Pure-Rust Hardware Cockpit · GTK4 + polkit + MCP",
-    captionStat: "5.6 MiB daemon · 0.00% idle CPU · ~36–47 MiB GUI PSS · 2,182+ Rust tests · 63/63 Mutter QA",
+    captionStat: "~6.2 MiB daemon · 0.00% idle CPU · ~38.4–44.5 MiB GUI PSS · 2,549 Rust tests · 105/105 Mutter QA",
     summary:
-      "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (5.6 MiB RSS, 0.00% idle CPU), native GTK4/Libadwaita UI (~36–47 MiB PSS replacing 314 MiB Python), forbid(unsafe_code) polkit helper, and approval-gated MCP server.",
+      "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (~6.2 MiB RSS, 0.00% idle CPU), 21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (~38.4–44.5 MiB PSS replacing 314 MiB Python), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery refresh switching, interactive rule simulator, and approval-gated MCP server.",
     categories: ["rust-systems", "linux-desktop", "ai-mcp"],
     stack: ["Rust Workspace", "GTK 4 / Libadwaita", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
@@ -107,27 +107,28 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/asusius-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Asusius v1.1.0 pure-Rust GTK4 dashboard showing CPU, Memory, RTX 5050, fan speeds, and Bordeaux theme controls"
+      alt: "Asusius v1.5.1 Bordeaux Precision Instrument Panel GTK4 dashboard showing live CPU, Memory, RTX 5050, fan speeds, and telemetry sparklines"
     },
     metrics: [
-      { label: "Daemon Footprint", value: "5.6 MiB · 0.00% CPU" },
-      { label: "Pure-Rust GUI", value: "~36–47 MiB PSS" },
-      { label: "Automated Tests", value: "2,182+ Rust · 427 GJS" },
-      { label: "Wayland UI QA", value: "63/63 Mutter pass" },
+      { label: "Daemon Footprint", value: "~6.2 MiB · 0.00% CPU" },
+      { label: "Pure-Rust GUI", value: "~38.4–44.5 MiB PSS" },
+      { label: "Automated Tests", value: "2,549 Rust · 429 GJS" },
+      { label: "Wayland UI QA", value: "105/105 Mutter pass" },
       { label: "GPU Isolation", value: "0 NVIDIA FDs" },
       { label: "MCP Ratings", value: "Serverdex #2 · Grade A" }
     ],
     highlights: [
-      "Pure-Rust GTK4/Libadwaita control center (~36–47 MiB PSS vs 314 MiB legacy Python) verified across 63/63 headless Mutter layout & soak checks.",
-      "Background daemon runs at 5.6 MiB RSS and 0.00% idle CPU with D3cold-safe telemetry, Wake-Culprit Detector, and Happy Eyeballs dual-stack APT preflight.",
-      "Isolates privileged sysfs and asus-wmi mutations inside a 339 KiB forbid(unsafe_code) polkit helper over peer-credentialed Unix sockets.",
+      "21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (~38.4–44.5 MiB PSS, 0.00 MiB SwapPss) verified across 105/105 headless Mutter geometry, collision, and 390 px @ 1.25x layout checks.",
+      "Background daemon runs at ~6.2 MiB RSS and 0.00% idle CPU with D3cold-safe telemetry, Wake-Culprit Detector, ownership-tagged preset restore, and Happy Eyeballs APT preflight.",
+      "Includes custom power preset editor, AC/battery automatic refresh rate switching, battery profile efficiency & wear trend analytics, interactive rule simulator, and a 311 KiB forbid(unsafe_code) polkit helper.",
       "Live on PyPI, Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org."
     ],
     architecture:
-      "Strict four-crate Rust separation (`asusius-core`, `asusius-sys`, `asusiusd`, `asusius-gui`, `asusius-cli`, `asusius-helper`) with zero unsafe code in privileged and I/O crates, sharing a single D-Bus session and lazy-loaded history/logs.",
+      "Strict six-crate Rust separation (`asusius-core`, `asusius-sys`, `asusius-helper`, `asusiusd`, `asusius-cli`, `asusius-gui`) with zero unsafe code in GUI and privileged crates, atomic ConfigPatch writes, and shared IPC state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Release v1.1.0", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.1.0" },
+      { label: "Releases (v1.5.1)", url: "https://github.com/hamza-gouda1/asusius/releases" },
+      { label: "Changelog", url: "https://github.com/hamza-gouda1/asusius/blob/main/CHANGELOG.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
       { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" },
       { label: "PyPI", url: "https://pypi.org/project/asusius/" },
