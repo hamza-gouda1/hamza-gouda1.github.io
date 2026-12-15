@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      const scheme = saved === "light" || saved === "dark" ? saved : "dark";
+      document.querySelector('meta[name="color-scheme"]').content = scheme;
+    } catch {
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+    }
+  </script>
+  <title>Moving a Linux Laptop Control App from 314 MiB Python to ~40 MiB Pure Rust Without Waking D3cold — Hamza Gouda</title>
+  <meta
+    name="description"
+    content="Postmortem on replacing a 314 MiB Python hardware UI with a 6-crate pure-Rust GTK4/Libadwaita control suite (~6.2 MiB daemon, 0% idle CPU, zero /dev/nvidia* descriptors)."
+  >
+  <link rel="canonical" href="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
+  <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moving a Linux Laptop Control App from 314 MiB Python to ~40 MiB Pure Rust Without Waking D3cold">
+  <meta
+    property="og:description"
+    content="How Asusius v1.5.1 cut daemon footprint to 6.18 MiB RSS (0.00% idle CPU), kept RTX dGPUs asleep in D3cold, and passed 105/105 headless Mutter layout checks."
+  >
+  <meta property="og:url" content="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
+  <meta property="og:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../article.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Hamza Gouda home">
+        <span>Hamza Gouda</span><span class="brand-dot">.</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="../../#work">Work</a>
+        <a href="../../#upstream">Upstream</a>
+        <a href="../../assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="../../#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-label-light">Parchment Light</span>
+          <span class="theme-label-dark">Espresso Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="article-shell">
+    <div class="container">
+      <a href="../../#asusius" class="article-back mono">&larr; Back to Portfolio</a>
+
+      <article>
+        <header class="article-header">
+          <p class="eyebrow">Rust &amp; Linux Desktop Postmortem &middot; Asusius v1.5.1</p>
+          <h1>Replacing a 314 MiB Python Hardware UI with ~40 MiB Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
+          <p class="article-subtitle">
+            Cutting daemon RSS to 6.18 MiB (0.00% 30 s idle CPU), measuring GTK4 footprints via <code>smaps_rollup</code>, and enforcing zero <code>/dev/nvidia*</code> file descriptors on hybrid-graphics laptops.
+          </p>
+          <div class="article-meta mono">
+            <span>Author: Hamza Gouda</span>
+            <span>Updated: 2026-12-15</span>
+            <span>Repository: <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">asusius v1.5.1</a></span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <p>
+            A hardware monitor shouldn't be the thing draining your battery. When I profiled an earlier Python + PyGObject implementation of <strong>Asusius</strong> on an ASUS TUF Gaming F16 (<code>FX608JHR</code>, i7-14650HX + RTX 5050, Ubuntu 24.04 Wayland), it sat at <strong><code>314 MiB</code> RSS</strong>, held steady background overhead, and risked poking NVIDIA device nodes even while the dGPU was parked in <code>D3cold</code>.
+          </p>
+          <p>
+            In <a href="https://github.com/hamza-gouda1/asusius/releases" target="_blank" rel="noopener" class="text-link"><code>v1.5.1</code></a>, the whole stack—daemon, GTK4/Libadwaita GUI, CLI, polkit helper, and gated stdio MCP server—is now a 6-crate pure-Rust workspace. Here are the concrete decisions that actually moved memory, idle wakeups, and GPU isolation.
+          </p>
+
+          <h2>1. Keeping an NVIDIA dGPU Asleep in <code>D3cold</code> (0 <code>/dev/nvidia*</code> FDs)</h2>
+          <p>
+            Any background monitor that opens <code>/dev/nvidia*</code>, loads <code>libnvidia-ml</code> / <code>nvidia-smi</code> unguarded, or triggers Vulkan/GL probes inside a GUI process can wake a MUX/Optimus dGPU out of <code>D3cold</code> (adding ~5–15 W idle draw).
+          </p>
+          <p>Our rule in <code>asusiusd</code> and <code>asusius-gui</code>:</p>
+          <ul>
+            <li>Never touch NVML, <code>/dev/nvidia*</code>, or <code>nvidia-smi</code> while PCI <code>power_state</code> (<code>sysfs</code>) reports <code>D3cold</code>.</li>
+            <li>The daemon samples <code>sysfs</code> (<code>hwmon</code>, PCI <code>power/runtime_status</code>) passively only when already awake or on explicit foreground polling.</li>
+            <li>Both live verification and CI enforce <strong>zero <code>/dev/nvidia*</code> file descriptors</strong> (<code>ZERO_NVIDIA_FDS</code>) and zero <code>nvidia</code> mappings inside the GUI process.</li>
+          </ul>
+
+          <h2>2. Measuring Daemon &amp; GTK4 Footprint with <code>smaps_rollup</code>, Not Wishes</h2>
+          <p>Every binary in the release build (<code>cargo build --release --workspace</code>) is small and single-purpose:</p>
+
+          <div class="table-wrap">
+            <table class="article-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Binary / Config</th>
+                  <th>Measured Footprint &amp; Timing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>asusiusd</code></td>
+                  <td><code>3.66 MiB</code> binary</td>
+                  <td><code>6.18 MiB</code> <code>VmRSS</code> live, <code>0 kB</code> swap, <code>0.00%</code> 30 s idle CPU</td>
+                </tr>
+                <tr>
+                  <td><code>asusius-helper</code></td>
+                  <td><code>#![forbid(unsafe_code)]</code> polkit writer</td>
+                  <td><code>311 KiB</code> stripped binary</td>
+                </tr>
+                <tr>
+                  <td><code>asusius</code> CLI / MCP</td>
+                  <td><code>4.44 MiB</code> binary</td>
+                  <td><code>status --json</code> in <code>5.22 ms</code>; MCP <code>init</code> + <code>tools/list</code> in <code>1.00 ms</code></td>
+                </tr>
+                <tr>
+                  <td><code>asusius-gui</code> (Local)</td>
+                  <td><code>6.28 MiB</code> binary, 21 pages (5 sweeps)</td>
+                  <td><code>73.81 MiB</code> peak RSS, <code>44.50 MiB</code> peak PSS (<code>20.45 MiB</code> <code>Pss_Anon</code>, <code>0.00 MiB</code> <code>SwapPss</code>, <code>+0.86 MiB</code> drift)</td>
+                </tr>
+                <tr>
+                  <td><code>asusius-gui</code> (CI Mutter)</td>
+                  <td>Headless Mutter 5 sweeps</td>
+                  <td><code>53.79 MiB</code> peak RSS, <code>38.41 MiB</code> peak PSS; <code>105/105</code> checks with <code>0</code> stderr warnings</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>What actually cut the GTK4 GUI down from early ~90+ MiB RSS runs to ~38–44 MiB PSS:</p>
+          <ul>
+            <li>Pre-rendering static SVG assets to PNG so <code>librsvg</code>/<code>libxml2</code> never load into process memory.</li>
+            <li>Breaking strong widget reference cycles across pages and calling <code>mallopt</code> / <code>malloc_trim(0)</code> cleanly on page/idle transitions.</li>
+            <li>Isolating <code>qa</code>-only screenshot and layout audit code behind <code>--features qa</code> so production binaries carry zero test harness weight.</li>
+          </ul>
+
+          <h2>3. Try It Without ASUS Hardware — Or Test on Your TUF/ROG Laptop</h2>
+          <p>
+            You don't need an ASUS laptop to inspect all 21 pages locally (<code>ASUSIUS_FAKE_WORLD=1</code> runs a deterministic hardware simulator—see <a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener" class="text-link"><code>docs/QUICKSTART.md</code></a>).
+          </p>
+
+          <div class="article-callout">
+            <p>
+              <strong>Physical hardware caveat:</strong> Hardware verification so far is limited to my <code>FX608JHR</code> on Ubuntu 24.04 Wayland. Experimental Arch <code>PKGBUILD</code>, <code>.deb</code>, <code>.rpm</code>, Nix, and Flatpak definitions in <code>packaging/</code> still need real-machine testing on other ASUS TUF and ROG models.
+            </p>
+          </div>
+
+          <ul>
+            <li><a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub Repository &amp; Releases</a></li>
+            <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener" class="text-link">Performance Methodology (PERFORMANCE.md)</a></li>
+            <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" class="text-link">Install &amp; Distro Packages (INSTALL.md)</a></li>
+          </ul>
+        </div>
+
+        <nav class="article-nav" aria-label="Postmortem navigation">
+          <a href="../rtw89-coex/" class="text-link">&larr; Previous: 35/35 Firmware Refusals in rtw89</a>
+          <a href="../../" class="text-link">Portfolio Overview &rarr;</a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Hamza Gouda &middot; Systems, Linux Kernel &amp; Applied AI Engineer</span>
+      <span class="mono">Cairo, Egypt &middot; hraafat357@gmail.com</span>
+    </div>
+  </footer>
+</body>
+</html>
