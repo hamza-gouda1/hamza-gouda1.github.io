@@ -97,7 +97,7 @@ export const FLAGSHIP_PROJECTS = [
     title: "Asusius",
     version: "v1.5.1",
     eyebrow: "Pure-Rust Hardware Cockpit · GTK4 + polkit + MCP",
-    captionStat: "~6.2 MiB daemon · 0.00% idle CPU · ~38.4–44.5 MiB GUI PSS · 2,549 Rust tests · 105/105 Mutter QA",
+    captionStat: "~6.2 MiB daemon · 0.00% idle CPU · ~38.4–44.5 MiB GUI PSS · 2,549 cargo test cases · 105/105 Mutter QA",
     summary:
       "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (~6.2 MiB RSS, 0.00% idle CPU), 21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (~38.4–44.5 MiB PSS replacing 314 MiB Python), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery refresh switching, interactive rule simulator, and approval-gated MCP server.",
     categories: ["rust-systems", "linux-desktop", "ai-mcp"],
@@ -112,7 +112,7 @@ export const FLAGSHIP_PROJECTS = [
     metrics: [
       { label: "Daemon Footprint", value: "~6.2 MiB · 0.00% CPU" },
       { label: "Pure-Rust GUI", value: "~38.4–44.5 MiB PSS" },
-      { label: "Automated Tests", value: "2,549 Rust · 429 GJS" },
+      { label: "Automated Tests", value: "2,549 cargo cases · 429 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
       { label: "GPU Isolation", value: "0 NVIDIA FDs" },
       { label: "MCP Ratings", value: "Serverdex #2 · Grade A" }
