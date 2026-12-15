@@ -95,11 +95,11 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.5.1",
+    version: "v1.5.2",
     eyebrow: "Pure-Rust Hardware Cockpit · GTK4 + polkit + MCP",
-    captionStat: "~6.2 MiB daemon · 0.00% idle CPU · ~38.4–44.5 MiB GUI PSS · 2,549 cargo test cases · 105/105 Mutter QA",
+    captionStat: "5.88 MiB daemon · 0.00% idle CPU · 43.29 MiB GUI PSS · 2,555 cargo test cases · 105/105 Mutter QA",
     summary:
-      "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (~6.2 MiB RSS, 0.00% idle CPU), 21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (~38.4–44.5 MiB PSS replacing 314 MiB Python), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery refresh switching, interactive rule simulator, and approval-gated MCP server.",
+      "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (5.88 MiB RSS, 0.00% idle CPU), 21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (43.29 MiB PSS replacing 314 MiB Python), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery refresh switching, interactive rule simulator, and approval-gated MCP server.",
     categories: ["rust-systems", "linux-desktop", "ai-mcp"],
     stack: ["Rust Workspace", "GTK 4 / Libadwaita", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
@@ -107,19 +107,19 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/asusius-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Asusius v1.5.1 Bordeaux Precision Instrument Panel GTK4 dashboard showing live CPU, Memory, RTX 5050, fan speeds, and telemetry sparklines"
+      alt: "Asusius v1.5.2 Bordeaux Precision Instrument Panel GTK4 dashboard showing live CPU, Memory, RTX 5050, fan speeds, and telemetry sparklines"
     },
     metrics: [
-      { label: "Daemon Footprint", value: "~6.2 MiB · 0.00% CPU" },
-      { label: "Pure-Rust GUI", value: "~38.4–44.5 MiB PSS" },
-      { label: "Automated Tests", value: "2,549 cargo cases · 429 GJS" },
+      { label: "Daemon Footprint", value: "5.88 MiB · 0.00% CPU" },
+      { label: "Pure-Rust GUI", value: "43.29 MiB PSS" },
+      { label: "Automated Tests", value: "2,555 cargo cases · 429 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
       { label: "GPU Isolation", value: "0 NVIDIA FDs" },
       { label: "MCP Ratings", value: "Serverdex #2 · Grade A" }
     ],
     highlights: [
-      "21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (~38.4–44.5 MiB PSS, 0.00 MiB SwapPss) verified across 105/105 headless Mutter geometry, collision, and 390 px @ 1.25x layout checks.",
-      "Background daemon runs at ~6.2 MiB RSS and 0.00% idle CPU with D3cold-safe telemetry, Wake-Culprit Detector, ownership-tagged preset restore, and Happy Eyeballs APT preflight.",
+      "21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (43.29 MiB PSS, 0.00 MiB SwapPss) verified across 105/105 headless Mutter geometry, collision, and 390 px @ 1.25x layout checks.",
+      "Background daemon runs at 5.88 MiB RSS and 0.00% idle CPU with D3cold-safe telemetry, Wake-Culprit Detector, ownership-tagged preset restore, and Happy Eyeballs APT preflight.",
       "Includes custom power preset editor, AC/battery automatic refresh rate switching, battery profile efficiency & wear trend analytics, interactive rule simulator, and a 311 KiB forbid(unsafe_code) polkit helper.",
       "Live on PyPI, Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org."
     ],
@@ -127,7 +127,7 @@ export const FLAGSHIP_PROJECTS = [
       "Strict six-crate Rust separation (`asusius-core`, `asusius-sys`, `asusius-helper`, `asusiusd`, `asusius-cli`, `asusius-gui`) with zero unsafe code in GUI and privileged crates, atomic ConfigPatch writes, and shared IPC state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.1)", url: "https://github.com/hamza-gouda1/asusius/releases" },
+      { label: "Releases (v1.5.2)", url: "https://github.com/hamza-gouda1/asusius/releases" },
       { label: "Changelog", url: "https://github.com/hamza-gouda1/asusius/blob/main/CHANGELOG.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
       { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" },
