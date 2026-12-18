@@ -182,10 +182,10 @@ def main() -> int:
             fail(f"Image missing alt attribute: {src}", errors)
         if not img.get("width") or not img.get("height"):
             fail(f"Image missing explicit width/height: {src}", errors)
-        if src == "assets/bordeaux-desktop.jpg" and img.get("fetchpriority") == "high" and img.get("loading") == "eager":
+        if src == "assets/asusius-ui.jpg" and img.get("fetchpriority") == "high" and img.get("loading") == "eager":
             lcp_found = True
     if not lcp_found:
-        fail("Hero LCP image (assets/bordeaux-desktop.jpg) must set fetchpriority='high' and loading='eager'", errors)
+        fail("Hero LCP image (assets/asusius-ui.jpg) must set fetchpriority='high' and loading='eager'", errors)
 
     # 7. Inline handlers, innerHTML, external CDNs
     if parser.inline_handlers:

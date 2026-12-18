@@ -7,31 +7,36 @@
   <script>
     try {
       const saved = localStorage.getItem("color-scheme");
-      const scheme = saved === "light" || saved === "dark" ? saved : "dark";
+      const scheme =
+        saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.querySelector('meta[name="color-scheme"]').content = scheme;
     } catch {
       document.querySelector('meta[name="color-scheme"]').content = "dark";
     }
   </script>
-  <title>Moving a Linux Laptop Control App from 314 MiB Python to ~40 MiB Pure Rust Without Waking D3cold — Hamza Gouda</title>
+  <title>Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold — Hamza Gouda</title>
   <meta
     name="description"
-    content="Postmortem on replacing a 314 MiB Python hardware UI with a 6-crate pure-Rust GTK4/Libadwaita control suite (~6.2 MiB daemon, 0% idle CPU, zero /dev/nvidia* descriptors)."
+    content="Postmortem on replacing a Python hardware UI with a 6-crate pure-Rust GTK4/Libadwaita control suite (v1.5.1 record: 6.18 MiB daemon VmRSS, 0.00% idle CPU, zero idle /dev/nvidia* descriptors; v1.5.3 settles at 6.39 MiB VmRSS / 38.64 MiB Peak GUI PSS)."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Moving a Linux Laptop Control App from 314 MiB Python to ~40 MiB Pure Rust Without Waking D3cold">
+  <meta property="og:title" content="Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold">
   <meta
     property="og:description"
-    content="How Asusius v1.5.1 cut daemon footprint to 6.18 MiB RSS (0.00% idle CPU), kept RTX dGPUs asleep in D3cold, and passed 105/105 headless Mutter layout checks."
+    content="How Asusius v1.5.1 cut daemon footprint to 6.18 MiB VmRSS (0.00% idle CPU), kept RTX dGPUs asleep in D3cold, and passed 105/105 headless Mutter layout checks."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
+  <meta property="og:image:alt" content="Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="750">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
+  <meta name="twitter:image:alt" content="Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge.">
   <link rel="stylesheet" href="../../styles.css">
   <script type="module" src="../article.js"></script>
 </head>
@@ -66,10 +71,10 @@
 
       <article>
         <header class="article-header">
-          <p class="eyebrow">Rust &amp; Linux Desktop Postmortem &middot; Asusius v1.5.1</p>
-          <h1>Replacing a 314 MiB Python Hardware UI with ~40 MiB Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
+          <p class="eyebrow">Rust &amp; Linux Desktop Postmortem &middot; Historical v1.5.1 Record</p>
+          <h1>Replacing a Python Hardware UI with Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
           <p class="article-subtitle">
-            Cutting daemon RSS to 6.18 MiB (0.00% 30 s idle CPU), measuring GTK4 footprints via <code>smaps_rollup</code>, and enforcing zero <code>/dev/nvidia*</code> file descriptors on hybrid-graphics laptops.
+            v1.5.1 engineering record: cutting daemon <code>VmRSS</code> to 6.18 MiB (0.00% 30 s idle CPU), profiling GTK4 footprints via <code>smaps_rollup</code> (44.50 MiB Peak PSS / 73.81 MiB RSS), and enforcing zero <code>/dev/nvidia*</code> file descriptors on hybrid-graphics laptops. (Updated in <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.3" target="_blank" rel="noopener" class="text-link"><code>v1.5.3</code></a>: settled daemon 6.39 MiB <code>VmRSS</code>, GUI 38.64 MiB Peak PSS / 73.68 MiB RSS.)
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>

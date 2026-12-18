@@ -1,6 +1,7 @@
 import {
   PROFILE,
   FLAGSHIP_PROJECTS,
+  WRITING_ARTICLES,
   COMMERCIAL_WORK,
   UPSTREAM_CONTRIBUTIONS,
   ENGAGEMENTS
@@ -48,6 +49,16 @@ function el(tag, className, text) {
   return node;
 }
 
+function resetFilterIfHidden(targetEl) {
+  if (!targetEl || !targetEl.hidden) return;
+  const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+  if (allBtn) {
+    allBtn.click();
+  } else {
+    targetEl.hidden = false;
+  }
+}
+
 function openProjectDialog(slug) {
   const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
   const dialog = document.getElementById("detail-dialog");
@@ -71,7 +82,9 @@ function openProjectDialog(slug) {
   }
   frag.appendChild(metricGrid);
 
-  frag.appendChild(el("h2", "", "Verified Engineering Highlights"));
+  frag.appendChild(
+    el("h2", "", proj.isPrivate ? "Technical Notes (Private Repository)" : "Measured Engineering Highlights")
+  );
   const ul = el("ul", "dialog-list");
   for (const h of proj.highlights) {
     ul.appendChild(el("li", "", h));
@@ -124,7 +137,7 @@ function togglePopover(pop) {
 
 function initFilters() {
   const buttons = Array.from(document.querySelectorAll(".filter-btn[data-filter]"));
-  const cards = Array.from(document.querySelectorAll(".work-card[data-cats]"));
+  const cards = Array.from(document.querySelectorAll("#work-grid .work-card[data-cats]"));
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const target = btn.dataset.filter || "all";
@@ -137,6 +150,23 @@ function initFilters() {
       }
     });
   }
+}
+
+function initHashReveal() {
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("href")?.slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (target) resetFilterIfHidden(target);
+    });
+  }
+  window.addEventListener("hashchange", () => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target) resetFilterIfHidden(target);
+  });
 }
 
 function initDialog() {
@@ -170,6 +200,11 @@ function initCommandPalette() {
   const input = document.getElementById("cmd-input");
   const list = document.getElementById("cmd-list");
   const trigger = document.getElementById("cmd-trigger");
+  const kbd = document.getElementById("cmd-kbd");
+  if (kbd) {
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+    kbd.textContent = isMac ? "⌘K" : "Ctrl+K";
+  }
   if (!pop || !input || !list) return;
 
   const actions = [
@@ -178,8 +213,18 @@ function initCommandPalette() {
       meta: p.version,
       keywords: `${p.title} ${p.eyebrow} ${p.stack.join(" ")}`.toLowerCase(),
       run: () => {
-        document.getElementById(p.slug)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        const card = document.getElementById(p.slug);
+        resetFilterIfHidden(card);
+        card?.scrollIntoView({ behavior: "smooth", block: "center" });
         openProjectDialog(p.slug);
+      }
+    })),
+    ...WRITING_ARTICLES.map((w) => ({
+      label: w.title,
+      meta: w.meta,
+      keywords: `${w.title} ${w.keywords}`.toLowerCase(),
+      run: () => {
+        window.location.href = w.url;
       }
     })),
     ...COMMERCIAL_WORK.map((c) => ({
@@ -216,7 +261,7 @@ function initCommandPalette() {
       ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.keywords.includes(q))
       : actions;
     const frag = document.createDocumentFragment();
-    for (const item of matched.slice(0, 10)) {
+    for (const item of matched.slice(0, 12)) {
       const btn = el("button", "cmd-item");
       btn.type = "button";
       btn.appendChild(el("span", "", item.label));
@@ -285,7 +330,6 @@ function initThemeAndContact() {
     }
   });
 
-  // Expose verified data lengths cleanly without touching DOM when unnecessary
   void UPSTREAM_CONTRIBUTIONS;
   void ENGAGEMENTS;
 }
@@ -293,6 +337,7 @@ function initThemeAndContact() {
 document.addEventListener("DOMContentLoaded", () => {
   initThemeAndContact();
   initFilters();
+  initHashReveal();
   initDialog();
   initCommandPalette();
 });

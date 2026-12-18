@@ -53,7 +53,7 @@
   --accent: light-dark(#7A1F2B, #B84A58);
   --accent-strong: light-dark(#631722, #9E2A47);
   --accent-tint: light-dark(rgba(122, 31, 43, 0.08), rgba(184, 74, 88, 0.14));
-  --brass: light-dark(#8F6A28, #C6A15B);
+  --brass: light-dark(#73531D, #C6A15B);
   --rule: light-dark(rgba(26, 21, 19, 0.13), rgba(242, 236, 228, 0.11));
   --bar-bg: light-dark(rgba(246, 242, 234, 0.90), rgba(21, 17, 16, 0.90));
   --shadow: light-dark(0 18px 42px rgba(26, 21, 19, 0.08), 0 22px 54px rgba(0, 0, 0, 0.45));
@@ -248,6 +248,12 @@ img {
   font-family: "Geist Mono", monospace;
   font-size: 11px;
   color: var(--muted);
+}
+
+.section,
+.work-card,
+.ledger-card {
+  scroll-margin-top: 84px;
 }
 
 /* Sections & Swiss 1px Rules */
@@ -777,7 +783,17 @@ dialog#detail-dialog::backdrop {
     padding: 46px 0;
   }
   .main-nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    gap: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .article-table th,
+  .article-table td {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.84rem;
   }
 }
 

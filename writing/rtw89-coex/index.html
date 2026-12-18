@@ -7,7 +7,10 @@
   <script>
     try {
       const saved = localStorage.getItem("color-scheme");
-      const scheme = saved === "light" || saved === "dark" ? saved : "dark";
+      const scheme =
+        saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.querySelector('meta[name="color-scheme"]').content = scheme;
     } catch {
       document.querySelector('meta[name="color-scheme"]').content = "dark";
@@ -28,10 +31,12 @@
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/rtw89-coex/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/art-rtl8852ce.jpg">
+  <meta property="og:image:alt" content="RTL8852CE A2DP delivery rose from 0–27% to 98–100% under 25 Mbit/s Wi-Fi load across campus and hotspot tests.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="750">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hamza-gouda1.github.io/assets/art-rtl8852ce.jpg">
+  <meta name="twitter:image:alt" content="RTL8852CE A2DP delivery rose from 0–27% to 98–100% under 25 Mbit/s Wi-Fi load across campus and hotspot tests.">
   <link rel="stylesheet" href="../../styles.css">
   <script type="module" src="../article.js"></script>
 </head>
@@ -88,7 +93,7 @@
 
           <h2>1. The Symptom vs. Hardware Counters</h2>
           <p>
-            Under a 25 Mbit/s UDP Wi-Fi load (15 s A/B/A windows against a <code>65.1 kB/s</code> Wi-Fi-off A2DP baseline across 37,149 packets), stock <code>rtw89</code> delivered:
+            Under a 25 Mbit/s UDP Wi-Fi load (15 s A/B/A windows compared against a separate 600 s, 37,149-frame Wi-Fi-off baseline at <code>65.1 kB/s</code>), stock <code>rtw89</code> delivered:
           </p>
 
           <div class="table-wrap">
@@ -172,7 +177,7 @@
 
         <nav class="article-nav" aria-label="Postmortem navigation">
           <a href="../../" class="text-link">&larr; Portfolio Overview</a>
-          <a href="../asusius-rust-d3cold/" class="text-link">Next: 314 MiB Python to ~40 MiB Rust &amp; D3cold &rarr;</a>
+          <a href="../asusius-rust-d3cold/" class="text-link">Next: Moving a Linux Control App to Pure Rust Without Waking D3cold &rarr;</a>
         </nav>
       </article>
     </div>

@@ -1,10 +1,10 @@
 export const PROFILE = {
   name: "Hamza Gouda",
   handle: "hamza-gouda1",
-  role: "Systems, Linux Desktop & Applied AI Engineer",
+  role: "Linux Systems, Rust & GTK Engineer",
   location: "Cairo, Egypt",
   languages: "Bilingual EN / AR",
-  availability: "Available for Remote Contracts & Sprint Builds",
+  availability: "Available for Remote Contracts",
   email: "hraafat357@gmail.com",
   cvUrl: "assets/Hamza_Gouda_CV.pdf",
   github: "https://github.com/hamza-gouda1",
@@ -13,234 +13,167 @@ export const PROFILE = {
 };
 
 export const FILTER_CATEGORIES = [
-  { id: "all", label: "All Work" },
-  { id: "ai-mcp", label: "Applied AI & MCP" },
-  { id: "rust-systems", label: "Rust & Kernel" },
-  { id: "linux-desktop", label: "GTK4 & GNOME" },
-  { id: "commercial", label: "Commercial Web" }
+  { id: "all", label: "All Work (8)" },
+  { id: "systems", label: "Linux & Systems (4)" },
+  { id: "desktop", label: "GNOME Desktop (4)" },
+  { id: "research", label: "Private Research (2)" }
 ];
 
 export const FLAGSHIP_PROJECTS = [
   {
-    slug: "birdseye",
-    title: "BirdSeye",
-    version: "Private R&D",
-    eyebrow: "Applied AI · LLM Evaluation & Fine-Tuning",
-    captionStat: "~110k LOC Python · 2,600+ tests · Qwen3-4B SFT/KTO LoRA · 225-essay benchmark",
-    summary:
-      "Multi-rubric LLM essay evaluation pipeline pairing strict rubric/prompt/model hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning locked behind a pre-registered 225-essay benchmark.",
-    categories: ["ai-mcp"],
-    stack: ["Python (~110k LOC)", "PyTorch / LoRA", "SFT + KTO", "2,600+ Tests", "Provenance Hashing"],
-    media: {
-      webp: "assets/art-birdseye.webp",
-      fallback: "assets/art-birdseye.jpg",
-      width: 1200,
-      height: 750,
-      alt: "Overhead editorial photograph of oiled walnut desk, cotton essay sheets, fountain pen, and etched brass bullseye calibration lens"
-    },
-    metrics: [
-      { label: "Codebase Scale", value: "~110k LOC" },
-      { label: "Automated Tests", value: "2,600+ pass" },
-      { label: "Model Alignment", value: "Qwen3-4B SFT/KTO" },
-      { label: "Eval Protocol", value: "225-essay gate" },
-      { label: "Reproducibility", value: "Hash provenance" },
-      { label: "Visibility", value: "Private research" }
-    ],
-    highlights: [
-      "Deterministic rubric, prompt, and model hash provenance guarantees repeatable evaluation across checkpoints.",
-      "Combines supervised fine-tuning (SFT) and Kahneman-Tversky Optimization (KTO) LoRA stages on Qwen3-4B.",
-      "Gated behind a pre-registered 225-essay grading benchmark and 2,600+ automated unit and integration tests."
-    ],
-    architecture:
-      "Separates immutable rubric/prompt versioning from asynchronous grading workers and offline statistical agreement checks so score shifts are traced directly to weight or prompt deltas.",
-    links: [
-      { label: "Request Walkthrough", url: "mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" }
-    ]
-  },
-  {
-    slug: "lex-suprema",
-    title: "Lex Suprema",
-    version: "Venture R&D",
-    eyebrow: "Applied AI · Arabic Legal GraphRAG",
-    captionStat: "Egyptian Legislation · Neo4j Knowledge Graph · Hybrid Retrieval · Citation Validator",
-    summary:
-      "Bilingual Arabic legal research architecture over Egyptian statutes and rulings combining Neo4j statutory graphs, hybrid vector/BM25 retrieval, reranking, and a deterministic article-citation gate.",
-    categories: ["ai-mcp"],
-    stack: ["Neo4j GraphRAG", "Hybrid Vector + BM25", "Reranking", "Citation Validator", "Arabic NLP"],
-    media: {
-      webp: "assets/art-lex-suprema.webp",
-      fallback: "assets/art-lex-suprema.jpg",
-      width: 1200,
-      height: 750,
-      alt: "Warm studio composition of balanced brass scales and bound statutory volumes"
-    },
-    metrics: [
-      { label: "Graph Engine", value: "Neo4j statutes" },
-      { label: "Retrieval", value: "Hybrid Vector+BM25" },
-      { label: "Safety Gate", value: "0 ungrounded cites" },
-      { label: "Corpus Focus", value: "Egyptian law (AR)" },
-      { label: "Ranking", value: "Cross-encoder rerank" },
-      { label: "Status", value: "Active prototype" }
-    ],
-    highlights: [
-      "Models statutory amendments, article cross-references, and judicial hierarchy directly inside Neo4j.",
-      "Pairs hybrid dense/lexical Arabic retrieval with deterministic verification that rejects ungrounded article citations before response emission."
-    ],
-    architecture:
-      "Treats retrieval and verification as a hard contract boundary: every generated legal claim must resolve to an exact indexed statutory article node in the graph before rendering.",
-    links: [
-      { label: "Request Pilot / Demo", url: "mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" }
-    ]
-  },
-  {
     slug: "asusius",
     title: "Asusius",
     version: "v1.5.3",
-    eyebrow: "Pure-Rust Hardware Cockpit · GTK4 + polkit + MCP",
-    captionStat: "6.21 MiB daemon · 0.00% idle CPU · 38.64 MiB GUI PSS · 2,557 cargo test cases · 105/105 Mutter QA",
+    isPrivate: false,
+    eyebrow: "Pure-Rust Hardware Control · GTK4 + polkit + MCP",
+    captionStat: "6.39 MiB settled daemon · 38.64 MiB GUI PSS · 0 idle /dev/nvidia* FDs · 2,557 Rust tests",
     summary:
-      "Full ASUS TUF/ROG Linux hardware suite in 100% pure Rust: ultra-lean daemon (6.21 MiB RSS, 0.00% idle CPU), 21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (38.64 MiB PSS replacing 314 MiB Python), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery refresh switching, interactive rule simulator, and approval-gated MCP server.",
-    categories: ["rust-systems", "linux-desktop", "ai-mcp"],
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: settled daemon at 6.39 MiB VmRSS (0.00% sampled idle CPU, zero idle /dev/nvidia* FDs), 21-page Bordeaux GTK4/Libadwaita UI peaking at 38.64 MiB PSS (73.68 MiB RSS), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+    categories: ["systems", "desktop"],
     stack: ["Rust Workspace", "GTK 4 / Libadwaita", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
       webp: "assets/asusius-ui.webp",
       fallback: "assets/asusius-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Asusius v1.5.3 Bordeaux Precision Instrument Panel GTK4 dashboard showing live CPU, Memory, RTX 5050, fan speeds, and telemetry sparklines"
+      alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Daemon Footprint", value: "6.21 MiB · 0.00% CPU" },
-      { label: "Pure-Rust GUI", value: "38.64 MiB PSS" },
-      { label: "Automated Tests", value: "2,557 cargo cases · 429 GJS" },
+      { label: "Settled Daemon", value: "6.39 MiB · 0.00% CPU" },
+      { label: "Pure-Rust GUI", value: "38.64 MiB PSS (73.68 RSS)" },
+      { label: "Automated Suites", value: "2,557 Rust · 429 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
-      { label: "GPU Isolation", value: "0 NVIDIA FDs" },
-      { label: "MCP Ratings", value: "Serverdex #2 · Grade A" }
+      { label: "dGPU Isolation", value: "0 idle NVIDIA FDs" },
+      { label: "Polkit Helper", value: "311 KiB · 0 unsafe" }
     ],
     highlights: [
-      "21-page Bordeaux Precision Instrument Panel GTK4/Libadwaita UI (38.64 MiB PSS, 0.00 MiB SwapPss) verified across 105/105 headless Mutter geometry, collision, and 390 px @ 1.25x layout checks.",
-      "Background daemon runs at 6.21 MiB RSS and 0.00% idle CPU with D3cold-safe telemetry, Wake-Culprit Detector, ownership-tagged preset restore, and Happy Eyeballs APT preflight.",
-      "Includes custom power preset editor, AC/battery automatic refresh rate switching, battery profile efficiency & wear trend analytics, interactive rule simulator, and a 311 KiB forbid(unsafe_code) polkit helper.",
-      "Live on PyPI, Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org."
+      "Settled v1.5.3 daemon measures 6.39 MiB VmRSS and 0.00% sampled idle CPU while keeping idle /dev/nvidia* descriptors at zero so hybrid dGPUs stay in D3cold.",
+      "21-page GTK4/Libadwaita UI peaks at 38.64 MiB PSS (73.68 MiB RSS) locally across 5 sweeps and passes 105/105 headless Mutter layout checks.",
+      "Custom power preset editor, AC/battery automatic refresh switching, battery wear analytics, rule simulator, and a 311 KiB forbid(unsafe_code) polkit helper.",
+      "Listed on Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org; PyPI hosts historical 0.3.4 while Rust releases ship on GitHub v1.5.3."
     ],
     architecture:
-      "Strict six-crate Rust separation (`asusius-core`, `asusius-sys`, `asusius-helper`, `asusiusd`, `asusius-cli`, `asusius-gui`) with zero unsafe code in GUI and privileged crates, atomic ConfigPatch writes, and shared IPC state.",
+      "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.3)", url: "https://github.com/hamza-gouda1/asusius/releases" },
-      { label: "Changelog", url: "https://github.com/hamza-gouda1/asusius/blob/main/CHANGELOG.md" },
+      { label: "Releases (v1.5.3)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.3" },
+      { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
+      { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
-      { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" },
-      { label: "PyPI", url: "https://pypi.org/project/asusius/" },
-      { label: "Glama", url: "https://glama.ai/mcp/servers/hamza-gouda1/asusius" },
-      { label: "mcpservers.org", url: "https://mcpservers.org/servers/hamza-gouda1/asusius" }
+      { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" }
     ]
   },
   {
     slug: "rtl8852ce-bt-coex",
     title: "RTL8852CE BT Coexistence",
     version: "v2.0.0",
+    isPrivate: false,
     eyebrow: "Linux Kernel · rtw89 Firmware Boundary",
-    captionStat: "35/35 FW rejections isolated · 98–100% A2DP under 25 Mbit/s load · 7 kernel patches",
+    captionStat: "35/35 stock FW refusals · 5 GHz 0–7% → 100% · 2.4 GHz hotspot 27% → 98–100% · 7 kernel patches",
     summary:
-      "Instrumented the Linux rtw89 driver across 37,149 packets to isolate why Realtek RTL8852CE firmware rejected 35/35 stock SET_CX_POLICY commands, lifting Bluetooth A2DP from 0–27% to 98–100% under 25 Mbit/s Wi-Fi load.",
-    categories: ["rust-systems"],
-    stack: ["Linux Kernel C", "rtw89 / H2C", "checkpatch --strict", "BlueZ / A2DP", "DKMS", "mainline v7.3+"],
+      "Traced Realtek RTL8852CE Bluetooth A2DP dropouts under 25 Mbit/s Wi-Fi load on FX608JHR to 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header mismatch). Patched kernel builds lifted 5 GHz campus delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with PS-TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest remains pending.",
+    categories: ["systems"],
+    stack: ["Linux Kernel C", "rtw89 / H2C", "checkpatch --strict", "BlueZ / A2DP", "DKMS", "mainline v7.3+ (inspected)"],
     media: {
       webp: "assets/art-rtl8852ce.webp",
       fallback: "assets/art-rtl8852ce.jpg",
       width: 1200,
       height: 750,
-      alt: "Precision watchmaking balance wheel macro representing synchronized Wi-Fi and Bluetooth timing"
+      alt: "RTL8852CE A2DP delivery rose from 0–27% to 98–100% under 25 Mbit/s Wi-Fi load across campus and hotspot tests."
     },
     metrics: [
-      { label: "FW Failures Found", value: "35 / 35 H2C" },
-      { label: "2.4 GHz A2DP", value: "0% -> 100%" },
-      { label: "5 GHz A2DP", value: "27% -> 98%" },
-      { label: "Trace Capture", value: "37,149 packets" },
-      { label: "Kernel Patches", value: "7 checkpatch clean" },
-      { label: "Verification", value: "mainline v7.3+" }
+      { label: "Stock FW Refusals", value: "35/35 -> 3/3 ok" },
+      { label: "5 GHz Campus (0005/06)", value: "0–7% -> 100%" },
+      { label: "2.4 GHz Hotspot (TDMA)", value: "27% -> 98–100%" },
+      { label: "2.4 GHz Campus AP", value: "8–16% (retest pending)" },
+      { label: "Baseline Trace", value: "37,149 ACL (600 s)" },
+      { label: "Kernel Patches", value: "7 checkpatch clean" }
     ],
     highlights: [
-      "Isolated exact SET_CX_POLICY firmware parameter rejections inside rtw89 instead of guessing userspace workarounds.",
-      "Authored 7 checkpatch --strict clean patches plus a standalone linux-wireless RFC verified against mainline v7.3+."
+      "H2C done-acks proved RTL8852CE firmware 0.27.125.0 and 0.27.129.4 rejected 35/35 stock SET_CX_POLICY commands with ret 3 until patch 0005 aligned the 11 B v7 TLV header (3/3 accepted).",
+      "Under 25 Mbit/s UDP Wi-Fi load (15 s A/B/A windows against a separate 600 s, 37,149-frame 65.1 kB/s baseline): 5 GHz campus rose from 0–7% to 100%, and 2.4 GHz hotspot rose from 27% to 98–100% with zero stalls.",
+      "Uncovered a second reason-7 deauthentication bug on strict 2.4 GHz APs when idle Wi-Fi selected AUTO_TD20B1 without null-frame power save; PAUTO_TD50B1 patch retest on that AP and booted v7.3+ hardware check are pending."
     ],
     architecture:
-      "Aligns driver-dispatched H2C coexistence bitfields with vendor firmware validation expectations while guarding Bluetooth AFH/AAC scheduling against Wi-Fi burst starvation.",
+      "Separates the TLV format fix for pre-7.3 kernels (DKMS v2.0.0) from the 1-line checkpatch-clean [PATCH RFC rtw-next] PS-TDMA change inspected against mainline v7.3-rc1+.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex" },
-      { label: "Root-Cause Analysis", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" },
-      { label: "Release v2.0.0", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/releases/tag/v2.0.0" }
+      { label: "Postmortem Article", url: "writing/rtw89-coex/" },
+      { label: "Root Cause (ROOT-CAUSE.md)", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" },
+      { label: "Measurements (MEASUREMENTS.md)", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/MEASUREMENTS.md" }
     ]
   },
   {
     slug: "gaze-turbo",
     title: "gaze-turbo",
     version: "v0.6.1-turbo.1",
+    isPrivate: false,
     eyebrow: "Rust Biometric Latency · 5 Merged Upstream PRs",
-    captionStat: "5 PRs merged in GunduLabs/gaze · 325 ms single-frame PAM · −68.6% VSZ · 23/23 doctor",
+    captionStat: "5 PRs merged in GunduLabs/gaze · 415.5 ms default PAM / 263.3 MiB VSZ · 325.0 ms opt-in 1-frame",
     summary:
-      "Turned Linux V4L2/ONNX IR face-unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119), cutting unlock latency from 537.3 ms stock to 325.0 ms single-frame and shrinking daemon VSZ by 68.6%.",
-    categories: ["rust-systems", "ai-mcp"],
+      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119). On FX608JHR (3 trials/mode), default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
+    categories: ["systems"],
     stack: ["Rust", "V4L2 mmap GREY", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "23/23 doctor"],
     media: {
       webp: "assets/art-gaze.webp",
       fallback: "assets/art-gaze.jpg",
       width: 1200,
       height: 750,
-      alt: "Low-key chiaroscuro portrait swept by an 850 nm ruby-crimson horizontal infrared scan band revealing monochrome eye clarity"
+      alt: "Median PAM unlock time fell from 537.3 ms to 415.5 ms by default or 325.0 ms with one frame. Daemon VSZ fell from 839.4 to 263.3 MiB."
     },
     metrics: [
       { label: "Upstream PRs", value: "5 merged" },
-      { label: "Default PAM", value: "415.5 ms" },
-      { label: "Single-Frame PAM", value: "325.0 ms" },
-      { label: "Daemon VSZ", value: "−68.6% (263 MiB)" },
-      { label: "Warm CLI p50", value: "323.0 ms" },
-      { label: "Self-Checks", value: "23/23 pass" }
+      { label: "Default PAM", value: "415.5 ms (vs 537.3)" },
+      { label: "Default VSZ", value: "263.3 MiB (vs 839.4)" },
+      { label: "Single-Frame Opt-In", value: "325.0 ms · 279.4 VSZ" },
+      { label: "Physical RSS", value: "102.6 -> 102.1 MiB" },
+      { label: "Self-Checks", value: "23/23 doctor pass" }
     ],
     highlights: [
-      "Moved ONNX Runtime sessions to lazy shared pools (#1099), reused scratch tensors cleanly (#1100), parallelized D-Bus/PipeWire probes (#1101), added direct V4L2 GREY mmap (#1102), and wake pre-warm (#1119).",
-      "Synced atop upstream v0.6.1 with zero security regressions and full 23/23 gaze doctor verification."
+      "Upstreamed 5 isolated PRs into GunduLabs/gaze: lazy shared ONNX pools (#1099), zero-copy IR scratch tensors (#1100), parallel D-Bus/PipeWire probes (#1101), direct V4L2 GREY mmap (#1102), and wake pre-warm (#1119).",
+      "In matched default Turbo mode on FX608JHR, warm PAM dropped from 537.3 ms to 415.5 ms and virtual address space (VSZ) dropped from 839.4 MiB to 263.3 MiB (resident RSS remained ~102 MiB).",
+      "Opt-in single-frame mode trades multi-frame liveness checks for 325.0 ms PAM latency (279.4 MiB VSZ); documented explicitly in benchmark tables."
     ],
     architecture:
-      "Eliminates cold-start ONNX session construction, redundant BGR-to-RGB format conversions on native monochrome IR streams, and serialized D-Bus probing along the interactive PAM critical path.",
+      "Removes cold ONNX session creation, redundant BGR-to-RGB pixel copies on monochrome IR streams, and serialized D-Bus probing from the interactive PAM critical path.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/gaze-turbo" },
       { label: "Upstream GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze" },
-      { label: "Measured Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#measured-benchmarks" }
+      { label: "Verified Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#verified-post-v061-benchmarks" }
     ]
   },
   {
     slug: "espial",
     title: "Espial",
     version: "v0.3.1",
-    eyebrow: "AI Quota Telemetry & Hardened MCP · Rust",
-    captionStat: "2.11 MiB stripped · 0 unsafe · 53 crates · crates.io + Glama + mcpservers.org",
+    isPrivate: false,
+    eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
+    captionStat: "~2.11 MiB stripped · 0 unsafe · 53 locked crates · crates.io + Glama + mcpservers.org",
     summary:
-      "Live multi-account AI subscription quota monitor across Codex, Claude, Antigravity, and Z.ai shipped as a 2.11 MiB zero-unsafe Rust binary with a hardened read-only stdio MCP server and zero-polling GNOME extension.",
-    categories: ["rust-systems", "ai-mcp", "linux-desktop"],
+      "Multi-account subscription quota monitor in Rust (~2.11 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning a systemd daemon, GTK4 prefs, zero-polling GNOME Shell extension, and rate-limited read-only stdio MCP server.",
+    categories: ["systems", "desktop"],
     stack: ["Rust", "MCP (stdio)", "GTK 4", "GNOME Shell 45–49", "0 unsafe", "crates.io"],
     media: {
       webp: "assets/espial-ui.webp",
       fallback: "assets/espial-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Venetian ochre watchtower circular travertine oculus with a brushed champagne-brass spyglass telescope angled downward scanning a golden-hour sea"
+      alt: "Espial GNOME Shell top-bar pill and dark popover displaying live multi-account quota bars."
     },
     metrics: [
-      { label: "Stripped Binary", value: "2.11 MiB" },
+      { label: "Stripped Binary", value: "~2.11 MiB" },
       { label: "Memory Safety", value: "0 unsafe" },
       { label: "Locked Graph", value: "53 crates" },
-      { label: "GNOME Shell", value: "45–49 (0-poll)" },
+      { label: "GNOME Shell", value: "Zero timer poll" },
       { label: "MCP Surface", value: "Read-only stdio" },
       { label: "Supply Chain", value: "crates.io + SLSA" }
     ],
     highlights: [
-      "Published on crates.io, Glama, and mcpservers.org with strict input sanitization, bounded output, and rate-limited read-only stdio MCP tools.",
-      "Zero-polling GNOME Shell extension listens cleanly to D-Bus/file signals with espial doctor diagnostics."
+      "Published on crates.io, Glama, and mcpservers.org with input sanitization, bounded responses, and rate-limited read-only stdio MCP tools.",
+      "GNOME Shell indicator reads updated quota snapshots over file/signal events instead of running background polling timers."
     ],
     architecture:
-      "Three-layer Rust crate boundary isolates credential/quota parsing, burn-rate forecasting, and a read-only stdio MCP interface without network daemon bloat.",
+      "Separates quota collection, burn-rate estimation, and read-only stdio MCP serialization across compact Rust modules without runtime overhead.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/espial" },
       { label: "crates.io", url: "https://crates.io/crates/espial" },
@@ -253,18 +186,19 @@ export const FLAGSHIP_PROJECTS = [
     slug: "bordeaux-gnome",
     title: "Bordeaux GNOME & Studio",
     version: "v0.4.4",
+    isPrivate: false,
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
-    captionStat: "Featured in awesome-ricing · 0 fps idle GLSL · 777 KiB Rust Studio · 378/378 WCAG",
+    captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 777 KiB Rust Studio · 378/378 WCAG pairs",
     summary:
-      "Full GNOME 46–49 system design language pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 38/38 frame-trace checks) with a 777 KiB pure-Rust GTK4 Studio and 378/378 automated WCAG 2.1 contrast verification.",
-    categories: ["linux-desktop", "rust-systems"],
+      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 38/38 frame-trace checks) with a 777 KiB Rust GTK4 Studio and 378/378 WCAG 2.1 contrast verification.",
+    categories: ["desktop", "systems"],
     stack: ["Rust", "GTK 4 / Libadwaita", "GJS", "GLSL / Cogl", "GNOME 46–49", "Nix / Arch / Deb"],
     media: {
       webp: "assets/bordeaux-desktop.webp",
       fallback: "assets/bordeaux-desktop.jpg",
       width: 1200,
       height: 750,
-      alt: "Bordeaux GNOME desktop shell displaying deep wine wallpaper, top bar pills, Files, Terminal, and Calculator"
+      alt: "Bordeaux GNOME desktop with a dark wine theme, a left dock and overlapping Files, Terminal and Calculator windows."
     },
     metrics: [
       { label: "Idle Shader Cost", value: "0 fps idle" },
@@ -272,56 +206,147 @@ export const FLAGSHIP_PROJECTS = [
       { label: "CLI Binary", value: "846 KiB" },
       { label: "WCAG Audit", value: "378/378 pairs" },
       { label: "Motion QA", value: "38/38 trace" },
-      { label: "Showcase", value: "awesome-ricing" }
+      { label: "Listing", value: "awesome-ricing #97" }
     ],
     highlights: [
-      "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen allocation churn and settle to 0 fps when idle.",
-      "GNOME 49 compatibility verified (clean removal of deprecated Meta.Window.get_maximized fallbacks) and featured in fosslife/awesome-ricing (#97)."
+      "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen framebuffer allocation churn and settle to 0 fps when idle.",
+      "Verified on GNOME 46–49 with 378/378 dark/light WCAG 2.1 contrast pair checks and 38/38 frame-trace checks via tools/check.sh."
     ],
     architecture:
-      "Compiles declarative OKLCH palette tokens into verified GNOME Shell, GTK3/4, GRUB, Plymouth, and GDM targets using reversible atomic writes and offline WCAG checks.",
+      "Compiles declarative OKLCH palette tokens into GNOME Shell, GTK3/4, GRUB, Plymouth, and GDM targets via reversible atomic writes with zero background daemon.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
       { label: "Release v0.4.4", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" },
-      { label: "awesome-ricing (Merged)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
+      { label: "awesome-ricing (#97)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
     ]
   },
   {
     slug: "hippocrene",
     title: "Hippocrene",
     version: "v0.1.7",
-    eyebrow: "Liquid Top-Bar Media Player · GLSL + PipeWire",
-    captionStat: "0.19% idle CPU at 165 Hz · 3.12 MiB Rust PipeWire · Arabic RTL Pango · LRCLIB",
+    isPrivate: false,
+    eyebrow: "GNOME 46 Top-Bar Player · GLSL + PipeWire",
+    captionStat: "0 fps paused · 0.19% i915 render at 165 Hz · 3.11 MiB Rust PipeWire helper · Arabic RTL Pango",
     summary:
-      "Direct-stage GLSL top-bar media player for GNOME Shell settling cleanly to 0 fps paused (0.19% CPU / 1.87 ms/s i915 at 165 Hz) with Arabic RTL Pango synced LRCLIB lyrics and a 3.12 MiB Rust PipeWire helper.",
-    categories: ["linux-desktop", "rust-systems"],
-    stack: ["GJS", "GLSL / Cogl", "Rust PipeWire", "Pango RTL", "LRCLIB", "Spotify PKCE"],
+      "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics and a 3.11 MiB stripped Rust PipeWire helper.",
+    categories: ["desktop", "systems"],
+    stack: ["GJS (GNOME 46)", "GLSL / Cogl", "Rust PipeWire (3.11 MiB)", "Pango RTL", "LRCLIB", "Spotify PKCE"],
     media: {
       webp: "assets/hippocrene-ui.webp",
       fallback: "assets/hippocrene-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Hippocrene media player displaying Arabic RTL synced lyrics and Spotify queue controls on a translucent liquid glass card"
+      alt: "Hippocrene on GNOME showing right-to-left Arabic lyrics alongside a second player view with the Spotify queue."
     },
     metrics: [
-      { label: "Idle Footprint", value: "0.19% CPU · 0 fps" },
-      { label: "PipeWire Helper", value: "3.12 MiB PSS" },
+      { label: "Paused Idle", value: "0 fps · 0.19% i915" },
+      { label: "Whole-Shell CPU", value: "1.30% (165 Hz window)" },
+      { label: "PipeWire Binary", value: "3.11 MiB stripped" },
+      { label: "Playing Helper", value: "3.11–3.16 MB PSS" },
       { label: "Trace Checks", value: "81/81 pass" },
-      { label: "Typography", value: "Arabic RTL Pango" },
-      { label: "SSRFs Blocked", value: "OKLCH + SSRF safe" },
-      { label: "Teardown", value: "0-leak lock cycle" }
+      { label: "Target Tested", value: "GNOME Shell 46" }
     ],
     highlights: [
-      "Measured on 165 Hz Wayland i915: 0.19% idle CPU and 1.87 ms/s GPU time paused, plus 0.02% fullscreen suppression.",
-      "Full Arabic RTL Pango direction detection for metadata and live LRCLIB lyrics paired with Spotify PKCE queue control."
+      "Measured paused on GNOME 46 at 165 Hz: 0 fps shader state, 0.19% (1.87 ms/s) Intel i915 render occupancy, and 1.30% whole-Shell CPU.",
+      "Native Pango RTL/LTR shaping for Arabic and English LRCLIB synced lyrics paired with Spotify PKCE queue controls.",
+      "81/81 animation trace checks and clean lock/disable teardown for timers, signals, and the 3.11 MiB Rust PipeWire helper."
     ],
     architecture:
-      "Drives damped springs analytically without feedback buffers and cleanly unhooks all timers, signals, and PipeWire child processes across lock/disable boundaries.",
+      "Drives damped springs analytically without feedback buffers and cleanly unhooks timers, signals, and PipeWire child processes across lock and disable boundaries.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/hippocrene" },
       { label: "Release v0.1.7", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.7" },
       { label: "Performance Notes", url: "https://github.com/hamza-gouda1/hippocrene/blob/main/docs/PERFORMANCE.md" }
     ]
+  },
+  {
+    slug: "birdseye",
+    title: "BirdSeye",
+    version: "Private Research",
+    isPrivate: true,
+    eyebrow: "Private Research · Essay Evaluation & LoRA",
+    captionStat: "Python workspace · Qwen3-4B SFT/KTO LoRA · 225-essay benchmark · Rubric hash provenance",
+    summary:
+      "Multi-rubric essay scoring research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated on a pre-registered 225-essay benchmark.",
+    categories: ["research"],
+    stack: ["Python", "PyTorch / LoRA", "Qwen3-4B SFT/KTO", "225-Essay Benchmark", "Provenance Hashing"],
+    media: {
+      webp: "assets/art-birdseye.webp",
+      fallback: "assets/art-birdseye.jpg",
+      width: 1200,
+      height: 750,
+      alt: "BirdSeye scores 225 benchmark essays using Qwen3-4B with LoRA, versioned rubrics and scorer agreement checks."
+    },
+    metrics: [
+      { label: "Repository", value: "Private research" },
+      { label: "Model Tuning", value: "Qwen3-4B SFT/KTO" },
+      { label: "Eval Protocol", value: "225-essay benchmark" },
+      { label: "Reproducibility", value: "Hash provenance" },
+      { label: "Calibration", value: "Scorer agreement" },
+      { label: "Walkthrough", value: "Available on request" }
+    ],
+    highlights: [
+      "Records rubric, prompt, and checkpoint hashes per scoring run to compare fine-tuning variants without hidden config drift.",
+      "Combines supervised fine-tuning (SFT) and KTO alignment stages evaluated against a fixed 225-essay protocol."
+    ],
+    architecture:
+      "Separates immutable rubric/prompt versioning from asynchronous scoring workers and offline agreement checks (source private; walkthrough available on request).",
+    links: [
+      { label: "Request Walkthrough", url: "mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" }
+    ]
+  },
+  {
+    slug: "lex-suprema",
+    title: "Lex Suprema",
+    version: "Private Research",
+    isPrivate: true,
+    eyebrow: "Private Research · Arabic Legal Retrieval",
+    captionStat: "Egyptian Legislation · Neo4j Graph · Hybrid Vector/BM25 · Indexed Citation Check",
+    summary:
+      "Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed article IDs.",
+    categories: ["research"],
+    stack: ["Neo4j GraphRAG", "Hybrid Vector + BM25", "Cross-Encoder Rerank", "Article ID Check", "Arabic NLP"],
+    media: {
+      webp: "assets/art-lex-suprema.webp",
+      fallback: "assets/art-lex-suprema.jpg",
+      width: 1200,
+      height: 750,
+      alt: "Lex Suprema combines Neo4j, BM25 and vector search to rerank Egyptian legal articles and check each citation."
+    },
+    metrics: [
+      { label: "Repository", value: "Private research" },
+      { label: "Graph Engine", value: "Neo4j statutes" },
+      { label: "Retrieval", value: "Hybrid Vector+BM25" },
+      { label: "Citation Gate", value: "Resolves article IDs" },
+      { label: "Corpus Focus", value: "Egyptian law (AR)" },
+      { label: "Walkthrough", value: "Available on request" }
+    ],
+    highlights: [
+      "Models statutory amendments and article cross-references inside Neo4j paired with dense and BM25 lexical search.",
+      "Checks whether cited article IDs resolve in the indexed statutory corpus before returning an answer (source private; demo on request)."
+    ],
+    architecture:
+      "Separates graph/lexical retrieval from a verification step checking each returned statutory identifier against indexed Neo4j article nodes.",
+    links: [
+      { label: "Request Demo", url: "mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" }
+    ]
+  }
+];
+
+export const WRITING_ARTICLES = [
+  {
+    slug: "rtw89-coex",
+    title: "35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in rtw89",
+    meta: "Postmortem · Linux rtw89",
+    url: "writing/rtw89-coex/",
+    keywords: "writing postmortem rtw89 rtl8852ce wifi bluetooth coexistence linux kernel 35/35"
+  },
+  {
+    slug: "asusius-rust-d3cold",
+    title: "Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold",
+    meta: "Postmortem · Asusius",
+    url: "writing/asusius-rust-d3cold/",
+    keywords: "writing postmortem asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter"
   }
 ];
 
@@ -331,8 +356,8 @@ export const COMMERCIAL_WORK = [
     title: "Fabrika — B2B Arabic RTL Wholesale Platform",
     version: "v2.0 · Paid Client",
     summary:
-      "Arabic RTL wholesale ordering catalog and admin back-office built with Node 22, Express 5, and SQLite v4 CRUD: magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 0600 WAL backups, 91 behavioral integration tests, and 2 Playwright Chromium E2E tests.",
-    stack: "Node 22 · Express 5 · SQLite · Playwright E2E · 93 Tests",
+      "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite tests, and 2 Playwright Chromium E2E tests.",
+    stack: "Node 22 · Express 5 · SQLite (schema v4) · Playwright E2E",
     ctaLabel: "Scope a similar B2B build",
     ctaUrl: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint"
   },
@@ -341,7 +366,7 @@ export const COMMERCIAL_WORK = [
     title: "Stage Hub — School Operations SaaS",
     version: "Shipped Client · Vercel",
     summary:
-      "Operations dashboard serving 25 teachers across 6 departments with deadline-driven approval workflows, AI-drafted reminders tailored to leadership voice, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, PostgreSQL, and OpenAI.",
+      "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging, Gmail outbox integration, and 300 tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
     stack: "Next.js 16 · React 19 · Prisma · PostgreSQL · 300 Tests",
     ctaLabel: "Discuss an operations dashboard",
     ctaUrl: "mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build"
@@ -349,33 +374,34 @@ export const COMMERCIAL_WORK = [
 ];
 
 export const UPSTREAM_CONTRIBUTIONS = [
-  { repo: "GunduLabs/gaze (#1099–#1102, #1119)", scope: "V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
-  { repo: "gtk-rs/gtk4-rs (#2413)", scope: "Preserve GObject refcount in gdk::Surface::destroy (merged by @sdroege)", status: "Merged" },
-  { repo: "fosslife/awesome-ricing (#97)", scope: "Bordeaux GNOME design system inclusion", status: "Merged" },
-  { repo: "ubuntu/dash-to-dock (#2817)", scope: "Align RTL workspace scroll with GNOME Shell (merged by @3v1n0)", status: "Merged" },
-  { repo: "ubuntu/dash-to-dock (#2818)", scope: "Overview windows-view scroll workspace switch (atomic rework)", status: "Open PR" },
-  { repo: "dmzoneill-forks/xdock (#2817–#2818)", scope: "RTL workspace scroll & overview switching", status: "2 Merged" }
+  { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
+  { repo: "gtk-rs/gtk4-rs#2413", url: "https://github.com/gtk-rs/gtk4-rs/pull/2413", scope: "Preserve GObject refcount in Wayland gdk::Surface::destroy (@sdroege)", status: "Merged" },
+  { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
+  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check", status: "Open PR" },
+  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf", status: "Open PR" },
+  { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching", status: "Open PR" },
+  { repo: "fosslife/awesome-ricing#97", url: "https://github.com/fosslife/awesome-ricing/pull/97", scope: "Directory listing for Bordeaux GNOME colorscheme & Studio", status: "Listing" }
 ];
 
 export const ENGAGEMENTS = [
   {
     title: "Rust & Linux Systems Performance Sprint",
     window: "1 Week · Bounded Phase 1",
-    detail: "Profile startup/IPC/V4L2 or daemon memory hotspots in Linux production environments and ship isolated PR fixes with regression benchmarks."
-  },
-  {
-    title: "Hardened MCP Server & GraphRAG / Eval Pipeline",
-    window: "1–2 Weeks · Bounded Phase 1",
-    detail: "Lock a least-privilege stdio/HTTP MCP tool contract or deterministic citation-validation and LLM evaluation harness with pass/fail gates."
+    detail: "Profile startup, IPC, V4L2, or daemon memory hotspots in Linux production environments and ship isolated PR fixes with reproducible benchmarks."
   },
   {
     title: "GTK4 / Libadwaita & GNOME Shell Engineering",
     window: "1 Week · Bounded Phase 1",
-    detail: "Separate Wayland/GTK4 reactive UI from polkit privilege helpers and D3cold-safe telemetry with headless Mutter QA and zero idle polling."
+    detail: "Separate Wayland GTK4 reactive UI from polkit privilege helpers and D3cold-safe telemetry with headless Mutter QA and zero idle polling."
+  },
+  {
+    title: "Hardened MCP Server & Evaluation Harnesses",
+    window: "1–2 Weeks · Bounded Phase 1",
+    detail: "Design least-privilege stdio/HTTP MCP tool boundaries, structured citation checks, and deterministic regression harnesses."
   },
   {
     title: "Bilingual EN/AR B2B Catalog or Operations Dashboard",
     window: "5–7 Days · Fixed Milestone",
-    detail: "Deliver fast-turnaround Next.js or Node/SQLite products with RTL support, WhatsApp routing, admin CRUD, and Playwright E2E tests."
+    detail: "Deliver fast-turnaround Next.js or Node/SQLite web products with RTL support, WhatsApp routing, admin CRUD, and Playwright E2E tests."
   }
 ];
