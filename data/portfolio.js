@@ -79,7 +79,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-rtl8852ce.jpg",
       width: 1200,
       height: 750,
-      alt: "RTL8852CE A2DP delivery rose from 0–27% to 98–100% under 25 Mbit/s Wi-Fi load across campus and hotspot tests."
+      alt: "Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence."
     },
     metrics: [
       { label: "Stock FW Refusals", value: "35/35 -> 3/3 ok" },
@@ -119,7 +119,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-gaze.jpg",
       width: 1200,
       height: 750,
-      alt: "Median PAM unlock time fell from 537.3 ms to 415.5 ms by default or 325.0 ms with one frame. Daemon VSZ fell from 839.4 to 263.3 MiB."
+      alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
     },
     metrics: [
       { label: "Upstream PRs", value: "5 merged" },
@@ -158,7 +158,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/espial-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Espial GNOME Shell top-bar pill and dark popover displaying live multi-account quota bars."
+      alt: "Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial."
     },
     metrics: [
       { label: "Stripped Binary", value: "~2.11 MiB" },
@@ -236,7 +236,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/hippocrene-ui.jpg",
       width: 1200,
       height: 750,
-      alt: "Hippocrene on GNOME showing right-to-left Arabic lyrics alongside a second player view with the Spotify queue."
+      alt: "Hippocrene GNOME top-bar media player cards showing Arabic RTL synced lyrics and Spotify queue on a warm Bordeaux backdrop."
     },
     metrics: [
       { label: "Paused Idle", value: "0 fps · 0.19% i915" },
@@ -275,7 +275,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-birdseye.jpg",
       width: 1200,
       height: 750,
-      alt: "BirdSeye scores 225 benchmark essays using Qwen3-4B with LoRA, versioned rubrics and scorer agreement checks."
+      alt: "Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye."
     },
     metrics: [
       { label: "Repository", value: "Private research" },
@@ -311,7 +311,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-lex-suprema.jpg",
       width: 1200,
       height: 750,
-      alt: "Lex Suprema combines Neo4j, BM25 and vector search to rerank Egyptian legal articles and check each citation."
+      alt: "Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema."
     },
     metrics: [
       { label: "Repository", value: "Private research" },
