@@ -23,14 +23,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.5.3",
+    version: "v1.5.6",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware Control · GTK4 + polkit + MCP",
-    captionStat: "6.39 MiB settled daemon · 38.64 MiB GUI PSS · 0 idle /dev/nvidia* FDs · 2,557 Rust tests",
+    captionStat: "5.97 MiB settled daemon · cardwire + .deb · 0 idle /dev/nvidia* FDs · 2,601 Rust tests",
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: settled daemon at 6.39 MiB VmRSS (0.00% sampled idle CPU, zero idle /dev/nvidia* FDs), 21-page Bordeaux GTK4/Libadwaita UI peaking at 38.64 MiB PSS (73.68 MiB RSS), 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: settled daemon at 5.97 MiB VmRSS (3.70 MiB PSS, zero idle /dev/nvidia* FDs), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
-    stack: ["Rust Workspace", "GTK 4 / Libadwaita", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
+    stack: ["Rust Workspace", "GTK 4 / Libadwaita", "cardwire D-Bus", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
       webp: "assets/asusius-ui.webp",
       fallback: "assets/asusius-ui.jpg",
@@ -39,24 +39,24 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Settled Daemon", value: "6.39 MiB · 0.00% CPU" },
-      { label: "Pure-Rust GUI", value: "38.64 MiB PSS (73.68 RSS)" },
-      { label: "Automated Suites", value: "2,557 Rust · 429 GJS" },
+      { label: "Settled Daemon", value: "5.97 MiB RSS · 3.70 MiB PSS" },
+      { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
+      { label: "Automated Suites", value: "2,601 Rust · 788 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
       { label: "dGPU Isolation", value: "0 idle NVIDIA FDs" },
       { label: "Polkit Helper", value: "311 KiB · 0 unsafe" }
     ],
     highlights: [
-      "Settled v1.5.3 daemon measures 6.39 MiB VmRSS and 0.00% sampled idle CPU while keeping idle /dev/nvidia* descriptors at zero so hybrid dGPUs stay in D3cold.",
-      "21-page GTK4/Libadwaita UI peaks at 38.64 MiB PSS (73.68 MiB RSS) locally across 5 sweeps and passes 105/105 headless Mutter layout checks.",
-      "Custom power preset editor, AC/battery automatic refresh switching, battery wear analytics, rule simulator, and a 311 KiB forbid(unsafe_code) polkit helper.",
-      "Listed on Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org; PyPI hosts historical 0.3.4 while Rust releases ship on GitHub v1.5.3."
+      "Settled v1.5.6 daemon measures 5.97 MiB VmRSS (3.70 MiB PSS, 0.63 MiB Pss_Anon, 0 kB SwapPss) while keeping idle /dev/nvidia* descriptors at zero so hybrid dGPUs stay in D3cold.",
+      "Primary OpenGamingCollective/cardwire GPU-mode backend with instant switching and legacy supergfxd fallback, shipped with attested prebuilt .deb packages in GitHub Releases.",
+      "21-page GTK4/Libadwaita UI (v1.5.3 5-sweep peak: 38.64 MiB PSS / 73.68 MiB RSS) passes 105/105 isolated headless Mutter layout checks with zero stderr bytes.",
+      "Listed on Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org; PyPI hosts historical 0.3.4 while Rust releases ship on GitHub v1.5.6."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.3)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.3" },
+      { label: "Releases (v1.5.6)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.6" },
       { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
@@ -380,6 +380,9 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check", status: "Open PR" },
   { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf", status: "Open PR" },
   { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching", status: "Open PR" },
+  { repo: "gtk-rs/gtk-rs-core#2135", url: "https://github.com/gtk-rs/gtk-rs-core/pull/2135", scope: "GLib bindings fix (58/58 CI checks green)", status: "Open PR" },
+  { repo: "seanmonstar/reqwest#3164", url: "https://github.com/seanmonstar/reqwest/pull/3164", scope: "HTTP/3 0-RTT early data via quinn::Connecting::into_0rtt", status: "Open PR" },
+  { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR" },
   { repo: "fosslife/awesome-ricing#97", url: "https://github.com/fosslife/awesome-ricing/pull/97", scope: "Directory listing for Bordeaux GNOME colorscheme & Studio", status: "Listing" }
 ];
 
