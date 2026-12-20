@@ -185,12 +185,12 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "bordeaux-gnome",
     title: "Bordeaux GNOME & Studio",
-    version: "v0.4.4",
+    version: "v0.4.5",
     isPrivate: false,
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
-    captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 777 KiB Rust Studio · 378/378 WCAG pairs",
+    captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 844 KiB Rust Studio · 390/390 WCAG pairs",
     summary:
-      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 38/38 frame-trace checks) with a 777 KiB Rust GTK4 Studio and 378/378 WCAG 2.1 contrast verification.",
+      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks) with an 844 KiB Rust GTK4 Studio and 390/390 WCAG 2.1 contrast verification.",
     categories: ["desktop", "systems"],
     stack: ["Rust", "GTK 4 / Libadwaita", "GJS", "GLSL / Cogl", "GNOME 46–49", "Nix / Arch / Deb"],
     media: {
@@ -202,21 +202,21 @@ export const FLAGSHIP_PROJECTS = [
     },
     metrics: [
       { label: "Idle Shader Cost", value: "0 fps idle" },
-      { label: "Studio Binary", value: "777 KiB" },
+      { label: "Studio Binary", value: "844 KiB" },
       { label: "CLI Binary", value: "846 KiB" },
-      { label: "WCAG Audit", value: "378/378 pairs" },
-      { label: "Motion QA", value: "38/38 trace" },
+      { label: "WCAG Audit", value: "390/390 pairs" },
+      { label: "Motion QA", value: "114/114 trace" },
       { label: "Listing", value: "awesome-ricing #97" }
     ],
     highlights: [
       "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen framebuffer allocation churn and settle to 0 fps when idle.",
-      "Verified on GNOME 46–49 with 378/378 dark/light WCAG 2.1 contrast pair checks and 38/38 frame-trace checks via tools/check.sh."
+      "Verified on GNOME 46–49 with 390/390 dark/light WCAG 2.1 contrast pair checks (Merlot Day fzf 5.34:1) and 114/114 frame-trace checks across all three variants."
     ],
     architecture:
       "Compiles declarative OKLCH palette tokens into GNOME Shell, GTK3/4, GRUB, Plymouth, and GDM targets via reversible atomic writes with zero background daemon.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
-      { label: "Release v0.4.4", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.4" },
+      { label: "Release v0.4.5", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.5" },
       { label: "awesome-ricing (#97)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
     ]
   },
