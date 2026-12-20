@@ -23,14 +23,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.5.6",
+    version: "v1.5.7",
     isPrivate: false,
-    eyebrow: "Pure-Rust Hardware Control · GTK4 + polkit + MCP",
-    captionStat: "5.97 MiB settled daemon · cardwire + .deb · 0 idle /dev/nvidia* FDs · 2,601 Rust tests",
+    eyebrow: "Pure-Rust Hardware Control · Direct /sys + GTK4 + MCP",
+    captionStat: "5.81 MiB live daemon · Direct /sys (asusd optional) · cardwire + .deb · 2,615 Rust tests",
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: settled daemon at 5.97 MiB VmRSS (3.70 MiB PSS, zero idle /dev/nvidia* FDs), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 311 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: direct /sys standalone mode (asusd optional), live daemon at 5.81 MiB VmRSS (3.59 MiB PSS, zero idle /dev/nvidia* FDs), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 314 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
-    stack: ["Rust Workspace", "GTK 4 / Libadwaita", "cardwire D-Bus", "polkit Helper", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
+    stack: ["Rust Workspace", "Direct /sys + polkit", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
       webp: "assets/asusius-ui.webp",
       fallback: "assets/asusius-ui.jpg",
@@ -39,24 +39,24 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Settled Daemon", value: "5.97 MiB RSS · 3.70 MiB PSS" },
+      { label: "Live Daemon", value: "5.81 MiB RSS · 3.59 MiB PSS" },
+      { label: "Hardware Control", value: "Direct /sys · asusd optional" },
       { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
-      { label: "Automated Suites", value: "2,601 Rust · 788 GJS" },
+      { label: "Automated Suites", value: "2,615 Rust · 788 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
-      { label: "dGPU Isolation", value: "0 idle NVIDIA FDs" },
-      { label: "Polkit Helper", value: "311 KiB · 0 unsafe" }
+      { label: "Polkit Helper", value: "314 KiB · 0 unsafe" }
     ],
     highlights: [
-      "Settled v1.5.6 daemon measures 5.97 MiB VmRSS (3.70 MiB PSS, 0.63 MiB Pss_Anon, 0 kB SwapPss) while keeping idle /dev/nvidia* descriptors at zero so hybrid dGPUs stay in D3cold.",
-      "Primary OpenGamingCollective/cardwire GPU-mode backend with instant switching and legacy supergfxd fallback, shipped with attested prebuilt .deb packages in GitHub Releases.",
-      "21-page GTK4/Libadwaita UI (v1.5.3 5-sweep peak: 38.64 MiB PSS / 73.68 MiB RSS) passes 105/105 isolated headless Mutter layout checks with zero stderr bytes.",
-      "Listed on Official MCP Registry, Serverdex (#2/445 IoT & Devices, Grade A), mcprush (Grade A), Glama, and mcpservers.org; PyPI hosts historical 0.3.4 while Rust releases ship on GitHub v1.5.6."
+      "Standalone Phase 1 routes profiles, 8-point fan curves, TUF RGB/brightness, battery charge limits, firmware attributes, and reboot MUX directly through the 314 KiB forbid(unsafe_code) polkit helper (asusd optional).",
+      "Live v1.5.7 daemon measures 5.81 MiB VmRSS (3.59 MiB PSS, 0.64 MiB Pss_Anon, 0 kB SwapPss) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
+      "Primary OpenGamingCollective/cardwire GPU-mode backend with instant switching and legacy supergfxd fallback, shipped with SLSA v1 attested prebuilt .deb packages in GitHub Releases.",
+      "21-page GTK4/Libadwaita UI (v1.5.7 --measure peak: 73.15 MiB RSS / 45.44 MiB PSS) passes 105/105 isolated headless Mutter layout checks with zero stderr bytes."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.6)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.6" },
+      { label: "Releases (v1.5.7)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.7" },
       { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
@@ -145,14 +145,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "espial",
     title: "Espial",
-    version: "v0.3.1",
+    version: "v0.4.0",
     isPrivate: false,
     eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
-    captionStat: "~2.11 MiB stripped · 0 unsafe · 53 locked crates · crates.io + Glama + mcpservers.org",
+    captionStat: "2.21 MiB stripped · 0 unsafe · 8 providers + custom HTTPS · 97 Rust tests",
     summary:
-      "Multi-account subscription quota monitor in Rust (~2.11 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning a systemd daemon, GTK4 prefs, zero-polling GNOME Shell extension, and rate-limited read-only stdio MCP server.",
+      "Multi-account AI subscription & balance monitor in Rust (2.21 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, and a declarative custom HTTPS provider, plus a systemd daemon, zero-polling GNOME Shell extension, and read-only stdio MCP server.",
     categories: ["systems", "desktop"],
-    stack: ["Rust", "MCP (stdio)", "GTK 4", "GNOME Shell 45–49", "0 unsafe", "crates.io"],
+    stack: ["Rust", "8 Providers + Custom HTTPS", "MCP (stdio)", "GNOME Shell 45–49", "0 unsafe", "crates.io"],
     media: {
       webp: "assets/espial-ui.webp",
       fallback: "assets/espial-ui.jpg",
@@ -161,25 +161,25 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial."
     },
     metrics: [
-      { label: "Stripped Binary", value: "~2.11 MiB" },
+      { label: "Stripped Binary", value: "2.21 MiB" },
       { label: "Memory Safety", value: "0 unsafe" },
-      { label: "Locked Graph", value: "53 crates" },
+      { label: "Providers", value: "7 built-in + custom" },
+      { label: "Locked Graph", value: "53 crates (+0 delta)" },
       { label: "GNOME Shell", value: "Zero timer poll" },
-      { label: "MCP Surface", value: "Read-only stdio" },
-      { label: "Supply Chain", value: "crates.io + SLSA" }
+      { label: "Automated Tests", value: "97 Rust (26 mock HTTP)" }
     ],
     highlights: [
-      "Published on crates.io, Glama, and mcpservers.org with input sanitization, bounded responses, and rate-limited read-only stdio MCP tools.",
-      "GNOME Shell indicator reads updated quota snapshots over file/signal events instead of running background polling timers."
+      "Table-driven provider registry covering Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi (global & .cn), and a declarative custom HTTPS endpoint (zero redirects, 1 MiB cap, keyring auth).",
+      "Published on crates.io, Glama, and mcpservers.org with secret redaction, strict finite-number validation, and rate-limited read-only stdio MCP tools."
     ],
     architecture:
-      "Separates quota collection, burn-rate estimation, and read-only stdio MCP serialization across compact Rust modules without runtime overhead.",
+      "Separates quota/balance collection (src/providers/), monetary Snapshot tracking, and read-only stdio MCP serialization across compact Rust modules with only serde, serde_json, and ureq.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/espial" },
       { label: "crates.io", url: "https://crates.io/crates/espial" },
       { label: "Glama", url: "https://glama.ai/mcp/servers/hamza-gouda1/espial" },
       { label: "mcpservers.org", url: "https://mcpservers.org/servers/hamza-gouda1/espial" },
-      { label: "Release v0.3.1", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.3.1" }
+      { label: "Release v0.4.0", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.4.0" }
     ]
   },
   {
