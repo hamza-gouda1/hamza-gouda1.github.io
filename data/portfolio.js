@@ -9,12 +9,13 @@ export const PROFILE = {
   cvUrl: "assets/Hamza_Gouda_CV.pdf",
   github: "https://github.com/hamza-gouda1",
   linkedin: "https://www.linkedin.com/in/hamzagouda/",
+  upwork: "https://www.upwork.com/freelancers/~012b3a81e8673146b8",
   siteUrl: "https://hamza-gouda1.github.io/"
 };
 
 export const FILTER_CATEGORIES = [
   { id: "all", label: "All Work (8)" },
-  { id: "systems", label: "Linux & Systems (4)" },
+  { id: "systems", label: "Linux & Systems (6)" },
   { id: "desktop", label: "GNOME Desktop (4)" },
   { id: "research", label: "Private Research (2)" }
 ];
@@ -377,12 +378,14 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
   { repo: "gtk-rs/gtk4-rs#2413", url: "https://github.com/gtk-rs/gtk4-rs/pull/2413", scope: "Preserve GObject refcount in Wayland gdk::Surface::destroy (@sdroege)", status: "Merged" },
   { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
-  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check", status: "Open PR" },
-  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf", status: "Open PR" },
-  { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching", status: "Open PR" },
+  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check (29/29 CI)", status: "Approved" },
+  { repo: "valkey-io/valkey#6117–#6119", url: "https://github.com/valkey-io/valkey/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "3 C database PRs: AOF-RDB TLS skip, cluster ACL _RO, active-expire debug", status: "3 Open PRs" },
+  { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (Autofixer LGTM)", status: "Open PR · CI Green" },
+  { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },
+  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (99/99 CI green)", status: "Open PR" },
   { repo: "gtk-rs/gtk-rs-core#2135", url: "https://github.com/gtk-rs/gtk-rs-core/pull/2135", scope: "GLib bindings fix (58/58 CI checks green)", status: "Open PR" },
   { repo: "seanmonstar/reqwest#3164", url: "https://github.com/seanmonstar/reqwest/pull/3164", scope: "HTTP/3 0-RTT early data via quinn::Connecting::into_0rtt", status: "Open PR" },
-  { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR" },
+  { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching (2/2 CI green)", status: "Open PR" },
   { repo: "fosslife/awesome-ricing#97", url: "https://github.com/fosslife/awesome-ricing/pull/97", scope: "Directory listing for Bordeaux GNOME colorscheme & Studio", status: "Listing" }
 ];
 

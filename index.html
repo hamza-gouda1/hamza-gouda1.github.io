@@ -19,7 +19,7 @@
   <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: pure-Rust Linux hardware and desktop tooling (Asusius v1.5.7, Espial v0.4.0, Bordeaux GNOME v0.4.5), Realtek rtw89 kernel coexistence debugging, 7 merged upstream PRs (GunduLabs/gaze, gtk-rs/gtk4-rs, ubuntu/dash-to-dock), 6 active upstream PRs, and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.5.7, Espial v0.4.0, Bordeaux GNOME v0.4.5), Realtek rtw89 kernel patches, 7 merged upstream code PRs, 10 active PRs (zbus, valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer">
   <meta
     property="og:description"
-    content="Pure-Rust Linux utilities &amp; GTK4 tooling, Realtek rtw89 kernel patches, 7 merged upstream PRs (gaze, gtk4-rs, ubuntu/dash-to-dock), and commercial web systems."
+    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 7 merged + 10 open upstream PRs (gaze, zbus, valkey, turso, candle, reqwest), and commercial web systems."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/og-portfolio.png">
@@ -82,7 +82,7 @@
           <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
 
           <p class="hero-lead">
-            I debug Linux kernel wireless and power boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.5.7</code>, <code>Espial v0.4.0</code>), upstream performance and correctness fixes, and ship tested full-stack web software.
+            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.5.7</code>, <code>Espial v0.4.0</code>), land upstream fixes (7 merged, 10 active across <code>zbus</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>), and ship tested full-stack web software.
           </p>
 
           <div class="cta-row">
@@ -465,16 +465,27 @@
           </li>
           <li class="ledger-row">
             <div>
-              <strong>Active Open PRs:</strong>
-              <a href="https://github.com/z-galaxy/zbus/pull/2229" target="_blank" rel="noopener" class="text-link mono">z-galaxy/zbus#2229</a> ·
-              <a href="https://github.com/uutils/coreutils/pull/17553" target="_blank" rel="noopener" class="text-link mono">uutils/coreutils#17553</a> ·
-              <a href="https://github.com/ubuntu/dash-to-dock/pull/2818" target="_blank" rel="noopener" class="text-link mono">ubuntu/dash-to-dock#2818</a> ·
-              <a href="https://github.com/gtk-rs/gtk-rs-core/pull/2135" target="_blank" rel="noopener" class="text-link mono">gtk-rs/gtk-rs-core#2135</a> ·
-              <a href="https://github.com/seanmonstar/reqwest/pull/3164" target="_blank" rel="noopener" class="text-link mono">seanmonstar/reqwest#3164</a> ·
-              <a href="https://github.com/huggingface/candle/pull/4300" target="_blank" rel="noopener" class="text-link mono">huggingface/candle#4300</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields, concurrent rm -rf ENOENT, overview scroll, GLib bindings, HTTP/3 0-RTT, x86 Q5K SIMD matmul</span>
+              <strong>Databases, AI Inference &amp; Networking:</strong>
+              <a href="https://github.com/valkey-io/valkey/pull/6117" target="_blank" rel="noopener" class="text-link mono">valkey#6117</a> ·
+              <a href="https://github.com/valkey-io/valkey/pull/6118" target="_blank" rel="noopener" class="text-link mono">#6118</a> ·
+              <a href="https://github.com/valkey-io/valkey/pull/6119" target="_blank" rel="noopener" class="text-link mono">#6119</a> ·
+              <a href="https://github.com/tursodatabase/turso/pull/14110" target="_blank" rel="noopener" class="text-link mono">turso#14110</a> ·
+              <a href="https://github.com/huggingface/candle/pull/4300" target="_blank" rel="noopener" class="text-link mono">candle#4300</a> ·
+              <a href="https://github.com/seanmonstar/reqwest/pull/3164" target="_blank" rel="noopener" class="text-link mono">reqwest#3164</a>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey DB PRs (ready for review), Rust SQL VM (CI &amp; Autofixer green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
             </div>
             <span class="badge mono">6 Open PRs</span>
+          </li>
+          <li class="ledger-row">
+            <div>
+              <strong>Rust Systems &amp; GNOME:</strong>
+              <a href="https://github.com/z-galaxy/zbus/pull/2229" target="_blank" rel="noopener" class="text-link mono">zbus#2229</a> ·
+              <a href="https://github.com/gtk-rs/gtk-rs-core/pull/2135" target="_blank" rel="noopener" class="text-link mono">gtk-rs-core#2135</a> ·
+              <a href="https://github.com/uutils/coreutils/pull/17553" target="_blank" rel="noopener" class="text-link mono">coreutils#17553</a> ·
+              <a href="https://github.com/ubuntu/dash-to-dock/pull/2818" target="_blank" rel="noopener" class="text-link mono">dash-to-dock#2818</a>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields (approved by @zeenix, 29/29 CI), GLib bindings (58/58), rm -rf ENOENT (99/99), overview scroll (2/2)</span>
+            </div>
+            <span class="badge mono">4 Open PRs</span>
           </li>
           <li class="ledger-row">
             <div>
@@ -539,7 +550,7 @@
             <p class="eyebrow">Bounded Phase-1 Milestones</p>
             <h2 id="cap-heading">How We Can Work Together</h2>
             <p class="section-copy">
-              Focused 5–14 day technical engagements starting with a baseline trace, interface contract, or working staging milestone.
+              Focused 5–14 day technical engagements starting with a baseline trace, interface contract, or working staging milestone. Fixed Upwork Catalog packages ($60–$450) or scoped remote contracts.
             </p>
           </div>
         </div>
@@ -604,6 +615,7 @@
           <a href="mailto:hraafat357@gmail.com" class="btn-primary">hraafat357@gmail.com</a>
           <button type="button" class="btn-secondary" id="copy-email-btn">Copy Email</button>
           <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">1-Page A4 CV (PDF)</a>
+          <a href="https://www.upwork.com/freelancers/~012b3a81e8673146b8" class="btn-secondary" target="_blank" rel="noopener">Upwork</a>
           <a href="https://www.linkedin.com/in/hamzagouda/" class="btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">GitHub</a>
         </div>
