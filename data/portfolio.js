@@ -24,12 +24,12 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.5.7",
+    version: "v1.5.8",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware Control · Direct /sys + GTK4 + MCP",
-    captionStat: "5.81 MiB live daemon · Direct /sys (asusd optional) · cardwire + .deb · 2,615 Rust tests",
+    captionStat: "5.97 MiB live daemon · 14.6–34.4 ms profile switch · Direct /sys · 2,563 Rust tests",
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: direct /sys standalone mode (asusd optional), live daemon at 5.81 MiB VmRSS (3.59 MiB PSS, zero idle /dev/nvidia* FDs), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 314 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: direct /sys standalone mode (asusd optional), live daemon at 5.97 MiB VmRSS (3.64 MiB PSS, 0 restarts, zero idle /dev/nvidia* FDs), 14.6–34.4 ms profile switching (30.9–46.2 ms hardware RGB), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 319 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
     stack: ["Rust Workspace", "Direct /sys + polkit", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
@@ -40,24 +40,24 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Live Daemon", value: "5.81 MiB RSS · 3.59 MiB PSS" },
-      { label: "Hardware Control", value: "Direct /sys · asusd optional" },
+      { label: "Live Daemon", value: "5.97 MiB RSS · 3.64 MiB PSS" },
+      { label: "Switch Latency", value: "14.6–34.4 ms · RGB 30.9–46.2 ms" },
       { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
-      { label: "Automated Suites", value: "2,615 Rust · 788 GJS" },
+      { label: "Automated Suites", value: "2,563 Rust · 791 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
-      { label: "Polkit Helper", value: "314 KiB · 0 unsafe" }
+      { label: "Polkit Helper", value: "319 KiB · 0 unsafe" }
     ],
     highlights: [
-      "Standalone Phase 1 routes profiles, 8-point fan curves, TUF RGB/brightness, battery charge limits, firmware attributes, and reboot MUX directly through the 314 KiB forbid(unsafe_code) polkit helper (asusd optional).",
-      "Live v1.5.7 daemon measures 5.81 MiB VmRSS (3.59 MiB PSS, 0.64 MiB Pss_Anon, 0 kB SwapPss) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
+      "Standalone Phase 1 routes profiles, 8-point fan curves, TUF RGB/brightness, battery charge limits, firmware attributes, and reboot MUX directly through the 319 KiB forbid(unsafe_code) polkit helper (asusd optional).",
+      "Live v1.5.8 daemon measures 5.97 MiB VmRSS (3.64 MiB PSS, 0.56 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher, 0 restarts) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
       "Primary OpenGamingCollective/cardwire GPU-mode backend with instant switching and legacy supergfxd fallback, shipped with SLSA v1 attested prebuilt .deb packages in GitHub Releases.",
-      "21-page GTK4/Libadwaita UI (v1.5.7 --measure peak: 73.15 MiB RSS / 45.44 MiB PSS) passes 105/105 isolated headless Mutter layout checks with zero stderr bytes."
+      "21-page GTK4/Libadwaita UI (v1.5.7 --measure peak: 73.15 MiB RSS / 45.44 MiB PSS) passes 105/105 isolated headless Mutter layout checks."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.7)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.7" },
+      { label: "Releases (v1.5.8)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.8" },
       { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
