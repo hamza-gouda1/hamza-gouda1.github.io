@@ -109,10 +109,10 @@ export const FLAGSHIP_PROJECTS = [
     title: "gaze-turbo",
     version: "v0.7.0 base",
     isPrivate: false,
-    eyebrow: "Rust Biometric Latency · 5 Merged + 3 Open Upstream PRs",
+    eyebrow: "Rust Biometric Latency · 7 Merged Upstream PRs",
     captionStat: "5 PRs merged + 3 open in GunduLabs/gaze · 1,118 Rust tests · v0.6.1 PAM 415.5 ms / 263.3 MiB VSZ",
     summary:
-      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119) plus 3 open PRs (#1317–#1319). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark (3 trials/mode): default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
+      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark (3 trials/mode): default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
     categories: ["systems"],
     stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "1,118 Rust tests"],
     media: {
@@ -123,7 +123,7 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
     },
     metrics: [
-      { label: "Upstream PRs", value: "5 merged + 3 open" },
+      { label: "Upstream PRs", value: "7 merged" },
       { label: "v0.7.0 Tests", value: "1,118 passed · 0 advisories" },
       { label: "v0.6.1 Default PAM", value: "415.5 ms (vs 537.3)" },
       { label: "v0.6.1 Default VSZ", value: "263.3 MiB (vs 839.4)" },
@@ -375,11 +375,10 @@ export const COMMERCIAL_WORK = [
 ];
 
 export const UPSTREAM_CONTRIBUTIONS = [
-  { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
+  { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119, #1317, #1318: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm, dim IR skip, Rust 1.101 clippy", status: "7 Merged" },
   { repo: "gtk-rs/gtk4-rs#2413", url: "https://github.com/gtk-rs/gtk4-rs/pull/2413", scope: "Preserve GObject refcount in Wayland gdk::Surface::destroy (@sdroege)", status: "Merged" },
   { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
-  { repo: "GunduLabs/gaze#1317–#1319", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "Rust 1.101 clippy fix, zero-alloc dim IR skipping, concurrent lid & seat D-Bus preflight", status: "3 Open PRs" },
-  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check (29/29 CI)", status: "Approved" },
+  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check (29/29 CI)", status: "Under Review" },
   { repo: "valkey-io/valkey#6117–#6119", url: "https://github.com/valkey-io/valkey/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "3 C database PRs: AOF-RDB TLS skip, cluster ACL _RO, active-expire debug", status: "3 Open PRs" },
   { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (Autofixer LGTM)", status: "Open PR · CI Green" },
   { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },

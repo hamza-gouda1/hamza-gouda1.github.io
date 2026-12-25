@@ -19,7 +19,7 @@
   <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.6, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 7 merged upstream code PRs, 13 active PRs (gaze, zbus, valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.6, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 9 merged upstream code PRs, 10 active PRs (zbus, valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer">
   <meta
     property="og:description"
-    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 7 merged + 13 open upstream PRs (gaze, zbus, valkey, turso, candle, reqwest), and commercial web systems."
+    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 9 merged + 10 open upstream PRs (gaze, zbus, valkey, turso, candle, reqwest), and commercial web systems."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/og-portfolio.png">
@@ -82,7 +82,7 @@
           <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
 
           <p class="hero-lead">
-            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (7 merged, 13 active across <code>gaze</code>, <code>zbus</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>), and ship tested full-stack web software.
+            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (9 merged, 10 active across <code>gaze</code>, <code>zbus</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>), and ship tested full-stack web software.
           </p>
 
           <div class="cta-row">
@@ -94,7 +94,7 @@
 
           <div class="hero-metrics" aria-label="Headline verified benchmarks">
             <div class="hero-metric">
-              <span class="hero-metric-val mono">7 Merged PRs</span>
+              <span class="hero-metric-val mono">9 Merged PRs</span>
               <span class="hero-metric-lbl">gaze · gtk4-rs · Ubuntu Dock</span>
             </div>
             <div class="hero-metric">
@@ -222,9 +222,9 @@
               </div>
               <h3>gaze-turbo</h3>
               <p class="card-summary">
-                Turned V4L2/ONNX IR unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119) plus 3 open PRs (#1317–#1319). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark: 537.3 ms → 415.5 ms default PAM (263.3 MiB VSZ); opt-in single-frame 325.0 ms (279.4 MiB VSZ).
+                Turned V4L2/ONNX IR unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark: 537.3 ms → 415.5 ms default PAM (263.3 MiB VSZ); opt-in single-frame 325.0 ms (279.4 MiB VSZ).
               </p>
-              <p class="card-statline mono">5 Merged + 3 Open PRs · 1,118 Rust tests · 415.5 ms v0.6.1 PAM</p>
+              <p class="card-statline mono">7 Merged PRs · 1,118 Rust tests · 415.5 ms v0.6.1 PAM</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -443,20 +443,12 @@
               <a href="https://github.com/GunduLabs/gaze/pull/1100" target="_blank" rel="noopener" class="text-link mono">#1100</a> ·
               <a href="https://github.com/GunduLabs/gaze/pull/1101" target="_blank" rel="noopener" class="text-link mono">#1101</a> ·
               <a href="https://github.com/GunduLabs/gaze/pull/1102" target="_blank" rel="noopener" class="text-link mono">#1102</a> ·
-              <a href="https://github.com/GunduLabs/gaze/pull/1119" target="_blank" rel="noopener" class="text-link mono">#1119</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust V4L2 mmap GREY capture, lazy ONNX session pool, parallel D-Bus probes, wake pre-warm</span>
-            </div>
-            <span class="badge mono">5 Merged Upstream</span>
-          </li>
-          <li class="ledger-row">
-            <div>
-              <strong>GunduLabs/gaze (open)</strong> —
+              <a href="https://github.com/GunduLabs/gaze/pull/1119" target="_blank" rel="noopener" class="text-link mono">#1119</a> ·
               <a href="https://github.com/GunduLabs/gaze/pull/1317" target="_blank" rel="noopener" class="text-link mono">#1317</a> ·
-              <a href="https://github.com/GunduLabs/gaze/pull/1318" target="_blank" rel="noopener" class="text-link mono">#1318</a> ·
-              <a href="https://github.com/GunduLabs/gaze/pull/1319" target="_blank" rel="noopener" class="text-link mono">#1319</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust 1.101 clippy fix, zero-alloc steady-dim IR dark-frame skipping, concurrent lid &amp; seat D-Bus preflight</span>
+              <a href="https://github.com/GunduLabs/gaze/pull/1318" target="_blank" rel="noopener" class="text-link mono">#1318</a>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust V4L2 mmap GREY capture, lazy ONNX session pool, parallel D-Bus probes, wake pre-warm, zero-alloc dim IR skip, Rust 1.101 clippy</span>
             </div>
-            <span class="badge mono">3 Open PRs</span>
+            <span class="badge mono">7 Merged Upstream</span>
           </li>
           <li class="ledger-row">
             <div>
@@ -494,7 +486,7 @@
               <a href="https://github.com/gtk-rs/gtk-rs-core/pull/2135" target="_blank" rel="noopener" class="text-link mono">gtk-rs-core#2135</a> ·
               <a href="https://github.com/uutils/coreutils/pull/17553" target="_blank" rel="noopener" class="text-link mono">coreutils#17553</a> ·
               <a href="https://github.com/ubuntu/dash-to-dock/pull/2818" target="_blank" rel="noopener" class="text-link mono">dash-to-dock#2818</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields (approved by @zeenix, 29/29 CI), GLib bindings (58/58), rm -rf ENOENT (103/103), overview scroll (2/2)</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields (under review, 29/29 CI), GLib bindings (58/58), rm -rf ENOENT (103/103), overview scroll (2/2)</span>
             </div>
             <span class="badge mono">4 Open PRs</span>
           </li>
