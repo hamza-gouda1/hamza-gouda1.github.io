@@ -378,7 +378,6 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119, #1317, #1318: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm, dim IR skip, Rust 1.101 clippy", status: "7 Merged" },
   { repo: "gtk-rs/gtk4-rs#2413", url: "https://github.com/gtk-rs/gtk4-rs/pull/2413", scope: "Preserve GObject refcount in Wayland gdk::Surface::destroy (@sdroege)", status: "Merged" },
   { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
-  { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check (29/29 CI)", status: "Under Review" },
   { repo: "valkey-io/valkey#6117–#6119", url: "https://github.com/valkey-io/valkey/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "3 C database PRs: AOF-RDB TLS skip, cluster ACL _RO, active-expire debug", status: "3 Open PRs" },
   { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (Autofixer LGTM)", status: "Open PR · CI Green" },
   { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },
