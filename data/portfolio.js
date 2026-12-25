@@ -24,14 +24,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.5.8",
+    version: "v1.6.0",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware Control · Direct /sys + GTK4 + MCP",
-    captionStat: "5.97 MiB live daemon · 14.6–34.4 ms profile switch · Direct /sys · 2,563 Rust tests",
+    captionStat: "5.55 MiB live daemon · 24.1–35.8 ms PPD switch · Direct /sys + udev · 2,572 Rust tests",
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: direct /sys standalone mode (asusd optional), live daemon at 5.97 MiB VmRSS (3.64 MiB PSS, 0 restarts, zero idle /dev/nvidia* FDs), 14.6–34.4 ms profile switching (30.9–46.2 ms hardware RGB), cardwire GPU switching with legacy supergfxd fallback, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 319 KiB forbid(unsafe_code) polkit helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, multiarch :i386 Updates + dpkg audit, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 319 KiB forbid(unsafe_code) helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
-    stack: ["Rust Workspace", "Direct /sys + polkit", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
+    stack: ["Rust Workspace", "Direct /sys + udev", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
       webp: "assets/asusius-ui.webp",
       fallback: "assets/asusius-ui.jpg",
@@ -40,24 +40,24 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Live Daemon", value: "5.97 MiB RSS · 3.64 MiB PSS" },
-      { label: "Switch Latency", value: "14.6–34.4 ms · RGB 30.9–46.2 ms" },
+      { label: "Live Daemon", value: "5.55 MiB RSS · 3.19 MiB PSS" },
+      { label: "Switch Latency", value: "24.1–35.8 ms · RGB 30.5–54.2 ms" },
       { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
-      { label: "Automated Suites", value: "2,563 Rust · 791 GJS" },
+      { label: "Automated Suites", value: "2,572 Rust · 791 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
       { label: "Polkit Helper", value: "319 KiB · 0 unsafe" }
     ],
     highlights: [
-      "Standalone Phase 1 routes profiles, 8-point fan curves, TUF RGB/brightness, battery charge limits, firmware attributes, and reboot MUX directly through the 319 KiB forbid(unsafe_code) polkit helper (asusd optional).",
-      "Live v1.5.8 daemon measures 5.97 MiB VmRSS (3.64 MiB PSS, 0.56 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher, 0 restarts) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
-      "Primary OpenGamingCollective/cardwire GPU-mode backend with instant switching and legacy supergfxd fallback, shipped with SLSA v1 attested prebuilt .deb packages in GitHub Releases.",
-      "21-page GTK4/Libadwaita UI (v1.5.7 --measure peak: 73.15 MiB RSS / 45.44 MiB PSS) passes 105/105 isolated headless Mutter layout checks."
+      "Standalone Phase 2 adds least-privilege udev rules (99-asusius.rules) for direct sysfs RGB, platform_profile, and battery threshold writes alongside the 319 KiB forbid(unsafe_code) polkit helper (asusd optional).",
+      "Live v1.6.0 daemon measures 5.55 MiB VmRSS (3.19 MiB PSS, 0.73 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
+      "Primary OpenGamingCollective/cardwire GPU-mode backend with legacy supergfxd fallback, multiarch :i386 Updates handling with dpkg audit surfacing, and SLSA v1 attested prebuilt .deb packages.",
+      "21-page GTK4/Libadwaita UI (v1.6.0 --measure peak: 73.34 MiB RSS / 31.90 MiB PSS, +0.00 MiB drift) passes 105/105 isolated headless Mutter layout checks."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.5.8)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.8" },
+      { label: "Releases (v1.6.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.6.0" },
       { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
@@ -107,14 +107,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "gaze-turbo",
     title: "gaze-turbo",
-    version: "v0.6.1-turbo.1",
+    version: "v0.7.0 base",
     isPrivate: false,
-    eyebrow: "Rust Biometric Latency · 5 Merged Upstream PRs",
-    captionStat: "5 PRs merged in GunduLabs/gaze · 415.5 ms default PAM / 263.3 MiB VSZ · 325.0 ms opt-in 1-frame",
+    eyebrow: "Rust Biometric Latency · 5 Merged + 3 Open Upstream PRs",
+    captionStat: "5 PRs merged + 3 open in GunduLabs/gaze · 1,118 Rust tests · v0.6.1 PAM 415.5 ms / 263.3 MiB VSZ",
     summary:
-      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119). On FX608JHR (3 trials/mode), default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
+      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119) plus 3 open PRs (#1317–#1319). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark (3 trials/mode): default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
     categories: ["systems"],
-    stack: ["Rust", "V4L2 mmap GREY", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "23/23 doctor"],
+    stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "1,118 Rust tests"],
     media: {
       webp: "assets/art-gaze.webp",
       fallback: "assets/art-gaze.jpg",
@@ -123,12 +123,12 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
     },
     metrics: [
-      { label: "Upstream PRs", value: "5 merged" },
-      { label: "Default PAM", value: "415.5 ms (vs 537.3)" },
-      { label: "Default VSZ", value: "263.3 MiB (vs 839.4)" },
+      { label: "Upstream PRs", value: "5 merged + 3 open" },
+      { label: "v0.7.0 Tests", value: "1,118 passed · 0 advisories" },
+      { label: "v0.6.1 Default PAM", value: "415.5 ms (vs 537.3)" },
+      { label: "v0.6.1 Default VSZ", value: "263.3 MiB (vs 839.4)" },
       { label: "Single-Frame Opt-In", value: "325.0 ms · 279.4 VSZ" },
-      { label: "Physical RSS", value: "102.6 -> 102.1 MiB" },
-      { label: "Self-Checks", value: "23/23 doctor pass" }
+      { label: "Binary Delta", value: "+11 KiB (+0.07%)" }
     ],
     highlights: [
       "Upstreamed 5 isolated PRs into GunduLabs/gaze: lazy shared ONNX pools (#1099), zero-copy IR scratch tensors (#1100), parallel D-Bus/PipeWire probes (#1101), direct V4L2 GREY mmap (#1102), and wake pre-warm (#1119).",
@@ -186,12 +186,12 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "bordeaux-gnome",
     title: "Bordeaux GNOME & Studio",
-    version: "v0.4.5",
+    version: "v0.4.6",
     isPrivate: false,
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
     captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 844 KiB Rust Studio · 390/390 WCAG pairs",
     summary:
-      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks) with an 844 KiB Rust GTK4 Studio and 390/390 WCAG 2.1 contrast verification.",
+      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock offscreen-FBO regression QA) with an 844 KiB Rust GTK4 Studio, 390/390 WCAG 2.1 contrast verification, and 31/31 repo checks.",
     categories: ["desktop", "systems"],
     stack: ["Rust", "GTK 4 / Libadwaita", "GJS", "GLSL / Cogl", "GNOME 46–49", "Nix / Arch / Deb"],
     media: {
@@ -207,29 +207,29 @@ export const FLAGSHIP_PROJECTS = [
       { label: "CLI Binary", value: "846 KiB" },
       { label: "WCAG Audit", value: "390/390 pairs" },
       { label: "Motion QA", value: "114/114 trace" },
-      { label: "Listing", value: "awesome-ricing #97" }
+      { label: "Repo Checks", value: "31/31 pass" }
     ],
     highlights: [
-      "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen framebuffer allocation churn and settle to 0 fps when idle.",
+      "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen framebuffer allocation churn, settle to 0 fps when idle, and pass autohide dock offscreen-FBO regression QA across all three variants.",
       "Verified on GNOME 46–49 with 390/390 dark/light WCAG 2.1 contrast pair checks (Merlot Day fzf 5.34:1) and 114/114 frame-trace checks across all three variants."
     ],
     architecture:
       "Compiles declarative OKLCH palette tokens into GNOME Shell, GTK3/4, GRUB, Plymouth, and GDM targets via reversible atomic writes with zero background daemon.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
-      { label: "Release v0.4.5", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.5" },
+      { label: "Release v0.4.6", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.6" },
       { label: "awesome-ricing (#97)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
     ]
   },
   {
     slug: "hippocrene",
     title: "Hippocrene",
-    version: "v0.1.7",
+    version: "v0.1.8",
     isPrivate: false,
     eyebrow: "GNOME 46 Top-Bar Player · GLSL + PipeWire",
     captionStat: "0 fps paused · 0.19% i915 render at 165 Hz · 3.11 MiB Rust PipeWire helper · Arabic RTL Pango",
     summary:
-      "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics and a 3.11 MiB stripped Rust PipeWire helper.",
+      "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.",
     categories: ["desktop", "systems"],
     stack: ["GJS (GNOME 46)", "GLSL / Cogl", "Rust PipeWire (3.11 MiB)", "Pango RTL", "LRCLIB", "Spotify PKCE"],
     media: {
@@ -244,19 +244,19 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Whole-Shell CPU", value: "1.30% (165 Hz window)" },
       { label: "PipeWire Binary", value: "3.11 MiB stripped" },
       { label: "Playing Helper", value: "3.11–3.16 MB PSS" },
-      { label: "Trace Checks", value: "81/81 pass" },
+      { label: "Test Suites", value: "22/22 · 81/81 trace" },
       { label: "Target Tested", value: "GNOME Shell 46" }
     ],
     highlights: [
       "Measured paused on GNOME 46 at 165 Hz: 0 fps shader state, 0.19% (1.87 ms/s) Intel i915 render occupancy, and 1.30% whole-Shell CPU.",
       "Native Pango RTL/LTR shaping for Arabic and English LRCLIB synced lyrics paired with Spotify PKCE queue controls.",
-      "81/81 animation trace checks and clean lock/disable teardown for timers, signals, and the 3.11 MiB Rust PipeWire helper."
+      "Immediate stdout pipe cleanup on stop/restart (25-cycle flooding tests, 22/22 suites), 81/81 animation trace checks, and clean lock/disable teardown for the 3.11 MiB Rust PipeWire helper."
     ],
     architecture:
       "Drives damped springs analytically without feedback buffers and cleanly unhooks timers, signals, and PipeWire child processes across lock and disable boundaries.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/hippocrene" },
-      { label: "Release v0.1.7", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.7" },
+      { label: "Release v0.1.8", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" },
       { label: "Performance Notes", url: "https://github.com/hamza-gouda1/hippocrene/blob/main/docs/PERFORMANCE.md" }
     ]
   },
@@ -378,11 +378,12 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm", status: "5 Merged" },
   { repo: "gtk-rs/gtk4-rs#2413", url: "https://github.com/gtk-rs/gtk4-rs/pull/2413", scope: "Preserve GObject refcount in Wayland gdk::Surface::destroy (@sdroege)", status: "Merged" },
   { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
+  { repo: "GunduLabs/gaze#1317–#1319", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "Rust 1.101 clippy fix, zero-alloc dim IR skipping, concurrent lid & seat D-Bus preflight", status: "3 Open PRs" },
   { repo: "z-galaxy/zbus#2229", url: "https://github.com/z-galaxy/zbus/pull/2229", scope: "Ignore unknown D-Bus header fields + option-as-array check (29/29 CI)", status: "Approved" },
   { repo: "valkey-io/valkey#6117–#6119", url: "https://github.com/valkey-io/valkey/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "3 C database PRs: AOF-RDB TLS skip, cluster ACL _RO, active-expire debug", status: "3 Open PRs" },
   { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (Autofixer LGTM)", status: "Open PR · CI Green" },
   { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },
-  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (99/99 CI green)", status: "Open PR" },
+  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (103/103 CI green)", status: "Open PR" },
   { repo: "gtk-rs/gtk-rs-core#2135", url: "https://github.com/gtk-rs/gtk-rs-core/pull/2135", scope: "GLib bindings fix (58/58 CI checks green)", status: "Open PR" },
   { repo: "seanmonstar/reqwest#3164", url: "https://github.com/seanmonstar/reqwest/pull/3164", scope: "HTTP/3 0-RTT early data via quinn::Connecting::into_0rtt", status: "Open PR" },
   { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching (2/2 CI green)", status: "Open PR" },

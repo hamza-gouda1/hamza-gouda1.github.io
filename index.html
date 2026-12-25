@@ -19,7 +19,7 @@
   <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.5.8, Espial v0.4.0, Bordeaux GNOME v0.4.5), Realtek rtw89 kernel patches, 7 merged upstream code PRs, 10 active PRs (zbus, valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.6, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 7 merged upstream code PRs, 13 active PRs (gaze, zbus, valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer">
   <meta
     property="og:description"
-    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 7 merged + 10 open upstream PRs (gaze, zbus, valkey, turso, candle, reqwest), and commercial web systems."
+    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 7 merged + 13 open upstream PRs (gaze, zbus, valkey, turso, candle, reqwest), and commercial web systems."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/og-portfolio.png">
@@ -82,7 +82,7 @@
           <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
 
           <p class="hero-lead">
-            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.5.8</code>, <code>Espial v0.4.0</code>), land upstream fixes (7 merged, 10 active across <code>zbus</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>), and ship tested full-stack web software.
+            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (7 merged, 13 active across <code>gaze</code>, <code>zbus</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>), and ship tested full-stack web software.
           </p>
 
           <div class="cta-row">
@@ -102,8 +102,8 @@
               <span class="hero-metric-lbl">5 GHz A2DP under Wi-Fi load</span>
             </div>
             <div class="hero-metric">
-              <span class="hero-metric-val mono">5.97 MiB RSS</span>
-              <span class="hero-metric-lbl">Asusius v1.5.8 · 0 dGPU FDs</span>
+              <span class="hero-metric-val mono">5.55 MiB RSS</span>
+              <span class="hero-metric-lbl">Asusius v1.6.0 · 0 dGPU FDs</span>
             </div>
             <div class="hero-metric">
               <span class="hero-metric-val mono">415.5 ms PAM</span>
@@ -125,7 +125,7 @@
             >
           </picture>
           <figcaption class="hero-figcaption">
-            <span><strong>Asusius v1.5.8</strong> · Direct /sys (asusd optional) · 5.97 MiB RSS</span>
+            <span><strong>Asusius v1.6.0</strong> · Direct /sys + udev · 5.55 MiB RSS</span>
             <a href="#asusius" class="text-link">Inspect details</a>
           </figcaption>
         </figure>
@@ -162,17 +162,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>Pure Rust · GTK4 + polkit + MCP</span>
-                <span class="card-version">v1.5.8</span>
+                <span class="card-version">v1.6.0</span>
               </div>
               <h3>Asusius</h3>
               <p class="card-summary">
-                Six-crate ASUS TUF/ROG control suite in pure Rust: direct /sys standalone mode (asusd optional), live daemon at 5.97 MiB VmRSS (3.64 MiB PSS, 0 restarts, zero idle /dev/nvidia* FDs in D3cold), 14.6–34.4 ms profile switching, cardwire GPU switching with legacy supergfxd fallback, attested .deb packages, 21-page GTK4 UI, 319 KiB forbid(unsafe_code) polkit helper, and approval-gated MCP server.
+                Six-crate ASUS TUF/ROG control suite in pure Rust: Standalone Phase 2 direct /sys + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, multiarch :i386 Updates + dpkg audit, attested .deb packages, 21-page GTK4 UI, 319 KiB forbid(unsafe_code) helper, and approval-gated MCP server.
               </p>
-              <p class="card-statline mono">5.97 MiB daemon · 14.6–34.4 ms switch · 2,563 Rust tests · 105/105 Mutter</p>
+              <p class="card-statline mono">5.55 MiB daemon · 24.1–35.8 ms PPD · 2,572 Rust tests · 105/105 Mutter</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.8" target="_blank" rel="noopener" class="text-link">v1.5.8</a>
+                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.6.0" target="_blank" rel="noopener" class="text-link">v1.6.0</a>
                   <a href="writing/asusius-rust-d3cold/" class="text-link">Postmortem</a>
                 </div>
                 <button type="button" class="pill-btn inspect-btn" data-slug="asusius">Dossier</button>
@@ -218,13 +218,13 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>Rust Latency · V4L2 + ONNX</span>
-                <span class="card-version">v0.6.1-turbo.1</span>
+                <span class="card-version">v0.7.0 base</span>
               </div>
               <h3>gaze-turbo</h3>
               <p class="card-summary">
-                Turned V4L2/ONNX IR unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119). On FX608JHR, default Turbo cut warm PAM from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 → 102.1 MiB RSS); opt-in single-frame hits 325.0 ms at 279.4 MiB VSZ.
+                Turned V4L2/ONNX IR unlock profiling into 5 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119) plus 3 open PRs (#1317–#1319). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark: 537.3 ms → 415.5 ms default PAM (263.3 MiB VSZ); opt-in single-frame 325.0 ms (279.4 MiB VSZ).
               </p>
-              <p class="card-statline mono">5 Merged PRs · 415.5 ms Default PAM · 263.3 MiB VSZ · 23/23 doctor</p>
+              <p class="card-statline mono">5 Merged + 3 Open PRs · 1,118 Rust tests · 415.5 ms v0.6.1 PAM</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -273,16 +273,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>GNOME 46–49 · Rust + GLSL</span>
-                <span class="card-version">v0.4.5</span>
+                <span class="card-version">v0.4.6</span>
               </div>
               <h3>Bordeaux GNOME &amp; Studio</h3>
               <p class="card-summary">
-                GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks) with an 844 KiB Rust Studio and 390/390 WCAG 2.1 contrast checks.
+                GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock offscreen-FBO QA) with an 844 KiB Rust Studio, 390/390 WCAG 2.1 contrast checks, and 31/31 repo checks.
               </p>
-              <p class="card-statline mono">844 KiB Studio · 0 fps idle · 390/390 WCAG · awesome-ricing #97</p>
+              <p class="card-statline mono">844 KiB Studio · 0 fps idle · 390/390 WCAG · 31/31 checks</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/bordeaux-gnome" target="_blank" rel="noopener" class="text-link">GitHub</a>
+                  <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.6" target="_blank" rel="noopener" class="text-link">v0.4.6</a>
                   <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link">awesome-ricing</a>
                 </div>
                 <button type="button" class="pill-btn inspect-btn" data-slug="bordeaux-gnome">Dossier</button>
@@ -300,17 +301,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>GNOME 46 Top-Bar · GLSL + PipeWire</span>
-                <span class="card-version">v0.1.7</span>
+                <span class="card-version">v0.1.8</span>
               </div>
               <h3>Hippocrene</h3>
               <p class="card-summary">
-                Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics and a 3.11 MiB stripped Rust PipeWire helper.
+                Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.
               </p>
-              <p class="card-statline mono">0 fps paused · 0.19% i915 render · 3.11 MiB PipeWire · GNOME 46</p>
+              <p class="card-statline mono">0 fps paused · 0.19% i915 render · 3.11 MiB PipeWire · 22/22 suites</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/hippocrene" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.7" target="_blank" rel="noopener" class="text-link">v0.1.7</a>
+                  <a href="https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" target="_blank" rel="noopener" class="text-link">v0.1.8</a>
                 </div>
                 <button type="button" class="pill-btn inspect-btn" data-slug="hippocrene">Dossier</button>
               </div>
@@ -417,7 +418,7 @@
               How strict crate boundaries, <code>smaps_rollup</code> profiling, pre-rendered assets, and zero idle <code>/dev/nvidia*</code> file descriptors cut background footprint while leaving discrete GPUs parked in <code>D3cold</code>.
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 record (updated v1.5.8: 5.97 MiB daemon RSS, 14.6–34.4 ms switch)</span>
+              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 record (updated v1.6.0: 5.55 MiB daemon RSS, 24.1–35.8 ms PPD switch)</span>
               <a href="writing/asusius-rust-d3cold/" class="text-link">Read Postmortem &rarr;</a>
             </div>
           </article>
@@ -446,6 +447,16 @@
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust V4L2 mmap GREY capture, lazy ONNX session pool, parallel D-Bus probes, wake pre-warm</span>
             </div>
             <span class="badge mono">5 Merged Upstream</span>
+          </li>
+          <li class="ledger-row">
+            <div>
+              <strong>GunduLabs/gaze (open)</strong> —
+              <a href="https://github.com/GunduLabs/gaze/pull/1317" target="_blank" rel="noopener" class="text-link mono">#1317</a> ·
+              <a href="https://github.com/GunduLabs/gaze/pull/1318" target="_blank" rel="noopener" class="text-link mono">#1318</a> ·
+              <a href="https://github.com/GunduLabs/gaze/pull/1319" target="_blank" rel="noopener" class="text-link mono">#1319</a>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust 1.101 clippy fix, zero-alloc steady-dim IR dark-frame skipping, concurrent lid &amp; seat D-Bus preflight</span>
+            </div>
+            <span class="badge mono">3 Open PRs</span>
           </li>
           <li class="ledger-row">
             <div>
@@ -483,7 +494,7 @@
               <a href="https://github.com/gtk-rs/gtk-rs-core/pull/2135" target="_blank" rel="noopener" class="text-link mono">gtk-rs-core#2135</a> ·
               <a href="https://github.com/uutils/coreutils/pull/17553" target="_blank" rel="noopener" class="text-link mono">coreutils#17553</a> ·
               <a href="https://github.com/ubuntu/dash-to-dock/pull/2818" target="_blank" rel="noopener" class="text-link mono">dash-to-dock#2818</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields (approved by @zeenix, 29/29 CI), GLib bindings (58/58), rm -rf ENOENT (99/99), overview scroll (2/2)</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">D-Bus header fields (approved by @zeenix, 29/29 CI), GLib bindings (58/58), rm -rf ENOENT (103/103), overview scroll (2/2)</span>
             </div>
             <span class="badge mono">4 Open PRs</span>
           </li>
@@ -491,7 +502,7 @@
             <div>
               <strong>fosslife/awesome-ricing</strong> —
               <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link mono">#97</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Curated directory listing for Bordeaux GNOME v0.4.5 colorscheme &amp; Atelier Studio</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Curated directory listing for Bordeaux GNOME v0.4.6 colorscheme &amp; Atelier Studio</span>
             </div>
             <span class="badge mono">Directory Listing</span>
           </li>
