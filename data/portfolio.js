@@ -110,9 +110,9 @@ export const FLAGSHIP_PROJECTS = [
     version: "v0.7.0 base",
     isPrivate: false,
     eyebrow: "Rust Biometric Latency · 7 Merged Upstream PRs",
-    captionStat: "5 PRs merged + 3 open in GunduLabs/gaze · 1,118 Rust tests · v0.6.1 PAM 415.5 ms / 263.3 MiB VSZ",
+    captionStat: "7 PRs merged in GunduLabs/gaze · live v0.7.0 p50 324.0 ms · 74.0 MB cgroup · 269.7 MiB VSZ",
     summary:
-      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Historical v0.6.1 FX608JHR benchmark (3 trials/mode): default Turbo cut warm PAM median from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ, 102.6 -> 102.1 MiB RSS); opt-in single-frame hit 325.0 ms at 279.4 MiB VSZ.",
+      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Live FX608JHR v0.7.0 single-frame benchmark (N=10): 10/10 pass, p50 324.0 ms (323–1618 ms), 74.0 MB cgroup (74.1 MB peak), 269.7 MiB VSZ, 0 B swap. Historical v0.6.1 default PAM (N=3): 537.3 ms → 415.5 ms at 263.3 MiB VSZ.",
     categories: ["systems"],
     stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "1,118 Rust tests"],
     media: {
@@ -125,22 +125,22 @@ export const FLAGSHIP_PROJECTS = [
     metrics: [
       { label: "Upstream PRs", value: "7 merged" },
       { label: "v0.7.0 Tests", value: "1,118 passed · 0 advisories" },
-      { label: "v0.6.1 Default PAM", value: "415.5 ms (vs 537.3)" },
-      { label: "v0.6.1 Default VSZ", value: "263.3 MiB (vs 839.4)" },
-      { label: "Single-Frame Opt-In", value: "325.0 ms · 279.4 VSZ" },
-      { label: "Binary Delta", value: "+11 KiB (+0.07%)" }
+      { label: "Live v0.7.0 CLI", value: "p50 324.0 ms · 10/10 pass" },
+      { label: "Live v0.7.0 Cgroup", value: "74.0 MB (74.1 MB peak)" },
+      { label: "Live v0.7.0 VSZ", value: "269.7 MiB · 0 B swap" },
+      { label: "v0.6.1 Default PAM", value: "415.5 ms (vs 537.3)" }
     ],
     highlights: [
-      "Upstreamed 5 isolated PRs into GunduLabs/gaze: lazy shared ONNX pools (#1099), zero-copy IR scratch tensors (#1100), parallel D-Bus/PipeWire probes (#1101), direct V4L2 GREY mmap (#1102), and wake pre-warm (#1119).",
-      "In matched default Turbo mode on FX608JHR, warm PAM dropped from 537.3 ms to 415.5 ms and virtual address space (VSZ) dropped from 839.4 MiB to 263.3 MiB (resident RSS remained ~102 MiB).",
-      "Opt-in single-frame mode trades multi-frame liveness checks for 325.0 ms PAM latency (279.4 MiB VSZ); documented explicitly in benchmark tables."
+      "Upstreamed 7 isolated PRs into GunduLabs/gaze: lazy shared ONNX pools (#1099), zero-copy IR scratch tensors (#1100), parallel D-Bus/PipeWire probes (#1101), direct V4L2 GREY mmap (#1102), wake pre-warm (#1119), Rust 1.101 clippy (#1317), and zero-alloc dim IR skipping (#1318).",
+      "Live FX608JHR v0.7.0 single-frame strobe run (sha256:4e5c396b6ea6): 10/10 pass, p50 324.0 ms (min 323 ms, max 1618 ms, mean 487.7 ms), 74.0 MB cgroup (peak 74.1 MB), 269.7 MiB VSZ, 102.5 MiB RSS, 0 B swap, strobe_delta=70, sim=0.8151.",
+      "Historical v0.6.1 matched default Turbo PAM run dropped from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ); opt-in single-frame trades multi-frame liveness checks for lowest latency."
     ],
     architecture:
       "Removes cold ONNX session creation, redundant BGR-to-RGB pixel copies on monochrome IR streams, and serialized D-Bus probing from the interactive PAM critical path.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/gaze-turbo" },
       { label: "Upstream GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze" },
-      { label: "Verified Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#verified-post-v061-benchmarks" }
+      { label: "Verified Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#live-on-hardware-v070-benchmark-fx608jhr-2026-12-26" }
     ]
   },
   {
