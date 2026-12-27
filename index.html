@@ -19,7 +19,7 @@
   <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.6, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 9 merged upstream code PRs, 9 active PRs (valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.7, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 10 merged upstream code PRs, 10 active PRs (valkey, turso, candle, reqwest, coreutils, gtk-rs-core), and client platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer">
   <meta
     property="og:description"
-    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 9 merged + 9 open upstream PRs (gaze, valkey, turso, candle, reqwest, coreutils), and commercial web systems."
+    content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 10 merged + 10 open upstream PRs (gaze, dreamshift, valkey, turso, candle, reqwest, coreutils), and commercial web systems."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/og-portfolio.png">
@@ -82,7 +82,7 @@
           <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
 
           <p class="hero-lead">
-            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (9 merged, 9 active across <code>gaze</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>), and ship tested full-stack web software.
+            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (10 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>), and ship tested full-stack web software.
           </p>
 
           <div class="cta-row">
@@ -94,8 +94,8 @@
 
           <div class="hero-metrics" aria-label="Headline verified benchmarks">
             <div class="hero-metric">
-              <span class="hero-metric-val mono">9 Merged PRs</span>
-              <span class="hero-metric-lbl">gaze · gtk4-rs · Ubuntu Dock</span>
+              <span class="hero-metric-val mono">10 Merged PRs</span>
+              <span class="hero-metric-lbl">gaze · dreamshift · gtk4-rs · Dock</span>
             </div>
             <div class="hero-metric">
               <span class="hero-metric-val mono">0–7% → 100%</span>
@@ -273,17 +273,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>GNOME 46–49 · Rust + GLSL</span>
-                <span class="card-version">v0.4.6</span>
+                <span class="card-version">v0.4.7</span>
               </div>
               <h3>Bordeaux GNOME &amp; Studio</h3>
               <p class="card-summary">
-                GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock offscreen-FBO QA) with an 844 KiB Rust Studio, 390/390 WCAG 2.1 contrast checks, and 31/31 repo checks.
+                GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO &amp; DateMenu QA) with an 844 KiB Rust Studio, 399/399 WCAG 2.1 contrast checks, and 31/31 repo checks.
               </p>
-              <p class="card-statline mono">844 KiB Studio · 0 fps idle · 390/390 WCAG · 31/31 checks</p>
+              <p class="card-statline mono">844 KiB Studio · 0 fps idle · 399/399 WCAG · 31/31 checks</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/bordeaux-gnome" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.6" target="_blank" rel="noopener" class="text-link">v0.4.6</a>
+                  <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.7" target="_blank" rel="noopener" class="text-link">v0.4.7</a>
                   <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link">awesome-ricing</a>
                 </div>
                 <button type="button" class="pill-btn inspect-btn" data-slug="bordeaux-gnome">Dossier</button>
@@ -452,6 +452,14 @@
           </li>
           <li class="ledger-row">
             <div>
+              <strong>dreamshiftdev/dreamshift</strong> —
+              <a href="https://github.com/dreamshiftdev/dreamshift/pull/8238" target="_blank" rel="noopener" class="text-link mono">#8238</a>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @janik-sauerbier: fetch unfolded events before blocking fork undo under folded chat turns (TS/React)</span>
+            </div>
+            <span class="badge mono">Merged Upstream</span>
+          </li>
+          <li class="ledger-row">
+            <div>
               <strong>gtk-rs/gtk4-rs</strong> —
               <a href="https://github.com/gtk-rs/gtk4-rs/pull/2413" target="_blank" rel="noopener" class="text-link mono">#2413</a>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @sdroege: fix Wayland gdk::Surface::destroy use-after-unref assertion by preserving GObject refcount</span>
@@ -473,11 +481,12 @@
               <a href="https://github.com/valkey-io/valkey/pull/6118" target="_blank" rel="noopener" class="text-link mono">#6118</a> ·
               <a href="https://github.com/valkey-io/valkey/pull/6119" target="_blank" rel="noopener" class="text-link mono">#6119</a> ·
               <a href="https://github.com/tursodatabase/turso/pull/14110" target="_blank" rel="noopener" class="text-link mono">turso#14110</a> ·
+              <a href="https://github.com/tursodatabase/turso/pull/14316" target="_blank" rel="noopener" class="text-link mono">#14316</a> ·
               <a href="https://github.com/huggingface/candle/pull/4300" target="_blank" rel="noopener" class="text-link mono">candle#4300</a> ·
               <a href="https://github.com/seanmonstar/reqwest/pull/3164" target="_blank" rel="noopener" class="text-link mono">reqwest#3164</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey DB PRs (ready for review), Rust SQL VM (CI &amp; Autofixer green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey DB PRs, SQL VM &amp; pg_tables (257/257 CI green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
             </div>
-            <span class="badge mono">6 Open PRs</span>
+            <span class="badge mono">7 Open PRs</span>
           </li>
           <li class="ledger-row">
             <div>
@@ -493,7 +502,7 @@
             <div>
               <strong>fosslife/awesome-ricing</strong> —
               <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link mono">#97</a>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Curated directory listing for Bordeaux GNOME v0.4.6 colorscheme &amp; Atelier Studio</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Curated directory listing for Bordeaux GNOME v0.4.7 colorscheme &amp; Atelier Studio</span>
             </div>
             <span class="badge mono">Directory Listing</span>
           </li>
