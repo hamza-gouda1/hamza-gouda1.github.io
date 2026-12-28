@@ -9,8 +9,86 @@ import {
 import {
   initThemeToggle,
   toggleThemeWithTransition,
-  initSwipeNavigation
+  initSwipeNavigation,
+  initNavRail
 } from "./ui-core.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgNode(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    node.setAttribute(k, String(v));
+  }
+  return node;
+}
+
+function svgIcon(kind, className = "btn-icon", size = 14) {
+  const filled = kind === "github";
+  const svg = svgNode("svg", {
+    class: className,
+    viewBox: "0 0 24 24",
+    width: size,
+    height: size,
+    fill: filled ? "currentColor" : "none",
+    stroke: filled ? "none" : "currentColor",
+    "stroke-width": filled ? 0 : 1.8,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": "true"
+  });
+
+  if (kind === "grid" || kind === "project") {
+    svg.append(
+      svgNode("rect", { x: 3.5, y: 3.5, width: 7, height: 7, rx: 1.5 }),
+      svgNode("rect", { x: 13.5, y: 3.5, width: 7, height: 7, rx: 1.5 }),
+      svgNode("rect", { x: 3.5, y: 13.5, width: 7, height: 7, rx: 1.5 }),
+      svgNode("rect", { x: 13.5, y: 13.5, width: 7, height: 7, rx: 1.5 })
+    );
+  } else if (kind === "trace" || kind === "study") {
+    svg.append(
+      svgNode("rect", { x: 3.5, y: 3.5, width: 17, height: 17, rx: 2.5 }),
+      svgNode("polyline", { points: "6.5 14 10 10.5 13 13.5 17.5 8.5" })
+    );
+  } else if (kind === "copy") {
+    svg.append(
+      svgNode("rect", { x: 9, y: 9, width: 11, height: 11, rx: 2 }),
+      svgNode("path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" })
+    );
+  } else if (kind === "check") {
+    svg.append(svgNode("polyline", { points: "5 12.5 10 17.5 19 7" }));
+  } else if (kind === "download" || kind === "cv") {
+    svg.append(
+      svgNode("path", { d: "M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z" }),
+      svgNode("path", { d: "M14 3.5v5h5" }),
+      svgNode("path", { d: "M12 11.5v5" }),
+      svgNode("path", { d: "m9.5 14.5 2.5 2.5 2.5-2.5" })
+    );
+  } else if (kind === "mail" || kind === "email") {
+    svg.append(
+      svgNode("rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 }),
+      svgNode("path", { d: "m3.5 7 8.5 6 8.5-6" })
+    );
+  } else if (kind === "theme") {
+    svg.append(
+      svgNode("path", { d: "M18 14.5A6.5 6.5 0 0 1 9.5 6a6.5 6.5 0 1 0 8.5 8.5Z" }),
+      svgNode("circle", { cx: 17.5, cy: 6.5, r: 1, fill: "currentColor", stroke: "none" })
+    );
+  } else if (kind === "external") {
+    svg.append(
+      svgNode("path", { d: "M14 4h6v6" }),
+      svgNode("path", { d: "M20 4 10 14" }),
+      svgNode("path", { d: "M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" })
+    );
+  } else if (kind === "github") {
+    svg.append(
+      svgNode("path", {
+        d: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+      })
+    );
+  }
+  return svg;
+}
 
 let lastInspectedSlug = null;
 let dialogCleanupFns = [];
@@ -330,10 +408,13 @@ function openProjectDialog(slug) {
     const banner = el("a", "drawer-note-banner");
     banner.href = proj.fieldNoteUrl;
     const left = el("div", "");
-    left.appendChild(el("span", "drawer-note-kicker mono", `Field Note · ${proj.fieldNoteReadTime || "Deep Dive"}`));
+    left.appendChild(el("span", "drawer-note-kicker mono", `Case Study · ${proj.fieldNoteReadTime || "Deep Dive"}`));
     left.appendChild(el("strong", "drawer-note-title", proj.fieldNoteTitle || proj.title));
     banner.appendChild(left);
-    banner.appendChild(el("span", "drawer-note-arrow mono", "Read →"));
+    const arrow = el("span", "drawer-note-arrow mono");
+    arrow.appendChild(svgIcon("trace", "btn-icon btn-icon--trace", 13));
+    arrow.appendChild(document.createTextNode(" Read →"));
+    banner.appendChild(arrow);
     frag.appendChild(banner);
   }
 
@@ -380,17 +461,25 @@ function openProjectDialog(slug) {
     frag.appendChild(el("h2", "drawer-h2", proj.tryLabel || "Install / Run Locally"));
     const cmdBox = el("div", "try-cmd-box");
     const code = el("code", "mono", proj.tryCmd);
-    const copyBtn = el("button", "pill-btn try-copy-btn", "Copy");
+    const copyBtn = el("button", "pill-btn try-copy-btn");
     copyBtn.type = "button";
+    const setCopyState = (mode) => {
+      if (mode === "copied") {
+        copyBtn.replaceChildren(svgIcon("check", "btn-icon", 13), el("span", "", "Copied"));
+      } else if (mode === "select") {
+        copyBtn.replaceChildren(svgIcon("copy", "btn-icon", 13), el("span", "", "Select"));
+      } else {
+        copyBtn.replaceChildren(svgIcon("copy", "btn-icon", 13), el("span", "", "Copy"));
+      }
+    };
+    setCopyState("idle");
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(proj.tryCmd);
-        copyBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 1600);
+        setCopyState("copied");
+        setTimeout(() => setCopyState("idle"), 1600);
       } catch {
-        copyBtn.textContent = "Select";
+        setCopyState("select");
       }
     });
     cmdBox.appendChild(code);
@@ -406,8 +495,15 @@ function openProjectDialog(slug) {
 
   const linksRow = el("div", "cta-row drawer-links");
   for (const lk of proj.links) {
-    const a = el("a", "btn-secondary", lk.label);
+    const a = el("a", "btn-secondary");
     a.href = lk.url;
+    const iconKind = lk.url.startsWith("mailto:")
+      ? "mail"
+      : lk.url.includes("github.com")
+        ? "github"
+        : "external";
+    a.appendChild(svgIcon(iconKind, `btn-icon btn-icon--${iconKind}`, 14));
+    a.appendChild(el("span", "", lk.label));
     if (lk.url.startsWith("https://")) {
       a.target = "_blank";
       a.rel = "noopener";
@@ -657,7 +753,7 @@ function initDialog() {
       const slug = trigger.dataset.slug;
       const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
       if (!proj) return;
-      // Second press on an already-inspected card jumps straight to its Field Note
+      // Second press on an already-inspected card jumps straight to its Case Study
       if (lastInspectedSlug === slug && proj.fieldNoteUrl) {
         window.location.href = proj.fieldNoteUrl;
         return;
@@ -780,6 +876,7 @@ function initCommandPalette() {
   const actions = [
     ...FLAGSHIP_PROJECTS.map((p) => ({
       group: "Flagship Systems",
+      kind: "project",
       label: p.title,
       sub: p.eyebrow,
       meta: p.version,
@@ -792,10 +889,11 @@ function initCommandPalette() {
       }
     })),
     ...WRITING_ARTICLES.map((w) => ({
-      group: "Engineering Field Notes",
+      group: "Engineering Case Studies",
+      kind: "study",
       label: w.title,
       sub: w.meta,
-      meta: "Note",
+      meta: "Study",
       keywords: `${w.title} ${w.keywords}`.toLowerCase(),
       run: () => {
         window.location.href = w.url;
@@ -803,6 +901,7 @@ function initCommandPalette() {
     })),
     ...COMMERCIAL_WORK.filter((c) => !FLAGSHIP_PROJECTS.some((p) => p.slug === c.slug)).map((c) => ({
       group: "Flagship Systems",
+      kind: "project",
       label: c.title,
       sub: c.stack,
       meta: c.version,
@@ -813,14 +912,16 @@ function initCommandPalette() {
     })),
     {
       group: "Quick Actions",
-      label: "Switch Espresso Dark / Parchment Light Theme",
+      kind: "theme",
+      label: "Switch Morning / Night Theme",
       sub: "Toggle circular radial color theme transition",
       meta: "Theme",
-      keywords: "theme dark light espresso parchment color switch",
+      keywords: "theme dark light espresso parchment morning night color switch",
       run: () => toggleThemeWithTransition(document.getElementById("theme-toggle"))
     },
     {
       group: "Quick Actions",
+      kind: "cv",
       label: "Download 1-Page A4 CV (PDF)",
       sub: "Open Hamza_Gouda_CV.pdf in a new tab",
       meta: "PDF",
@@ -829,6 +930,7 @@ function initCommandPalette() {
     },
     {
       group: "Quick Actions",
+      kind: "email",
       label: `Copy Email (${PROFILE.email})`,
       sub: "Copy direct inquiry address to clipboard",
       meta: "Contact",
@@ -881,7 +983,7 @@ function initCommandPalette() {
     flatItems = [];
 
     const frag = document.createDocumentFragment();
-    const groupOrder = ["Flagship Systems", "Engineering Field Notes", "Quick Actions"];
+    const groupOrder = ["Flagship Systems", "Engineering Case Studies", "Quick Actions"];
     let uid = 0;
 
     for (const groupName of groupOrder) {
@@ -899,6 +1001,11 @@ function initCommandPalette() {
         btn.setAttribute("role", "option");
         btn.setAttribute("aria-selected", "false");
 
+        const leftWrap = el("div", "cmd-item-left");
+        const iconTile = el("span", "cmd-kind-icon");
+        iconTile.setAttribute("aria-hidden", "true");
+        iconTile.appendChild(svgIcon(item.kind || "project", "", 14));
+
         const main = el("div", "cmd-item-main");
         const titleSpan = el("span", "cmd-item-title");
         appendHighlightedText(titleSpan, item.label, q);
@@ -909,11 +1016,14 @@ function initCommandPalette() {
           main.appendChild(subSpan);
         }
 
+        leftWrap.appendChild(iconTile);
+        leftWrap.appendChild(main);
+
         const metaWrap = el("div", "cmd-item-meta");
         metaWrap.appendChild(el("span", "badge mono", item.meta));
         metaWrap.appendChild(el("span", "cmd-item-enter mono", "↵"));
 
-        btn.appendChild(main);
+        btn.appendChild(leftWrap);
         btn.appendChild(metaWrap);
 
         const itemIdx = uid;
@@ -1015,9 +1125,9 @@ function initContact() {
   copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      copyBtn.textContent = "Email Copied";
+      copyBtn.replaceChildren(svgIcon("check", "btn-icon", 15), el("span", "", "Email Copied"));
       setTimeout(() => {
-        copyBtn.textContent = "Copy Email";
+        copyBtn.replaceChildren(svgIcon("copy", "btn-icon", 15), el("span", "", "Copy Email"));
       }, 1800);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
@@ -1033,6 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     faviconDark: "assets/favicon.svg",
     faviconLight: "assets/favicon-light.svg"
   });
+  initNavRail();
   initSwipeNavigation();
   initContact();
   initFilters();

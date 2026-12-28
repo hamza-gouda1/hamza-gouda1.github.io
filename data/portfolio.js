@@ -596,23 +596,23 @@ export const WRITING_ARTICLES = [
   {
     slug: "rtw89-coex",
     title: "35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in rtw89",
-    meta: "Field Note · Linux rtw89 · 4 min",
+    meta: "Case Study · Linux rtw89 · 4 min",
     url: "writing/rtw89-coex/",
-    keywords: "writing postmortem field note rtw89 rtl8852ce wifi bluetooth coexistence linux kernel 35/35"
+    keywords: "writing postmortem case study deep dive writeup rtw89 rtl8852ce wifi bluetooth coexistence linux kernel 35/35"
   },
   {
     slug: "asusius-rust-d3cold",
     title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.7.0)",
-    meta: "Field Note · Asusius · 5 min",
+    meta: "Case Study · Asusius · 5 min",
     url: "writing/asusius-rust-d3cold/",
-    keywords: "writing postmortem field note asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.7.0"
+    keywords: "writing postmortem case study deep dive writeup asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.7.0"
   },
   {
     slug: "gaze-turbo-v4l2",
     title: "Cutting Linux IR Face Unlock from 537 ms to 324 ms (and Upstreaming 7 PRs)",
-    meta: "Field Note · gaze-turbo · 5 min",
+    meta: "Case Study · gaze-turbo · 5 min",
     url: "writing/gaze-turbo-v4l2/",
-    keywords: "writing postmortem field note gaze turbo v4l2 onnx pam latency rust 7 prs"
+    keywords: "writing postmortem case study deep dive writeup gaze turbo v4l2 onnx pam latency rust 7 prs"
   }
 ];
 

@@ -52,11 +52,48 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#writing">Field Notes</a>
-        <a href="#upstream">Upstream</a>
-        <a href="assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-        <a href="#contact">Contact</a>
+        <a href="#work">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Work</span>
+        </a>
+        <a href="#writing">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+            <polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/>
+          </svg>
+          <span>Case Studies</span>
+        </a>
+        <a href="#upstream">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5"/>
+            <circle cx="18" cy="18" r="2.5"/>
+            <circle cx="6" cy="18" r="2.5"/>
+            <path d="M6 8.5v7"/>
+            <path d="M8.5 6H13a5 5 0 0 1 5 5v4.5"/>
+          </svg>
+          <span>Upstream</span>
+        </a>
+        <a href="assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
+            <path d="M14 3.5v5h5"/>
+            <path d="M12 11.5v5"/>
+            <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
+          </svg>
+          <span>CV</span>
+        </a>
+        <a href="#contact">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3.5 7 8.5 6 8.5-6"/>
+          </svg>
+          <span>Contact</span>
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -65,29 +102,47 @@
             <circle cx="11" cy="11" r="7"/>
             <line x1="20" y1="20" x2="16.2" y2="16.2"/>
           </svg>
-          <span class="cmd-trigger-text">Search systems, notes…</span>
+          <span class="cmd-trigger-text">Search systems, studies…</span>
           <kbd class="cmd-keycap" id="cmd-kbd">Ctrl K</kbd>
         </button>
-        <button type="button" class="pill-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
-          <svg class="theme-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-            <mask id="theme-moon-mask">
-              <rect x="0" y="0" width="24" height="24" fill="white"/>
-              <circle class="theme-moon-bite" cx="24" cy="0" r="6" fill="black"/>
-            </mask>
-            <circle class="theme-sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)"/>
-            <g class="theme-sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="12" y1="1.5" x2="12" y2="4"/>
-              <line x1="12" y1="20" x2="12" y2="22.5"/>
-              <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/>
-              <line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
-              <line x1="1.5" y1="12" x2="4" y2="12"/>
-              <line x1="20" y1="12" x2="22.5" y2="12"/>
-              <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/>
-              <line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
-            </g>
-          </svg>
-          <span class="theme-label-light">Parchment</span>
-          <span class="theme-label-dark">Espresso</span>
+        <button type="button" class="celestial-toggle theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Switch Morning / Night theme">
+          <span class="celestial-track" aria-hidden="true">
+            <span class="celestial-stars">
+              <span class="c-star c-star--1"></span>
+              <span class="c-star c-star--2"></span>
+              <span class="c-star c-star--3"></span>
+            </span>
+            <span class="celestial-etched celestial-etched--night">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M11.8 10.2A5 5 0 0 1 5.8 4.2a5 5 0 1 0 6 6Z"/>
+              </svg>
+            </span>
+            <span class="celestial-etched celestial-etched--day">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="8" cy="8" r="2.6"/>
+                <path d="M8 2.2v1.2M8 12.6v1.2M2.2 8h1.2M12.6 8h1.2M3.9 3.9l.85.85M11.25 11.25l.85.85M3.9 12.1l.85-.85M11.25 4.75l.85-.85"/>
+              </svg>
+            </span>
+            <span class="celestial-orb">
+              <svg class="theme-icon" viewBox="0 0 24 24" width="15" height="15">
+                <mask id="theme-moon-mask">
+                  <rect x="0" y="0" width="24" height="24" fill="white"/>
+                  <circle class="theme-moon-bite" cx="17" cy="7" r="6" fill="black"/>
+                </mask>
+                <circle class="theme-sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)"/>
+                <g class="theme-sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="1.8" x2="12" y2="4.2"/>
+                  <line x1="12" y1="19.8" x2="12" y2="22.2"/>
+                  <line x1="4.8" y1="4.8" x2="6.5" y2="6.5"/>
+                  <line x1="17.5" y1="17.5" x2="19.2" y2="19.2"/>
+                  <line x1="1.8" y1="12" x2="4.2" y2="12"/>
+                  <line x1="19.8" y1="12" x2="22.2" y2="12"/>
+                  <line x1="4.8" y1="19.2" x2="6.5" y2="17.5"/>
+                  <line x1="17.5" y1="6.5" x2="19.2" y2="4.8"/>
+                </g>
+              </svg>
+            </span>
+          </span>
         </button>
       </div>
     </div>
@@ -96,7 +151,7 @@
 
   <main id="content">
     <section class="section hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
+      <div class="container hero-inner">
         <div>
           <a href="#contact" class="status-pill mono">
             <span class="status-beacon" aria-hidden="true"></span>
@@ -114,10 +169,39 @@
           </p>
 
           <div class="cta-row">
-            <a href="#work" class="btn-primary">Selected Work</a>
-            <a href="#writing" class="btn-secondary">Field Notes</a>
-            <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">Download CV (PDF)</a>
-            <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">GitHub</a>
+            <a href="#work" class="btn-primary">
+              <svg class="btn-icon btn-icon--grid" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+                <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+                <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+                <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Selected Work</span>
+            </a>
+            <a href="#writing" class="btn-secondary">
+              <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+                <polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/>
+              </svg>
+              <span>Case Studies</span>
+            </a>
+            <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">
+              <svg class="btn-icon btn-icon--download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
+                <path d="M14 3.5v5h5"/>
+                <g class="dl-arrow">
+                  <path d="M12 11.5v5"/>
+                  <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
+                </g>
+              </svg>
+              <span>Download CV (PDF)</span>
+            </a>
+            <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">
+              <svg class="btn-icon btn-icon--github" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
           </div>
 
           <div class="hero-metrics" aria-label="Track record summary">
@@ -143,24 +227,6 @@
             </button>
           </div>
         </div>
-
-        <figure class="hero-figure">
-          <picture>
-            <source srcset="assets/asusius-ui.webp" type="image/webp">
-            <img
-              src="assets/asusius-ui.jpg"
-              alt="Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
-              width="1200"
-              height="750"
-              fetchpriority="high"
-              loading="eager"
-            >
-          </picture>
-          <figcaption class="hero-figcaption">
-            <span><strong>Asusius v1.7.0</strong> · Direct /sys + USB HID · 5.55 MiB RSS</span>
-            <a href="#asusius" class="text-link">Inspect details</a>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -169,7 +235,13 @@
         <div class="telemetry-slot">
           <button type="button" class="telemetry-card" popovertarget="pop-asusius" aria-expanded="false">
             <div class="telemetry-head mono">
-              <span>Asusius Daemon RSS</span>
+              <span class="telemetry-title-group">
+                <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+                  <path d="M9 3.5v3M15 3.5v3M9 17.5v3M15 17.5v3M3.5 9h3M3.5 15h3M17.5 9h3M17.5 15h3"/>
+                </svg>
+                <span>Asusius Daemon RSS</span>
+              </span>
               <span class="telemetry-delta">−98.2%</span>
             </div>
             <div class="telemetry-nums mono">
@@ -180,7 +252,10 @@
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
             <div class="telemetry-foot mono">
               <span>Background laptop RAM · GPU asleep</span>
-              <span class="telemetry-hint">Explain ▾</span>
+              <span class="telemetry-hint">
+                <span>Explain</span>
+                <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
             </div>
           </button>
           <div id="pop-asusius" popover="auto" class="telemetry-popover" aria-labelledby="pop-asusius-title">
@@ -190,7 +265,11 @@
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-pop="pop-asusius">Inspect Project &darr;</button>
-              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </div>
         </div>
@@ -198,7 +277,14 @@
         <div class="telemetry-slot">
           <button type="button" class="telemetry-card" popovertarget="pop-rtw89" aria-expanded="false">
             <div class="telemetry-head mono">
-              <span>rtw89 5 GHz A2DP</span>
+              <span class="telemetry-title-group">
+                <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M8.5 16.05a6 6 0 0 1 7 0"/>
+                  <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>rtw89 5 GHz A2DP</span>
+              </span>
               <span class="telemetry-delta">0 stalls</span>
             </div>
             <div class="telemetry-nums mono">
@@ -209,7 +295,10 @@
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
             <div class="telemetry-foot mono">
               <span>Bluetooth audio under heavy Wi-Fi</span>
-              <span class="telemetry-hint">Explain ▾</span>
+              <span class="telemetry-hint">
+                <span>Explain</span>
+                <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
             </div>
           </button>
           <div id="pop-rtw89" popover="auto" class="telemetry-popover" aria-labelledby="pop-rtw89-title">
@@ -219,7 +308,11 @@
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="rtl8852ce-bt-coex" data-close-pop="pop-rtw89">Inspect Project &darr;</button>
-              <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/rtw89-coex/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </div>
         </div>
@@ -227,7 +320,16 @@
         <div class="telemetry-slot">
           <button type="button" class="telemetry-card" popovertarget="pop-gaze" aria-expanded="false">
             <div class="telemetry-head mono">
-              <span>gaze-turbo Unlock p50</span>
+              <span class="telemetry-title-group">
+                <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8"/>
+                  <path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8"/>
+                  <path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16"/>
+                  <path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>gaze-turbo Unlock p50</span>
+              </span>
               <span class="telemetry-delta">−40%</span>
             </div>
             <div class="telemetry-nums mono">
@@ -238,7 +340,10 @@
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
             <div class="telemetry-foot mono">
               <span>Linux IR face unlock wait on sudo</span>
-              <span class="telemetry-hint">Explain ▾</span>
+              <span class="telemetry-hint">
+                <span>Explain</span>
+                <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
             </div>
           </button>
           <div id="pop-gaze" popover="auto" class="telemetry-popover" aria-labelledby="pop-gaze-title">
@@ -248,7 +353,11 @@
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-pop="pop-gaze">Inspect Project &darr;</button>
-              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </div>
         </div>
@@ -268,11 +377,45 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter flagship systems">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work (10)</button>
-          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Linux &amp; Systems (6)</button>
-          <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">GNOME Desktop (4)</button>
-          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial Web (2)</button>
-          <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Private Research (2)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>All Work (10)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5 16 10 11 5 6"/>
+              <line x1="12" y1="18" x2="19" y2="18"/>
+            </svg>
+            <span>Linux &amp; Systems (6)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2"/>
+              <line x1="8" y1="20.5" x2="16" y2="20.5"/>
+              <line x1="12" y1="17" x2="12" y2="20.5"/>
+            </svg>
+            <span>GNOME Desktop (4)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4.5" width="18" height="15" rx="2"/>
+              <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+              <circle cx="6.5" cy="7" r=".8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Commercial Web (2)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10.5" width="14" height="10" rx="2"/>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span>Private Research (2)</span>
+          </button>
         </div>
 
         <div class="work-grid" id="work-grid">
@@ -280,7 +423,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/asusius-ui.webp" type="image/webp">
-                <img src="assets/asusius-ui.jpg" alt="Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge." width="1200" height="750" decoding="async">
+                <img src="assets/asusius-ui.jpg" alt="Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge." width="1200" height="750" fetchpriority="high" loading="eager" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -299,8 +442,12 @@
                   <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">v1.7.0</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
-                  <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
+                    <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                    <span>Case Study</span>
+                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -329,8 +476,12 @@
                   <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" target="_blank" rel="noopener" class="text-link">Root Cause</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
-                  <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <a href="writing/rtw89-coex/" class="note-btn mono">
+                    <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                    <span>Case Study</span>
+                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -359,8 +510,12 @@
                   <a href="https://github.com/GunduLabs/gaze" target="_blank" rel="noopener" class="text-link">Upstream</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
-                  <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
+                    <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                    <span>Case Study</span>
+                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -576,8 +731,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Engineering Field Notes</p>
-            <h2 id="writing-heading">Deep Dives &amp; Hardware Traces</h2>
+            <p class="eyebrow">Engineering Case Studies</p>
+            <h2 id="writing-heading">Root Causes &amp; Hardware Benchmarks</h2>
             <p class="section-copy">
               Primary traces, theme-aware benchmark diagrams, and honest caveats written straight from kernel debugfs counters, V4L2 frames, and Linux memory maps.
             </p>
@@ -595,7 +750,11 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">5 GHz 0–7% → 100% · 0 stalls</span>
-              <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/rtw89-coex/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </article>
 
@@ -609,7 +768,11 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.7.0 · 2,689 tests</span>
-              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </article>
 
@@ -623,7 +786,11 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 74.0 MB cgroup</span>
-              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
+              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
+                <span>Case Study</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
             </div>
           </article>
         </div>
@@ -640,9 +807,34 @@
         </div>
 
         <div class="filter-bar upstream-filter-bar" role="group" aria-label="Filter upstream contributions">
-          <button type="button" class="upstream-filter-btn" data-upstream-filter="all" aria-pressed="true">All (22)</button>
-          <button type="button" class="upstream-filter-btn" data-upstream-filter="merged" aria-pressed="false">Merged (11)</button>
-          <button type="button" class="upstream-filter-btn" data-upstream-filter="open" aria-pressed="false">Open PRs (10)</button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="all" aria-pressed="true">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 3.5 21 8.5 12 13.5 3 8.5 12 3.5"/>
+              <polyline points="3 13 12 18 21 13"/>
+            </svg>
+            <span>All (22)</span>
+          </button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="merged" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="2.5"/>
+              <circle cx="18" cy="18" r="2.5"/>
+              <circle cx="6" cy="18" r="2.5"/>
+              <path d="M6 8.5v7"/>
+              <path d="M8.5 6H13a5 5 0 0 1 5 5v4.5"/>
+            </svg>
+            <span>Merged (11)</span>
+          </button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="open" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="2.5"/>
+              <circle cx="6" cy="18" r="2.5"/>
+              <circle cx="18" cy="18" r="2.5"/>
+              <path d="M6 8.5v7"/>
+              <path d="M18 15.5V9a3 3 0 0 0-3-3h-2.5"/>
+              <polyline points="14.5 3.5 12 6 14.5 8.5"/>
+            </svg>
+            <span>Open PRs (10)</span>
+          </button>
         </div>
 
         <ul class="ledger-list">
@@ -797,12 +989,30 @@
         </div>
 
         <div class="cta-row">
-          <a href="mailto:hraafat357@gmail.com" class="btn-primary">hraafat357@gmail.com</a>
-          <button type="button" class="btn-secondary" id="copy-email-btn">Copy Email</button>
-          <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">1-Page A4 CV (PDF)</a>
-          <a href="https://www.upwork.com/freelancers/~012b3a81e8673146b8" class="btn-secondary" target="_blank" rel="noopener">Upwork</a>
-          <a href="https://www.linkedin.com/in/hamzagouda/" class="btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:hraafat357@gmail.com" class="btn-primary">
+            <svg class="btn-icon btn-icon--mail" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            <span>hraafat357@gmail.com</span>
+          </a>
+          <button type="button" class="btn-secondary" id="copy-email-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Email</span>
+          </button>
+          <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">
+            <svg class="btn-icon btn-icon--download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5"/><g class="dl-arrow"><path d="M12 11.5v5"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></g></svg>
+            <span>1-Page A4 CV (PDF)</span>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~012b3a81e8673146b8" class="btn-secondary" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2"/></svg>
+            <span>Upwork</span>
+          </a>
+          <a href="https://www.linkedin.com/in/hamzagouda/" class="btn-secondary" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5v6"/><circle cx="8" cy="7.5" r=".7" fill="currentColor" stroke="none"/><path d="M12 16.5v-6m0 2a2.5 2.5 0 0 1 5 0v4"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">
+            <svg class="btn-icon btn-icon--github" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
     </section>
@@ -832,8 +1042,8 @@
         <circle cx="11" cy="11" r="7"/>
         <line x1="20" y1="20" x2="16.2" y2="16.2"/>
       </svg>
-      <label for="cmd-input" class="visually-hidden">Search projects, field notes, or actions</label>
-      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Search systems, field notes, PRs, or commands…" autocomplete="off">
+      <label for="cmd-input" class="visually-hidden">Search projects, case studies, or actions</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Search systems, case studies, PRs, or commands…" autocomplete="off">
       <span id="cmd-count" class="cmd-count mono" aria-live="polite"></span>
       <button type="button" id="cmd-close" class="cmd-esc-btn mono" aria-label="Close search">Esc</button>
     </div>

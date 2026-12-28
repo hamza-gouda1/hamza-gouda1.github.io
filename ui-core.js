@@ -23,11 +23,28 @@ function syncFavicon(scheme) {
   }
 }
 
+function syncThemeButtonA11y(scheme) {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  if (scheme === "light") {
+    btn.setAttribute("aria-label", "Switch to Night (dark) theme");
+    btn.setAttribute("title", "Switch to Night theme");
+    btn.setAttribute("aria-pressed", "true");
+    btn.dataset.themeMode = "morning";
+  } else {
+    btn.setAttribute("aria-label", "Switch to Morning (light) theme");
+    btn.setAttribute("title", "Switch to Morning theme");
+    btn.setAttribute("aria-pressed", "false");
+    btn.dataset.themeMode = "night";
+  }
+}
+
 function applyThemeDom(next) {
   const meta = getSchemeMeta();
   if (meta) {
     meta.content = next;
   }
+  syncThemeButtonA11y(next);
 }
 
 function persistThemeSideEffects(next) {
@@ -108,7 +125,9 @@ export function initThemeToggle({ faviconDark, faviconLight } = {}) {
   if (faviconDark) faviconDarkPath = faviconDark;
   if (faviconLight) faviconLightPath = faviconLight;
 
-  syncFavicon(getEffectiveTheme());
+  const initialScheme = getEffectiveTheme();
+  syncFavicon(initialScheme);
+  syncThemeButtonA11y(initialScheme);
 
   const toggleBtn = document.getElementById("theme-toggle");
   toggleBtn?.addEventListener("click", (event) => {
@@ -305,4 +324,134 @@ export function initSwipeNavigation() {
     }
     resetGesture();
   });
+}
+
+export function initNavRail() {
+  const nav = document.querySelector(".main-nav");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll("a"));
+  if (!links.length) return;
+
+  let glider = nav.querySelector(".nav-glider");
+  if (!glider) {
+    glider = document.createElement("span");
+    glider.className = "nav-glider";
+    glider.setAttribute("aria-hidden", "true");
+    nav.prepend(glider);
+  }
+
+  let activeLink = links.find((a) => a.getAttribute("aria-current") === "page") || null;
+  let hoveredLink = null;
+  let resizeRaf = 0;
+
+  const isWrapped = () => {
+    if (links.length < 2) return false;
+    const firstTop = links[0].getBoundingClientRect().top;
+    return links.some((a) => Math.abs(a.getBoundingClientRect().top - firstTop) > 10);
+  };
+
+  const positionGlider = (target) => {
+    if (!target || isWrapped()) {
+      nav.classList.remove("has-glider");
+      return;
+    }
+    nav.style.setProperty("--nx", `${target.offsetLeft}px`);
+    nav.style.setProperty("--nw", `${target.offsetWidth}px`);
+    nav.classList.add("has-glider");
+  };
+
+  const setActive = (link) => {
+    activeLink = link;
+    for (const a of links) {
+      if (a.getAttribute("aria-current") === "page") continue;
+      if (a === link) {
+        a.setAttribute("aria-current", "location");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    }
+    if (!hoveredLink) {
+      positionGlider(activeLink);
+    }
+  };
+
+  for (const a of links) {
+    a.addEventListener("pointerenter", () => {
+      hoveredLink = a;
+      nav.classList.add("is-hovering");
+      positionGlider(a);
+    });
+    a.addEventListener("focus", () => {
+      hoveredLink = a;
+      nav.classList.add("is-hovering");
+      positionGlider(a);
+    });
+  }
+
+  nav.addEventListener("pointerleave", () => {
+    hoveredLink = null;
+    nav.classList.remove("is-hovering");
+    positionGlider(activeLink);
+  });
+
+  nav.addEventListener("focusout", (e) => {
+    if (e.relatedTarget instanceof Node && nav.contains(e.relatedTarget)) return;
+    hoveredLink = null;
+    nav.classList.remove("is-hovering");
+    positionGlider(activeLink);
+  });
+
+  window.addEventListener("resize", () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      positionGlider(hoveredLink || activeLink);
+    });
+  });
+
+  if (activeLink) {
+    requestAnimationFrame(() => positionGlider(activeLink));
+    return;
+  }
+
+  // Scroll-spy for in-page section links on the main landing page
+  const sectionMap = new Map();
+  const sections = [];
+  for (const a of links) {
+    const href = a.getAttribute("href") || "";
+    if (!href.startsWith("#") || href.length < 2) continue;
+    const target = document.getElementById(href.slice(1));
+    if (target) {
+      sectionMap.set(target, a);
+      sections.push(target);
+    }
+  }
+
+  if (sections.length && typeof IntersectionObserver === "function") {
+    const visibleSet = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSet.add(entry.target);
+          } else {
+            visibleSet.delete(entry.target);
+          }
+        }
+        if (!visibleSet.size) {
+          const hero = document.querySelector(".hero");
+          if (hero && hero.getBoundingClientRect().bottom > 120) {
+            setActive(null);
+          }
+          return;
+        }
+        const ordered = sections.filter((s) => visibleSet.has(s));
+        ordered.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top));
+        const link = sectionMap.get(ordered[0]);
+        if (link) setActive(link);
+      },
+      { rootMargin: "-22% 0px -55% 0px", threshold: 0 }
+    );
+    for (const s of sections) observer.observe(s);
+  }
 }

@@ -1,4 +1,4 @@
-import { initThemeToggle, initSwipeNavigation } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail } from "../ui-core.js";
 
 function initActiveToc() {
   const links = Array.from(document.querySelectorAll(".article-toc a[href^='#']"));
@@ -47,4 +47,5 @@ initThemeToggle({
   faviconLight: "../../assets/favicon-light.svg"
 });
 initSwipeNavigation();
+initNavRail();
 initActiveToc();
