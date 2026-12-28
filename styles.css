@@ -144,6 +144,31 @@ body:has(dialog[open]) {
   font-variant-numeric: tabular-nums;
 }
 
+code {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-lead code,
+.card-summary code {
+  font-size: 0.87em;
+  color: var(--ink);
+  padding: 0.08em 0.34em;
+  border-radius: 4px;
+  background: light-dark(rgba(26, 21, 19, 0.055), rgba(242, 236, 228, 0.075));
+  border: 1px solid var(--rule);
+}
+
+.ledger-head code,
+.article-header h1 code {
+  font-size: 0.9em;
+  color: var(--ink);
+  padding: 0.04em 0.28em;
+  border-radius: 5px;
+  background: light-dark(rgba(26, 21, 19, 0.055), rgba(242, 236, 228, 0.075));
+  border: 1px solid var(--rule);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -210,16 +235,16 @@ img {
 }
 
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   min-height: 62px;
   padding: 8px 0;
-  flex-wrap: nowrap;
 }
 
 .brand {
+  justify-self: start;
   display: inline-flex;
   align-items: baseline;
   font-size: 18px;
@@ -235,6 +260,7 @@ img {
 
 /* Signature Atelier Instrument Nav Rail */
 .main-nav {
+  justify-self: center;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -244,7 +270,7 @@ img {
   border: 1px solid var(--rule);
   background: var(--bg);
   box-shadow: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.65), rgba(242, 236, 228, 0.06));
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .nav-glider {
@@ -331,6 +357,7 @@ img {
 }
 
 .header-actions {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -562,7 +589,7 @@ img {
 
 /* Upgraded Header Search Trigger */
 .cmd-trigger {
-  min-width: 186px;
+  min-width: 168px;
   justify-content: flex-start;
   padding: 6px 8px 6px 11px;
   background: var(--bg);
@@ -684,14 +711,10 @@ h3 {
   padding: 46px 0 44px;
 }
 
-.hero-inner {
-  max-width: 960px;
-}
-
 .hero h1 {
   font-size: clamp(36px, 4.9vw, 56px);
   line-height: 1.06;
-  max-width: 19ch;
+  max-width: 24ch;
   text-wrap: balance;
 }
 
@@ -804,7 +827,7 @@ h3 {
 
 .hero-lead {
   margin: 18px 0 26px;
-  max-width: 66ch;
+  max-width: 74ch;
   font-size: 16.5px;
   color: var(--body);
 }
@@ -2590,13 +2613,25 @@ mark.cmd-hl {
   }
 }
 
+@media (max-width: 920px) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+}
+
 @media (max-width: 860px) {
   .header-inner {
+    display: flex;
+    justify-content: space-between;
     flex-wrap: wrap;
   }
   .main-nav {
     order: 3;
     width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
     border-radius: 12px;
     gap: 2px;
     padding: 4px;
