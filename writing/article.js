@@ -74,9 +74,53 @@ function initActiveToc() {
 
 syncFavicon(getEffectiveTheme());
 
-document.getElementById("theme-toggle")?.addEventListener("click", () => {
+function toggleThemeWithTransition(originEl, clickEvent) {
   const next = getEffectiveTheme() === "dark" ? "light" : "dark";
-  setTheme(next);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition !== "function" || reduced) {
+    setTheme(next);
+    return;
+  }
+
+  let x = window.innerWidth - 64;
+  let y = 32;
+  if (clickEvent && clickEvent.clientX > 0 && clickEvent.clientY > 0) {
+    x = clickEvent.clientX;
+    y = clickEvent.clientY;
+  } else if (originEl) {
+    const rect = originEl.getBoundingClientRect();
+    x = rect.left + rect.width / 2;
+    y = rect.top + rect.height / 2;
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  document.documentElement.classList.add("is-theme-switching");
+  const vt = document.startViewTransition(() => setTheme(next));
+  vt.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
+        },
+        {
+          duration: 540,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    })
+    .catch(() => {});
+  vt.finished.finally(() => {
+    document.documentElement.classList.remove("is-theme-switching");
+  });
+}
+
+document.getElementById("theme-toggle")?.addEventListener("click", (event) => {
+  toggleThemeWithTransition(event.currentTarget, event);
 });
 
 window.addEventListener("storage", (event) => {

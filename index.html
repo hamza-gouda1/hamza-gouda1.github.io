@@ -64,9 +64,26 @@
           <span>Search</span>
           <span class="kbd" id="cmd-kbd">Ctrl+K</span>
         </button>
-        <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">
-          <span class="theme-label-light">Parchment Light</span>
-          <span class="theme-label-dark">Espresso Dark</span>
+        <button type="button" class="pill-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <mask id="theme-moon-mask">
+              <rect x="0" y="0" width="24" height="24" fill="white"/>
+              <circle class="theme-moon-bite" cx="24" cy="0" r="6" fill="black"/>
+            </mask>
+            <circle class="theme-sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)"/>
+            <g class="theme-sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1.5" x2="12" y2="4"/>
+              <line x1="12" y1="20" x2="12" y2="22.5"/>
+              <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/>
+              <line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
+              <line x1="1.5" y1="12" x2="4" y2="12"/>
+              <line x1="20" y1="12" x2="22.5" y2="12"/>
+              <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/>
+              <line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
+            </g>
+          </svg>
+          <span class="theme-label-light">Parchment</span>
+          <span class="theme-label-dark">Espresso</span>
         </button>
       </div>
     </div>
@@ -77,10 +94,14 @@
     <section class="section hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
-          <div class="status-line mono">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Available for Remote Systems, Rust &amp; Full-Stack Contracts · Cairo (UTC+2)</span>
-          </div>
+          <a href="#contact" class="status-pill mono">
+            <span class="status-beacon" aria-hidden="true"></span>
+            <span class="status-badge">Available</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span class="status-text">Remote Systems, Rust &amp; Full-Stack</span>
+            <span class="status-sep" aria-hidden="true"></span>
+            <span class="status-tz">Cairo · UTC+2</span>
+          </a>
 
           <h1 id="hero-heading">Systems, Rust &amp; AI infrastructure engineer.</h1>
 
@@ -95,22 +116,22 @@
             <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">GitHub</a>
           </div>
 
-          <div class="hero-metrics" aria-label="Headline verified benchmarks">
+          <div class="hero-metrics" aria-label="Track record summary">
             <div class="hero-metric">
               <span class="hero-metric-val mono">11 Merged PRs</span>
               <span class="hero-metric-lbl">gaze · dreamshift · gtk-rs · Dock</span>
             </div>
             <div class="hero-metric">
-              <span class="hero-metric-val mono">0–7% → 100%</span>
-              <span class="hero-metric-lbl">5 GHz A2DP under Wi-Fi load</span>
+              <span class="hero-metric-val mono">10 Open PRs</span>
+              <span class="hero-metric-lbl">valkey · turso · candle · edgejs</span>
             </div>
             <div class="hero-metric">
-              <span class="hero-metric-val mono">5.55 MiB RSS</span>
-              <span class="hero-metric-lbl">Asusius v1.7.0 · 0 dGPU FDs</span>
+              <span class="hero-metric-val mono">3,819 QA Checks</span>
+              <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.7)</span>
             </div>
             <div class="hero-metric">
-              <span class="hero-metric-val mono">415.5 ms PAM</span>
-              <span class="hero-metric-lbl">Gaze default (vs 537.3 stock)</span>
+              <span class="hero-metric-val mono">391 Web Tests</span>
+              <span class="hero-metric-lbl">2 shipped commercial platforms</span>
             </div>
           </div>
         </div>
@@ -137,43 +158,91 @@
 
     <section class="telemetry-strip" aria-label="Verified before and after benchmarks">
       <div class="container telemetry-grid">
-        <div class="telemetry-card">
-          <div class="telemetry-head mono">
-            <span>Asusius Daemon RSS</span>
-            <span>−98.2%</span>
+        <div class="telemetry-slot">
+          <button type="button" class="telemetry-card" popovertarget="pop-asusius" aria-expanded="false">
+            <div class="telemetry-head mono">
+              <span>Asusius Daemon RSS</span>
+              <span class="telemetry-delta">−98.2%</span>
+            </div>
+            <div class="telemetry-nums mono">
+              <span class="telemetry-before">314 MiB</span>
+              <span class="telemetry-arrow">→</span>
+              <span>5.55 MiB</span>
+            </div>
+            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
+            <div class="telemetry-foot mono">
+              <span>Background laptop RAM · GPU asleep</span>
+              <span class="telemetry-hint">Explain ▾</span>
+            </div>
+          </button>
+          <div id="pop-asusius" popover="auto" class="telemetry-popover" aria-labelledby="pop-asusius-title">
+            <p class="eyebrow" id="pop-asusius-title">Plain English · Asusius v1.7.0</p>
+            <p class="pop-copy">
+              Laptop control tools run quietly in the background all day — heavy ones eat hundreds of megabytes of RAM and accidentally wake the discrete GPU, draining battery. Rewriting Asusius from Python into pure Rust cut background memory by 98.2% and leaves the RTX GPU completely asleep when idle.
+            </p>
+            <div class="pop-actions">
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-pop="pop-asusius">Inspect Project &darr;</button>
+              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+            </div>
           </div>
-          <div class="telemetry-nums mono">
-            <span class="telemetry-before">314 MiB</span>
-            <span class="telemetry-arrow">→</span>
-            <span>5.55 MiB</span>
-          </div>
-          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
         </div>
 
-        <div class="telemetry-card">
-          <div class="telemetry-head mono">
-            <span>rtw89 5 GHz A2DP</span>
-            <span>0 stalls</span>
+        <div class="telemetry-slot">
+          <button type="button" class="telemetry-card" popovertarget="pop-rtw89" aria-expanded="false">
+            <div class="telemetry-head mono">
+              <span>rtw89 5 GHz A2DP</span>
+              <span class="telemetry-delta">0 stalls</span>
+            </div>
+            <div class="telemetry-nums mono">
+              <span class="telemetry-before">0–7%</span>
+              <span class="telemetry-arrow">→</span>
+              <span>100%</span>
+            </div>
+            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
+            <div class="telemetry-foot mono">
+              <span>Bluetooth audio under heavy Wi-Fi</span>
+              <span class="telemetry-hint">Explain ▾</span>
+            </div>
+          </button>
+          <div id="pop-rtw89" popover="auto" class="telemetry-popover" aria-labelledby="pop-rtw89-title">
+            <p class="eyebrow" id="pop-rtw89-title">Plain English · Realtek rtw89 Kernel</p>
+            <p class="pop-copy">
+              On Linux laptops with Realtek RTL8852CE cards, Bluetooth headphones drop out whenever Wi-Fi gets busy because the Wi-Fi firmware silently ignores coexistence rules. I traced 35 out of 35 rejected commands, fixed the Linux kernel packet header, and restored 100% glitch-free audio under 25 Mbit/s Wi-Fi load.
+            </p>
+            <div class="pop-actions">
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="rtl8852ce-bt-coex" data-close-pop="pop-rtw89">Inspect Project &darr;</button>
+              <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
+            </div>
           </div>
-          <div class="telemetry-nums mono">
-            <span class="telemetry-before">0–7%</span>
-            <span class="telemetry-arrow">→</span>
-            <span>100%</span>
-          </div>
-          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
         </div>
 
-        <div class="telemetry-card">
-          <div class="telemetry-head mono">
-            <span>gaze-turbo Unlock p50</span>
-            <span>−40%</span>
+        <div class="telemetry-slot">
+          <button type="button" class="telemetry-card" popovertarget="pop-gaze" aria-expanded="false">
+            <div class="telemetry-head mono">
+              <span>gaze-turbo Unlock p50</span>
+              <span class="telemetry-delta">−40%</span>
+            </div>
+            <div class="telemetry-nums mono">
+              <span class="telemetry-before">537.3 ms</span>
+              <span class="telemetry-arrow">→</span>
+              <span>324.0 ms</span>
+            </div>
+            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
+            <div class="telemetry-foot mono">
+              <span>Linux IR face unlock wait on sudo</span>
+              <span class="telemetry-hint">Explain ▾</span>
+            </div>
+          </button>
+          <div id="pop-gaze" popover="auto" class="telemetry-popover" aria-labelledby="pop-gaze-title">
+            <p class="eyebrow" id="pop-gaze-title">Plain English · gaze-turbo</p>
+            <p class="pop-copy">
+              Linux infrared face unlock (like Windows Hello) used to freeze for over half a second on every login or sudo prompt. By reading raw infrared frames directly from the camera and keeping AI model sessions warm, I cut unlock time by 40% (near the ~296 ms physical camera floor) and merged 7 fixes upstream.
+            </p>
+            <div class="pop-actions">
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-pop="pop-gaze">Inspect Project &darr;</button>
+              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
+            </div>
           </div>
-          <div class="telemetry-nums mono">
-            <span class="telemetry-before">537.3 ms</span>
-            <span class="telemetry-arrow">→</span>
-            <span>324.0 ms</span>
-          </div>
-          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
         </div>
       </div>
     </section>

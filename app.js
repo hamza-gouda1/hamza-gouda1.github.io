@@ -44,6 +44,51 @@ function setTheme(next) {
   syncFavicon(next);
 }
 
+function toggleThemeWithTransition(originEl, clickEvent) {
+  const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition !== "function" || reduced) {
+    setTheme(next);
+    return;
+  }
+
+  let x = window.innerWidth - 64;
+  let y = 32;
+  if (clickEvent && clickEvent.clientX > 0 && clickEvent.clientY > 0) {
+    x = clickEvent.clientX;
+    y = clickEvent.clientY;
+  } else if (originEl) {
+    const rect = originEl.getBoundingClientRect();
+    x = rect.left + rect.width / 2;
+    y = rect.top + rect.height / 2;
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  document.documentElement.classList.add("is-theme-switching");
+  const vt = document.startViewTransition(() => setTheme(next));
+  vt.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
+        },
+        {
+          duration: 540,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    })
+    .catch(() => {});
+  vt.finished.finally(() => {
+    document.documentElement.classList.remove("is-theme-switching");
+  });
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -401,6 +446,36 @@ function initCursorSheen() {
   }
 }
 
+function initTelemetryPopovers() {
+  const triggers = Array.from(document.querySelectorAll(".telemetry-card[popovertarget]"));
+  for (const btn of triggers) {
+    const popId = btn.getAttribute("popovertarget");
+    const pop = popId ? document.getElementById(popId) : null;
+    if (!pop) continue;
+
+    pop.addEventListener("toggle", (e) => {
+      btn.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
+    });
+
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      btn.addEventListener("click", () => togglePopover(pop));
+    }
+  }
+
+  for (const jump of document.querySelectorAll(".telemetry-jump[data-jump-project]")) {
+    jump.addEventListener("click", () => {
+      const popId = jump.dataset.closePop;
+      if (popId) closePopover(document.getElementById(popId));
+      const slug = jump.dataset.jumpProject;
+      const card = slug ? document.getElementById(slug) : null;
+      if (!card) return;
+      resetFilterIfHidden(card);
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      openProjectDialog(slug);
+    });
+  }
+}
+
 function initCommandPalette() {
   const pop = document.getElementById("cmd-palette");
   const input = document.getElementById("cmd-input");
@@ -445,7 +520,7 @@ function initCommandPalette() {
       label: "Switch Espresso Dark / Parchment Light Theme",
       meta: "Theme",
       keywords: "theme dark light espresso parchment color",
-      run: () => setTheme(getEffectiveTheme() === "dark" ? "light" : "dark")
+      run: () => toggleThemeWithTransition(document.getElementById("theme-toggle"))
     },
     {
       label: "Download 1-Page A4 CV (PDF)",
@@ -510,8 +585,8 @@ function initCommandPalette() {
 function initThemeAndContact() {
   syncFavicon(getEffectiveTheme());
   const toggleBtn = document.getElementById("theme-toggle");
-  toggleBtn?.addEventListener("click", () => {
-    setTheme(getEffectiveTheme() === "dark" ? "light" : "dark");
+  toggleBtn?.addEventListener("click", (event) => {
+    toggleThemeWithTransition(toggleBtn, event);
   });
 
   window.addEventListener("storage", (event) => {
@@ -545,6 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   initHashReveal();
   initDialog();
+  initTelemetryPopovers();
   initCursorSheen();
   initCommandPalette();
 });

@@ -60,9 +60,26 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">
-          <span class="theme-label-light">Parchment Light</span>
-          <span class="theme-label-dark">Espresso Dark</span>
+        <button type="button" class="pill-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <mask id="theme-moon-mask">
+              <rect x="0" y="0" width="24" height="24" fill="white"/>
+              <circle class="theme-moon-bite" cx="24" cy="0" r="6" fill="black"/>
+            </mask>
+            <circle class="theme-sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)"/>
+            <g class="theme-sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1.5" x2="12" y2="4"/>
+              <line x1="12" y1="20" x2="12" y2="22.5"/>
+              <line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/>
+              <line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/>
+              <line x1="1.5" y1="12" x2="4" y2="12"/>
+              <line x1="20" y1="12" x2="22.5" y2="12"/>
+              <line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/>
+              <line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/>
+            </g>
+          </svg>
+          <span class="theme-label-light">Parchment</span>
+          <span class="theme-label-dark">Espresso</span>
         </button>
       </div>
     </div>

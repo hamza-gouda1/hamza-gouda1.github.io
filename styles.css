@@ -300,6 +300,71 @@ img {
   scale: 0.97;
 }
 
+/* Morphing Celestial Theme Toggle Icon */
+.theme-toggle {
+  gap: 8px;
+  min-width: 112px;
+  justify-content: center;
+}
+
+.theme-icon {
+  flex-shrink: 0;
+  color: var(--brass);
+  overflow: visible;
+}
+
+.theme-sun-core,
+.theme-moon-bite,
+.theme-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-sun-core {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .theme-moon-bite {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .theme-sun-rays {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  }
+}
+
+/* In Light Mode, show Crescent Moon (click switches to Dark) */
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-sun-core {
+  transform: scale(1.38);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-moon-bite {
+  transform: translate(-8px, 7px);
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-sun-rays {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.3);
+}
+
+/* In Dark Mode, show Radiant Brass Sun (click switches to Light) */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-sun-core {
+  transform: scale(1);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-moon-bite {
+  transform: translate(0, 0);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-sun-rays {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle:hover .theme-sun-rays {
+    transform: rotate(22deg) scale(1.06);
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle:hover .theme-sun-core {
+    transform: scale(1.38) rotate(-10deg);
+  }
+}
+
 .kbd {
   font-family: "Geist Mono", monospace;
   font-size: 11px;
@@ -398,39 +463,111 @@ h3 {
   align-items: center;
 }
 
-.status-line {
+/* Upgraded Instrument Status Pill */
+.status-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-  padding: 5px 11px;
-  border: 1px solid var(--rule);
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 6px 14px 6px 11px;
   border-radius: 999px;
-  background: var(--surface);
-  font-size: 12px;
+  border: 1px solid light-dark(rgba(115, 83, 29, 0.28), rgba(198, 161, 91, 0.26));
+  background: linear-gradient(
+    120deg,
+    light-dark(rgba(122, 31, 43, 0.08), rgba(122, 31, 43, 0.22)) 0%,
+    var(--surface) 58%
+  );
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.6), rgba(242, 236, 228, 0.08)),
+    0 6px 20px light-dark(rgba(26, 21, 19, 0.06), rgba(0, 0, 0, 0.32));
+  font-size: 11.5px;
+  letter-spacing: 0.015em;
   color: var(--body);
+  overflow: hidden;
+  transition: border-color 0.2s ease, translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.status-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    light-dark(rgba(115, 83, 29, 0.12), rgba(198, 161, 91, 0.16)) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .status-pill:hover {
+    border-color: var(--brass);
+    translate: 0 -1px;
+    box-shadow:
+      inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.7), rgba(242, 236, 228, 0.14)),
+      0 10px 24px light-dark(rgba(26, 21, 19, 0.1), rgba(0, 0, 0, 0.42));
+  }
+  .status-pill:hover::after {
+    transform: translateX(110%);
+    transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.status-beacon {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px light-dark(rgba(122, 31, 43, 0.16), rgba(184, 74, 88, 0.24));
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes beacon-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    75%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+  .status-beacon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--accent);
+    animation: beacon-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+.status-badge {
+  color: var(--ink);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.status-sep {
+  width: 1px;
+  height: 11px;
+  background: var(--rule);
+}
+
+.status-text {
+  color: var(--body);
+}
+
+.status-tz {
+  color: var(--brass);
+  font-size: 11px;
 }
 
 .deferred-section {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 34rem;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes status-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(184, 74, 88, 0.42); }
-    55% { box-shadow: 0 0 0 5px rgba(184, 74, 88, 0); }
-  }
-  .status-dot {
-    animation: status-pulse 3.6s ease-in-out infinite;
-  }
 }
 
 .hero-lead {
@@ -545,7 +682,7 @@ h3 {
   padding-bottom: 1px;
 }
 
-/* Verified-Delta Telemetry Strip */
+/* Verified-Delta Telemetry Strip + Plain-English Pop-Notes */
 .telemetry-strip {
   padding: 26px 0 34px;
   border-bottom: 1px solid var(--rule);
@@ -557,13 +694,34 @@ h3 {
   gap: 16px;
 }
 
+.telemetry-slot {
+  position: relative;
+}
+
 .telemetry-card {
   position: relative;
   overflow: hidden;
-  padding: 16px 18px;
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 16px 18px 14px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), translate 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.telemetry-card:hover,
+.telemetry-card[aria-expanded="true"] {
+  border-color: var(--brass);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .telemetry-card:hover {
+    translate: 0 -2px;
+    box-shadow: 0 12px 26px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.34));
+  }
 }
 
 .telemetry-head {
@@ -574,6 +732,10 @@ h3 {
   font-size: 12px;
   color: var(--muted);
   margin-bottom: 8px;
+}
+
+.telemetry-delta {
+  color: var(--brass);
 }
 
 .telemetry-nums {
@@ -603,6 +765,7 @@ h3 {
   border-radius: 999px;
   background: var(--surface-2);
   overflow: hidden;
+  margin-bottom: 10px;
 }
 
 .telemetry-fill {
@@ -611,6 +774,105 @@ h3 {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--accent), var(--brass));
   transform-origin: 0 50%;
+}
+
+.telemetry-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.telemetry-hint {
+  color: var(--brass);
+  white-space: nowrap;
+  transition: translate 0.18s ease;
+}
+
+.telemetry-card[aria-expanded="true"] .telemetry-hint {
+  translate: 0 1px;
+}
+
+/* Native Anchored Pop-Note (Option 2 progressive enhancement) */
+.telemetry-popover {
+  width: min(390px, calc(100vw - 28px));
+  padding: 18px 20px;
+  border-radius: 11px;
+  border: 1px solid var(--brass);
+  background: var(--surface);
+  color: var(--body);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform-origin: top left;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+.telemetry-popover::backdrop {
+  background: rgba(12, 9, 8, 0.45);
+  transition-property: background-color, display, overlay;
+  transition-duration: 200ms;
+  transition-behavior: allow-discrete;
+}
+
+@supports (position-area: block-end) {
+  .telemetry-popover {
+    inset: auto;
+    margin: 10px 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .telemetry-popover::backdrop {
+    background: transparent;
+  }
+}
+
+.telemetry-popover:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .telemetry-popover {
+    transform: translateY(-6px) scale(0.96);
+  }
+  .telemetry-popover:is(:popover-open, .\:popover-open) {
+    transform: translateY(0) scale(1);
+    transition-timing-function: ease-out, linear(0, 0.45 18%, 1.05 48%, 0.99 78%, 1), ease, ease;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+  }
+}
+
+@starting-style {
+  .telemetry-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-popover {
+    transition-duration: 100ms;
+  }
+}
+
+.pop-copy {
+  margin: 0 0 15px;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: var(--body);
+}
+
+.pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Hardware-Switch Filter Bar */
@@ -1559,6 +1821,22 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
 
 :root.is-filtering {
   view-transition-name: none;
+}
+
+/* Circular Radial Ink-Bloom Theme Transition */
+:root.is-theme-switching::view-transition-old(root),
+:root.is-theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.is-theme-switching::view-transition-new(root) {
+  z-index: 2;
+}
+
+:root.is-theme-switching .work-card,
+:root.is-theme-switching .filter-thumb {
+  view-transition-name: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
