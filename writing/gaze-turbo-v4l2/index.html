@@ -115,28 +115,36 @@
                 <title id="gaze-svg-title">gaze-turbo Latency and Daemon VSZ Benchmarks</title>
                 <text x="0" y="18" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.2">MEDIAN UNLOCK LATENCY &amp; DAEMON VSZ (LOWER IS BETTER)</text>
 
-                <text x="0" y="54" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock v0.6.1 PAM (historical N=3)</text>
-                <rect x="0" y="64" width="540" height="20" rx="5" fill="var(--surface-2)"/>
-                <rect class="svg-bar-anim" x="0" y="64" width="540" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
-                <text x="554" y="79" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">537.3 ms</text>
+                <g class="svg-bar-row" tabindex="0">
+                  <text x="0" y="54" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock v0.6.1 PAM (historical N=3)</text>
+                  <rect x="0" y="64" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                  <rect class="svg-bar-anim" x="0" y="64" width="540" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
+                  <text x="554" y="79" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">537.3 ms</text>
+                </g>
 
-                <text x="0" y="106" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13">gaze-turbo default 2-frame strobe (v0.6.1)</text>
-                <rect x="0" y="116" width="540" height="20" rx="5" fill="var(--surface-2)"/>
-                <rect class="svg-bar-anim" x="0" y="116" width="417" height="20" rx="5" fill="var(--brass)" style="opacity:0.75;transform-origin:0 50%;"/>
-                <text x="554" y="131" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">415.5 ms</text>
+                <g class="svg-bar-row" tabindex="0">
+                  <text x="0" y="106" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13">gaze-turbo default 2-frame strobe (v0.6.1)</text>
+                  <rect x="0" y="116" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                  <rect class="svg-bar-anim" x="0" y="116" width="417" height="20" rx="5" fill="var(--brass)" style="opacity:0.75;transform-origin:0 50%;"/>
+                  <text x="554" y="131" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">415.5 ms</text>
+                </g>
 
-                <text x="0" y="158" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">gaze-turbo v0.7.0 single-frame (live N=10)</text>
-                <rect x="0" y="168" width="540" height="20" rx="5" fill="var(--surface-2)"/>
-                <rect class="svg-bar-anim" x="0" y="168" width="326" height="20" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
-                <text x="554" y="183" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">324.0 ms</text>
+                <g class="svg-bar-row" tabindex="0">
+                  <text x="0" y="158" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">gaze-turbo v0.7.0 single-frame (live N=10)</text>
+                  <rect x="0" y="168" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                  <rect class="svg-bar-anim" x="0" y="168" width="326" height="20" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                  <text x="554" y="183" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">324.0 ms</text>
+                </g>
 
-                <text x="0" y="216" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Daemon VSZ · Stock v0.6.1 → v0.7.0 overlay</text>
-                <rect x="0" y="226" width="540" height="12" rx="4" fill="var(--surface-2)"/>
-                <rect class="svg-bar-anim" x="0" y="226" width="540" height="12" rx="4" fill="var(--accent)" style="opacity:0.6;transform-origin:0 50%;"/>
-                <text x="554" y="236" fill="var(--muted)" font-family="Geist Mono, monospace" font-size="12">839.4 MiB</text>
-                <rect x="0" y="244" width="540" height="12" rx="4" fill="var(--surface-2)"/>
-                <rect class="svg-bar-anim" x="0" y="244" width="174" height="12" rx="4" fill="var(--brass)" style="transform-origin:0 50%;"/>
-                <text x="554" y="254" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="12" font-weight="500">269.7 MiB</text>
+                <g class="svg-bar-row" tabindex="0">
+                  <text x="0" y="216" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Daemon VSZ · Stock v0.6.1 → v0.7.0 overlay</text>
+                  <rect x="0" y="226" width="540" height="12" rx="4" fill="var(--surface-2)"/>
+                  <rect class="svg-bar-anim" x="0" y="226" width="540" height="12" rx="4" fill="var(--accent)" style="opacity:0.6;transform-origin:0 50%;"/>
+                  <text x="554" y="236" fill="var(--muted)" font-family="Geist Mono, monospace" font-size="12">839.4 MiB</text>
+                  <rect x="0" y="244" width="540" height="12" rx="4" fill="var(--surface-2)"/>
+                  <rect class="svg-bar-anim" x="0" y="244" width="174" height="12" rx="4" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                  <text x="554" y="254" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="12" font-weight="500">269.7 MiB</text>
+                </g>
               </svg>
               <figcaption class="mono">FX608JHR · USB 3277:0096 @ 15.0 fps (~296 ms is UVC boot + 1-frame strobe floor).</figcaption>
             </figure>

@@ -32,11 +32,45 @@ export const FLAGSHIP_PROJECTS = [
     fieldNoteUrl: "writing/asusius-rust-d3cold/",
     fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
     fieldNoteReadTime: "5 min read",
-    tryCmd: "ASUSIUS_FAKE_WORLD=1 asusius-gui",
-    pipeline: ["GTK4 / Adwaita", "Unix Socket IPC", "asusiusd (5.55 MiB)", "Direct /sys + USB HID", "321 KiB polkit"],
+    tryLabel: "Install Latest Release (GitHub v1.7.0 .deb)",
+    tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.7.0/asusius_1.7.0_amd64.deb && sudo apt install ./asusius_1.7.0_amd64.deb",
+    tryNote: "SLSA v1 attested .deb from GitHub Releases. Preview safely without ASUS hardware via ASUSIUS_FAKE_WORLD=1 asusius-gui.",
+    pipeline: [
+      { label: "GTK4 / Adwaita", detail: "21-page pure-Rust reactive UI isolated from hardware writes and QA harness code (--features qa)." },
+      { label: "Unix Socket IPC", detail: "Typed ConfigPatch messages travel over a local Unix domain socket with strict schema validation." },
+      { label: "asusiusd (5.55 MiB)", detail: "Live background daemon holding 0 /dev/nvidia* FDs so hybrid RTX GPUs stay parked in D3cold." },
+      { label: "Direct /sys + USB HID", detail: "Reads/writes kernel sysfs, asus-armoury, and USB HID Aura packets directly (asusd strictly optional)." },
+      { label: "321 KiB polkit", detail: "Minimal forbid(unsafe_code) privilege helper scoped exclusively to validated root sysfs mutations." }
+    ],
     deltas: [
-      { label: "Daemon Memory (Python → Pure Rust)", before: "314 MiB", after: "5.55 MiB", beforePct: 100, afterPct: 4, note: "−98.2% RSS · 0 dGPU FDs" },
-      { label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)", before: "967.1 MiB", after: "93.4 MiB", beforePct: 100, afterPct: 10, note: "−90.3% peak RSS" }
+      {
+        label: "Daemon Memory (Python → Pure Rust)",
+        before: "314 MiB",
+        after: "5.55 MiB",
+        beforePct: 100,
+        afterPct: 4,
+        beforeNum: 314,
+        afterNum: 5.55,
+        decimals: 2,
+        unit: " MiB",
+        note: "−98.2% RSS · 0 dGPU FDs",
+        beforeExplain: "The earlier Python + PyGObject UI kept 314 MiB resident in RAM and risked poking NVIDIA nodes while idle.",
+        afterExplain: "Pure-Rust asusiusd idles at 5.55 MiB VmRSS (3.19 MiB PSS) with 0 /dev/nvidia* file descriptors, leaving the dGPU asleep in D3cold."
+      },
+      {
+        label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)",
+        before: "967.1 MiB",
+        after: "93.4 MiB",
+        beforePct: 100,
+        afterPct: 10,
+        beforeNum: 967.1,
+        afterNum: 93.4,
+        decimals: 1,
+        unit: " MiB",
+        note: "−90.3% peak RSS",
+        beforeExplain: "Parallel jwalk + rayon workers cloned directory paths across arenas, spiking to 967.1 MiB VmHWM on 2.56M inodes.",
+        afterExplain: "A single-thread iterative DFS scanner with a contiguous name arena and flat CSR pool cut peak RAM by 90.3%."
+      }
     ],
     summary:
       "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates parity, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 321 KiB forbid(unsafe_code) helper, deterministic EGO bundler, and approval-gated MCP server.",
@@ -83,11 +117,45 @@ export const FLAGSHIP_PROJECTS = [
     fieldNoteUrl: "writing/rtw89-coex/",
     fieldNoteTitle: "35/35 Firmware Refusals in Realtek rtw89",
     fieldNoteReadTime: "4 min read",
-    tryCmd: "git clone https://github.com/hamza-gouda1/rtl8852ce-bt-coex.git",
-    pipeline: ["A2DP Stream", "rtw89 Driver", "v7 11 B H2C TLV", "Firmware TDMA", "100% Delivery"],
+    tryLabel: "Clone Official Kernel Patch Repo",
+    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/rtl8852ce-bt-coex.git",
+    tryNote: "Includes pre-7.3 DKMS patches, bt-afh-guard, and checkpatch-clean [PATCH RFC rtw-next] for v7.3+.",
+    pipeline: [
+      { label: "A2DP Stream", detail: "PipeWire/BlueZ transmits stereo Bluetooth audio frames alongside 25 Mbit/s UDP Wi-Fi load." },
+      { label: "rtw89 Driver", detail: "Linux kernel Wi-Fi driver computes coexistence policy structs and dispatches H2C commands." },
+      { label: "v7 11 B H2C TLV", detail: "Patch 0005 aligns the 3-byte TLV header so FW 0.27.125.0/129.4 accepts policies (3/3 ret 0 acks)." },
+      { label: "Firmware TDMA", detail: "Card firmware schedules time-division slots cleanly between Wi-Fi bursts and Bluetooth audio." },
+      { label: "100% Delivery", detail: "Restores 65.1 kB/s 5 GHz A2DP delivery with zero stalls > 50 ms across 15 s A/B/A windows." }
+    ],
     deltas: [
-      { label: "5 GHz Campus A2DP (25 Mbit/s Wi-Fi)", before: "0–7%", after: "100%", beforePct: 7, afterPct: 100, note: "0 stalls > 50 ms" },
-      { label: "2.4 GHz Hotspot A2DP (PS-TDMA Override)", before: "27%", after: "98–100%", beforePct: 27, afterPct: 100, note: "63.9–65.1 kB/s" }
+      {
+        label: "5 GHz Campus A2DP (25 Mbit/s Wi-Fi)",
+        before: "0–7%",
+        after: "100%",
+        beforePct: 7,
+        afterPct: 100,
+        beforeNum: 7,
+        afterNum: 100,
+        decimals: 0,
+        unit: "%",
+        note: "0 stalls > 50 ms",
+        beforeExplain: "Stock rtw89 sent legacy 14 B v3 headers; firmware refused 35/35 SET_CX_POLICY commands with ret 3, collapsing audio to 0–7%.",
+        afterExplain: "Aligning the 11 B v7 TLV header got 3/3 firmware acks and restored 100% glitch-free A2DP (0 stalls > 50 ms)."
+      },
+      {
+        label: "2.4 GHz Hotspot A2DP (PS-TDMA Override)",
+        before: "27%",
+        after: "98–100%",
+        beforePct: 27,
+        afterPct: 100,
+        beforeNum: 27,
+        afterNum: 99,
+        decimals: 0,
+        unit: "%",
+        note: "63.9–65.1 kB/s",
+        beforeExplain: "Without PS-TDMA scheduling under heavy 2.4 GHz traffic, Bluetooth headphones dropped 73% of audio frames.",
+        afterExplain: "Null-frame PS-TDMA scheduling restored 98–100% delivery (63.9–65.1 kB/s) while keeping 3.1–3.3 MB/s Wi-Fi throughput."
+      }
     ],
     summary:
       "Traced Realtek RTL8852CE Bluetooth A2DP dropouts under 25 Mbit/s Wi-Fi load on FX608JHR to 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header mismatch). Patched kernel builds lifted 5 GHz campus delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with PS-TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest remains pending.",
@@ -131,11 +199,45 @@ export const FLAGSHIP_PROJECTS = [
     fieldNoteUrl: "writing/gaze-turbo-v4l2/",
     fieldNoteTitle: "Cutting Linux IR Face Unlock from 537 ms to 324 ms",
     fieldNoteReadTime: "5 min read",
-    tryCmd: "gaze doctor --verbose",
-    pipeline: ["3277:0096 IR Cam", "V4L2 mmap GREY", "Strobe Gate", "Shared ONNX Pool", "324 ms Unlock"],
+    tryLabel: "Install Overlay from GitHub (v0.7.0 base)",
+    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/gaze-turbo.git && cd gaze-turbo && sudo ./scripts/install-local.sh",
+    tryNote: "Installs systemd drop-in, uvcvideo wake udev rule, and includes 1-command rollback-stock.sh.",
+    pipeline: [
+      { label: "3277:0096 IR Cam", detail: "Active-strobe monochrome IR camera runs 640×360 GREY @ 15.0 fps (~296 ms physical UVC boot floor)." },
+      { label: "V4L2 mmap GREY", detail: "Reads monochrome IR frames straight from kernel mmap buffers without BGR-to-RGB pixel copies." },
+      { label: "Strobe Gate", detail: "Confirms active emitter modulation (strobe_delta=70) and skips steady-dim frames with zero allocation." },
+      { label: "Shared ONNX Pool", detail: "Lazily loads only needed models onto a shared 4-thread ORT pool with reused scratch tensors." },
+      { label: "324 ms Unlock", detail: "Returns PAM auth in 324.0 ms median (10/10 pass) inside a 74.0 MB cgroup and 269.7 MiB VSZ." }
+    ],
     deltas: [
-      { label: "Unlock p50 Latency (v0.6.1 Stock → v0.7.0 1-frame)", before: "537.3 ms", after: "324.0 ms", beforePct: 100, afterPct: 60, note: "10/10 pass · ~296 ms cam floor" },
-      { label: "Daemon Virtual Memory (VSZ)", before: "839.4 MiB", after: "269.7 MiB", beforePct: 100, afterPct: 32, note: "74.0 MB cgroup · 0 B swap" }
+      {
+        label: "Unlock p50 Latency (v0.6.1 Stock → v0.7.0 1-frame)",
+        before: "537.3 ms",
+        after: "324.0 ms",
+        beforePct: 100,
+        afterPct: 60,
+        beforeNum: 537.3,
+        afterNum: 324.0,
+        decimals: 1,
+        unit: " ms",
+        note: "10/10 pass · ~296 ms cam floor",
+        beforeExplain: "Cold ONNX session creation, redundant BGR conversions, and serialized D-Bus checks stalled sudo/login prompts for > 0.5 s.",
+        afterExplain: "Direct V4L2 GREY mmap, warm shared ONNX pools, and active-IR strobe cut median unlock to 324.0 ms (near the ~296 ms camera floor)."
+      },
+      {
+        label: "Daemon Virtual Memory (VSZ)",
+        before: "839.4 MiB",
+        after: "269.7 MiB",
+        beforePct: 100,
+        afterPct: 32,
+        beforeNum: 839.4,
+        afterNum: 269.7,
+        decimals: 1,
+        unit: " MiB",
+        note: "74.0 MB cgroup · 0 B swap",
+        beforeExplain: "Eagerly loading unused RGB/MiniFASNet sessions and unbounded glibc arenas inflated daemon virtual memory to 839.4 MiB.",
+        afterExplain: "Lazy session loading plus MALLOC_ARENA_MAX=2 cut daemon VSZ by 68% with 74.0 MB cgroup memory and 0 B swap."
+      }
     ],
     summary:
       "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Live FX608JHR v0.7.0 single-frame benchmark (N=10): 10/10 pass, p50 324.0 ms (323–1618 ms), 74.0 MB cgroup (74.1 MB peak), 269.7 MiB VSZ, 0 B swap. Historical v0.6.1 default PAM (N=3): 537.3 ms → 415.5 ms at 263.3 MiB VSZ.",
@@ -177,8 +279,16 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
     captionStat: "2.21 MiB stripped · 0 unsafe · 8 providers + custom HTTPS · 97 Rust tests",
     fieldNoteUrl: null,
+    tryLabel: "Install Official Crate (crates.io)",
     tryCmd: "cargo install espial",
-    pipeline: ["8 Providers / Keyring", "espial Core (53 crates)", "Snapshot Store", "Read-Only MCP", "GNOME Shell"],
+    tryNote: "Stripped 2.21 MiB binary (0 unsafe). Or download the v0.4.0 tarball + GNOME Shell extension from GitHub Releases.",
+    pipeline: [
+      { label: "8 Providers / Keyring", detail: "Table-driven HTTPS adapters read Codex, Claude, Antigravity, Z.ai, OpenRouter, DeepSeek, Kimi, and custom endpoints." },
+      { label: "espial Core (53 crates)", detail: "Zero-unsafe Rust core with strict finite-number checks, 1 MiB response cap, and secret redaction." },
+      { label: "Snapshot Store", detail: "Persists normalized quota and monetary balance snapshots locally for trend and alert evaluation." },
+      { label: "Read-Only MCP", detail: "Exposes rate-limited read-only stdio MCP tools verified on Glama and mcpservers.org." },
+      { label: "GNOME Shell", detail: "Zero-polling desktop indicator reacts to D-Bus/snapshot updates instead of timer loops." }
+    ],
     deltas: [],
     summary:
       "Multi-account AI subscription & balance monitor in Rust (2.21 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, and a declarative custom HTTPS provider, plus a systemd daemon, zero-polling GNOME Shell extension, and read-only stdio MCP server.",
@@ -221,8 +331,16 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
     captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 844 KiB Rust Studio · 399/399 WCAG pairs",
     fieldNoteUrl: null,
-    tryCmd: "git clone https://github.com/hamza-gouda1/bordeaux-gnome.git",
-    pipeline: ["OKLCH Tokens", "Python Generator", "GNOME / GTK3·4 / GDM", "GLSL Direct Stage", "844 KiB Studio"],
+    tryLabel: "Install Latest from GitHub",
+    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/bordeaux-gnome.git && cd bordeaux-gnome && ./install.sh",
+    tryNote: "Supports --dry-run, --build-studio, --flatpak, and reversible ./uninstall.sh.",
+    pipeline: [
+      { label: "OKLCH Tokens", detail: "Single declarative palette file drives dark (Bordeaux/Oxblood) and light (Merlot Day) themes." },
+      { label: "Python Generator", detail: "Compiles tokens and runs 399/399 automated WCAG 2.1 contrast assertions across every surface pair." },
+      { label: "GNOME / GTK3·4 / GDM", detail: "Applies atomic reversible styling across Shell, GTK3/4, GRUB, Plymouth, and GDM targets." },
+      { label: "GLSL Direct Stage", detail: "Zero-FBO Clutter/Cogl shaders eliminate offscreen buffer churn and settle to 0 fps when idle." },
+      { label: "844 KiB Studio", detail: "Compact native Rust GTK4 companion configures variants and live options without a background daemon." }
+    ],
     deltas: [],
     summary:
       "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO & DateMenu QA) with an 844 KiB Rust GTK4 Studio, 399/399 WCAG 2.1 contrast verification, and 31/31 repo checks.",
@@ -263,8 +381,16 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "GNOME 46 Top-Bar Player · GLSL + PipeWire",
     captionStat: "0 fps paused · 0.19% i915 render at 165 Hz · 3.11 MiB Rust PipeWire helper · Arabic RTL Pango",
     fieldNoteUrl: null,
-    tryCmd: "git clone https://github.com/hamza-gouda1/hippocrene.git",
-    pipeline: ["MPRIS / Spotify PKCE", "3.11 MiB PipeWire FFT", "LRCLIB + Pango RTL", "Direct-Stage GLSL", "0 fps Paused"],
+    tryLabel: "Install Latest from GitHub (User-Only)",
+    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/hippocrene.git && cd hippocrene && ./install.sh",
+    tryNote: "Installs cleanly to ~/.local/share/gnome-shell/extensions (never run with sudo); builds the 3.11 MiB Rust PipeWire helper.",
+    pipeline: [
+      { label: "MPRIS / Spotify PKCE", detail: "Syncs playback state from system MPRIS players and Spotify PKCE queue controls over D-Bus/HTTPS." },
+      { label: "3.11 MiB PipeWire FFT", detail: "Dedicated stripped Rust audio helper streams frequency levels with immediate pipe cleanup on stop." },
+      { label: "LRCLIB + Pango RTL", detail: "Fetches time-synced lyrics and shapes Arabic RTL + English LTR lines natively with Pango." },
+      { label: "Direct-Stage GLSL", detail: "Drives damped springs analytically without feedback buffers for smooth 165 Hz top-bar visuals." },
+      { label: "0 fps Paused", detail: "Drops shader state to 0 fps paused (0.19% Intel i915 render occupancy, 1.30% whole-Shell CPU)." }
+    ],
     deltas: [],
     summary:
       "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.",
@@ -306,7 +432,13 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "Commercial Web · Arabic RTL B2B Wholesale",
     captionStat: "Node 22 · Express 5 · SQLite schema v4 · 91 integration + 2 E2E tests",
     fieldNoteUrl: null,
-    pipeline: ["Arabic RTL UI", "Express 5 + CSRF", "SQLite v4 WAL", "06:00 Backups", "3× WhatsApp"],
+    pipeline: [
+      { label: "Arabic RTL UI", detail: "Bi-directional wholesale ordering catalog and admin CRUD dashboard tailored for Arabic buyers." },
+      { label: "Express 5 + CSRF", detail: "Signed HttpOnly cookie authentication paired with CSRF protection and magic-byte upload validation." },
+      { label: "SQLite v4 WAL", detail: "Single-process write-ahead-logged SQLite schema keeps hosting lean and writes crash-safe." },
+      { label: "06:00 Backups", detail: "Automated daily 06:00 WAL snapshots preserve order and catalog history without manual intervention." },
+      { label: "3× WhatsApp", detail: "Routes finalized wholesale carts directly across three dedicated sales WhatsApp channels." }
+    ],
     deltas: [],
     summary:
       "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite integration tests, and 2 Playwright Chromium E2E tests.",
@@ -338,7 +470,13 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "Commercial Web · Multi-Department Workflow SaaS",
     captionStat: "Next.js 16 · Prisma · PostgreSQL · 25 staff · 300 tests",
     fieldNoteUrl: null,
-    pipeline: ["Next.js 16 + React 19", "Prisma ORM", "PostgreSQL", "Draft Engine", "Gmail Outbox"],
+    pipeline: [
+      { label: "Next.js 16 + React 19", detail: "App Router interface serving 25 teachers and leadership staff across 6 academic departments." },
+      { label: "Prisma ORM", detail: "Type-safe queries enforce relational integrity across deadlines, stages, and reminder logs." },
+      { label: "PostgreSQL", detail: "Production database storing checkpoint schedules, department ownership, and status transitions." },
+      { label: "Draft Engine", detail: "Generates tailored deadline reminders matched to stage leadership tone and pending items." },
+      { label: "Gmail Outbox", detail: "Hands off drafted follow-ups into Gmail outbox workflows, backed by 300 automated tests." }
+    ],
     deltas: [],
     summary:
       "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging tailored to stage leadership, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
@@ -370,7 +508,13 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "Private Research · Essay Evaluation & LoRA",
     captionStat: "Python workspace · Qwen3-4B SFT/KTO LoRA · 225-essay benchmark · Rubric hash provenance",
     fieldNoteUrl: null,
-    pipeline: ["Versioned Rubrics", "Hash Provenance", "Qwen3-4B SFT/KTO", "225-Essay Eval", "Agreement Audit"],
+    pipeline: [
+      { label: "Versioned Rubrics", detail: "Immutable rubric schemas define multi-trait essay scoring criteria across runs." },
+      { label: "Hash Provenance", detail: "Logs rubric, prompt, and model checkpoint hashes on every run to prevent silent config drift." },
+      { label: "Qwen3-4B SFT/KTO", detail: "Pairs supervised fine-tuning with KTO alignment LoRA adapters in Python/PyTorch." },
+      { label: "225-Essay Eval", detail: "Compares checkpoints against a pre-registered 225-essay evaluation protocol." },
+      { label: "Agreement Audit", detail: "Measures offline scorer agreement and variance before promoting any scoring configuration." }
+    ],
     deltas: [],
     summary:
       "Multi-rubric essay scoring research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated on a pre-registered 225-essay benchmark.",
@@ -409,7 +553,13 @@ export const FLAGSHIP_PROJECTS = [
     eyebrow: "Private Research · Arabic Legal Retrieval",
     captionStat: "Egyptian Legislation · Neo4j Graph · Hybrid Vector/BM25 · Indexed Citation Check",
     fieldNoteUrl: null,
-    pipeline: ["Arabic Statutes", "Neo4j Graph", "Vector + BM25", "Cross-Encoder", "Article-ID Gate"],
+    pipeline: [
+      { label: "Arabic Statutes", detail: "Ingests structured Egyptian statutory text with amendment lineage and article boundaries." },
+      { label: "Neo4j Graph", detail: "Encodes statutory hierarchy, cross-references, and historical amendment edges." },
+      { label: "Vector + BM25", detail: "Combines dense semantic embeddings with exact Arabic BM25 lexical matching." },
+      { label: "Cross-Encoder", detail: "Reranks hybrid candidates to promote exact controlling provisions to the top context." },
+      { label: "Article-ID Gate", detail: "Deterministically checks that every cited article ID resolves inside the indexed Neo4j corpus." }
+    ],
     deltas: [],
     summary:
       "Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed article IDs.",

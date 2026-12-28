@@ -60,9 +60,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="pill-btn" id="cmd-trigger" popovertarget="cmd-palette" aria-label="Open command menu">
-          <span>Search</span>
-          <span class="kbd" id="cmd-kbd">Ctrl+K</span>
+        <button type="button" class="pill-btn cmd-trigger" id="cmd-trigger" popovertarget="cmd-palette" aria-label="Open command search (Ctrl+K)">
+          <svg class="cmd-search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <span class="cmd-trigger-text">Search systems, notes…</span>
+          <kbd class="cmd-keycap" id="cmd-kbd">Ctrl K</kbd>
         </button>
         <button type="button" class="pill-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
           <svg class="theme-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
@@ -117,22 +121,26 @@
           </div>
 
           <div class="hero-metrics" aria-label="Track record summary">
-            <div class="hero-metric">
+            <button type="button" class="hero-metric" data-metric-action="upstream-merged">
               <span class="hero-metric-val mono">11 Merged PRs</span>
               <span class="hero-metric-lbl">gaze · dreamshift · gtk-rs · Dock</span>
-            </div>
-            <div class="hero-metric">
+              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="hero-metric" data-metric-action="upstream-open">
               <span class="hero-metric-val mono">10 Open PRs</span>
               <span class="hero-metric-lbl">valkey · turso · candle · edgejs</span>
-            </div>
-            <div class="hero-metric">
+              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="hero-metric" data-metric-action="inspect-asusius">
               <span class="hero-metric-val mono">3,819 QA Checks</span>
               <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.7)</span>
-            </div>
-            <div class="hero-metric">
+              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="hero-metric" data-metric-action="filter-commercial">
               <span class="hero-metric-val mono">391 Web Tests</span>
               <span class="hero-metric-lbl">2 shipped commercial platforms</span>
-            </div>
+              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+            </button>
           </div>
         </div>
 
@@ -167,7 +175,7 @@
             <div class="telemetry-nums mono">
               <span class="telemetry-before">314 MiB</span>
               <span class="telemetry-arrow">→</span>
-              <span>5.55 MiB</span>
+              <span class="telemetry-after" data-count-from="314" data-count-to="5.55" data-count-decimals="2" data-count-suffix=" MiB">5.55 MiB</span>
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
             <div class="telemetry-foot mono">
@@ -196,7 +204,7 @@
             <div class="telemetry-nums mono">
               <span class="telemetry-before">0–7%</span>
               <span class="telemetry-arrow">→</span>
-              <span>100%</span>
+              <span class="telemetry-after" data-count-from="7" data-count-to="100" data-count-decimals="0" data-count-suffix="%">100%</span>
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
             <div class="telemetry-foot mono">
@@ -225,7 +233,7 @@
             <div class="telemetry-nums mono">
               <span class="telemetry-before">537.3 ms</span>
               <span class="telemetry-arrow">→</span>
-              <span>324.0 ms</span>
+              <span class="telemetry-after" data-count-from="537.3" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
             <div class="telemetry-foot mono">
@@ -631,8 +639,14 @@
           </div>
         </div>
 
+        <div class="filter-bar upstream-filter-bar" role="group" aria-label="Filter upstream contributions">
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="all" aria-pressed="true">All (22)</button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="merged" aria-pressed="false">Merged (11)</button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="open" aria-pressed="false">Open PRs (10)</button>
+        </div>
+
         <ul class="ledger-list">
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="merged">
             <div>
               <strong>GunduLabs/gaze</strong> —
               <a href="https://github.com/GunduLabs/gaze/pull/1099" target="_blank" rel="noopener" class="text-link mono">#1099</a> ·
@@ -646,7 +660,7 @@
             </div>
             <span class="badge mono">7 Merged Upstream</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="merged">
             <div>
               <strong>dreamshiftdev/dreamshift</strong> —
               <a href="https://github.com/dreamshiftdev/dreamshift/pull/8238" target="_blank" rel="noopener" class="text-link mono">#8238</a>
@@ -654,7 +668,7 @@
             </div>
             <span class="badge mono">Merged Upstream</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="merged">
             <div>
               <strong>gtk-rs/gtk4-rs</strong> —
               <a href="https://github.com/gtk-rs/gtk4-rs/pull/2413" target="_blank" rel="noopener" class="text-link mono">#2413</a>
@@ -662,7 +676,7 @@
             </div>
             <span class="badge mono">Merged Upstream</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="merged">
             <div>
               <strong>gtk-rs/gtk-rs-core</strong> —
               <a href="https://github.com/gtk-rs/gtk-rs-core/pull/2135" target="_blank" rel="noopener" class="text-link mono">#2135</a>
@@ -670,7 +684,7 @@
             </div>
             <span class="badge mono">Merged Upstream</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="merged">
             <div>
               <strong>ubuntu/dash-to-dock</strong> —
               <a href="https://github.com/ubuntu/dash-to-dock/pull/2817" target="_blank" rel="noopener" class="text-link mono">#2817</a>
@@ -678,7 +692,7 @@
             </div>
             <span class="badge mono">Merged Upstream</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="open">
             <div>
               <strong>Databases, AI Inference &amp; Networking:</strong>
               <a href="https://github.com/valkey-io/valkey/pull/6117" target="_blank" rel="noopener" class="text-link mono">valkey#6117</a> ·
@@ -692,7 +706,7 @@
             </div>
             <span class="badge mono">7 Open PRs</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="open">
             <div>
               <strong>Rust Systems &amp; GNOME:</strong>
               <a href="https://github.com/wasmerio/edgejs/pull/201" target="_blank" rel="noopener" class="text-link mono">edgejs#201</a> ·
@@ -702,7 +716,7 @@
             </div>
             <span class="badge mono">3 Open PRs</span>
           </li>
-          <li class="ledger-row">
+          <li class="ledger-row" data-upstream-cat="listing">
             <div>
               <strong>fosslife/awesome-ricing</strong> —
               <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link mono">#97</a>
@@ -813,9 +827,23 @@
   </dialog>
 
   <div id="cmd-palette" popover="auto" aria-label="Quick navigation command menu">
-    <label for="cmd-input" class="visually-hidden">Search projects or actions</label>
-    <input id="cmd-input" class="cmd-input" type="search" placeholder="Jump to a project, postmortem, toggle theme, open CV…" autocomplete="off">
+    <div class="cmd-header">
+      <svg class="cmd-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+      </svg>
+      <label for="cmd-input" class="visually-hidden">Search projects, field notes, or actions</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Search systems, field notes, PRs, or commands…" autocomplete="off">
+      <span id="cmd-count" class="cmd-count mono" aria-live="polite"></span>
+      <button type="button" id="cmd-close" class="cmd-esc-btn mono" aria-label="Close search">Esc</button>
+    </div>
     <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Matching commands"></div>
+    <div class="cmd-footer mono" aria-hidden="true">
+      <span><kbd class="cmd-keycap">↑↓</kbd> Navigate</span>
+      <span><kbd class="cmd-keycap">↵</kbd> Open</span>
+      <span><kbd class="cmd-keycap">/</kbd> Quick search</span>
+      <span class="cmd-footer-brand">Atelier Index</span>
+    </div>
   </div>
 </body>
 </html>

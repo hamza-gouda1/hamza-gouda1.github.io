@@ -6,94 +6,64 @@ import {
   UPSTREAM_CONTRIBUTIONS,
   ENGAGEMENTS
 } from "./data/portfolio.js";
-
-const FAVICON_DARK = "assets/favicon.svg";
-const FAVICON_LIGHT = "assets/favicon-light.svg";
+import {
+  initThemeToggle,
+  toggleThemeWithTransition,
+  initSwipeNavigation
+} from "./ui-core.js";
 
 let lastInspectedSlug = null;
-
-function getSchemeMeta() {
-  return document.querySelector('meta[name="color-scheme"]');
-}
-
-function getEffectiveTheme() {
-  const meta = getSchemeMeta();
-  if (meta?.content === "light" || meta?.content === "dark") {
-    return meta.content;
-  }
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
-function syncFavicon(scheme) {
-  const icon = document.getElementById("site-favicon");
-  if (icon) {
-    icon.href = scheme === "light" ? FAVICON_LIGHT : FAVICON_DARK;
-  }
-}
-
-function setTheme(next) {
-  const meta = getSchemeMeta();
-  if (meta) {
-    meta.content = next;
-  }
-  try {
-    localStorage.setItem("color-scheme", next);
-  } catch {
-    // Ignore storage denial in restricted privacy contexts
-  }
-  syncFavicon(next);
-}
-
-function toggleThemeWithTransition(originEl, clickEvent) {
-  const next = getEffectiveTheme() === "dark" ? "light" : "dark";
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (typeof document.startViewTransition !== "function" || reduced) {
-    setTheme(next);
-    return;
-  }
-
-  let x = window.innerWidth - 64;
-  let y = 32;
-  if (clickEvent && clickEvent.clientX > 0 && clickEvent.clientY > 0) {
-    x = clickEvent.clientX;
-    y = clickEvent.clientY;
-  } else if (originEl) {
-    const rect = originEl.getBoundingClientRect();
-    x = rect.left + rect.width / 2;
-    y = rect.top + rect.height / 2;
-  }
-
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  document.documentElement.classList.add("is-theme-switching");
-  const vt = document.startViewTransition(() => setTheme(next));
-  vt.ready
-    .then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
-        },
-        {
-          duration: 540,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          pseudoElement: "::view-transition-new(root)"
-        }
-      );
-    })
-    .catch(() => {});
-  vt.finished.finally(() => {
-    document.documentElement.classList.remove("is-theme-switching");
-  });
-}
+let dialogCleanupFns = [];
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function runDialogCleanups() {
+  for (const fn of dialogCleanupFns) {
+    try {
+      fn();
+    } catch {
+      // Ignore cleanup errors on detached nodes
+    }
+  }
+  dialogCleanupFns = [];
+}
+
+function animateNumber(node, from, to, decimals, unit, duration, registerCancel) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const format = (val) => `${val.toFixed(decimals)}${unit}`;
+  if (reduced || !Number.isFinite(from) || !Number.isFinite(to) || from === to) {
+    node.textContent = format(to);
+    return;
+  }
+
+  let rafId = 0;
+  let cancelled = false;
+  const start = performance.now();
+
+  const cancel = () => {
+    cancelled = true;
+    if (rafId) cancelAnimationFrame(rafId);
+  };
+  if (registerCancel) registerCancel(cancel);
+
+  const step = (now) => {
+    if (cancelled) return;
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const value = from + (to - from) * eased;
+    node.textContent = format(t >= 1 ? to : value);
+    if (t < 1) {
+      rafId = requestAnimationFrame(step);
+    }
+  };
+
+  node.textContent = format(from);
+  rafId = requestAnimationFrame(step);
 }
 
 function resetFilterIfHidden(targetEl) {
@@ -108,7 +78,7 @@ function resetFilterIfHidden(targetEl) {
 
 function setInspectedCard(slug) {
   lastInspectedSlug = slug;
-  for (const card of document.querySelectorAll("#work-grid .work-card[data-slug], #work-grid .work-card")) {
+  for (const card of document.querySelectorAll("#work-grid .work-card")) {
     const isMatch = Boolean(slug) && card.id === slug;
     const cue = card.querySelector(".card-cue");
     if (isMatch) {
@@ -125,6 +95,221 @@ function setInspectedCard(slug) {
   }
 }
 
+function buildInteractiveDeltaCard(d) {
+  const box = el("div", "delta-card");
+  box.dataset.mode = "after";
+
+  const head = el("div", "delta-head");
+  head.appendChild(el("span", "delta-label", d.label));
+  head.appendChild(el("span", "delta-note mono", d.note));
+  box.appendChild(head);
+
+  const stageTop = el("div", "delta-stage-top");
+  const liveWrap = el("div", "delta-live-wrap");
+  const liveNum = el("span", "delta-live-num mono", d.after);
+  const modeTag = el("span", "delta-mode-tag mono", "After");
+  liveWrap.appendChild(liveNum);
+  liveWrap.appendChild(modeTag);
+
+  const controls = el("div", "delta-controls");
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", `Compare before and after for ${d.label}`);
+
+  const beforeBtn = el("button", "delta-mode-btn mono", "Before");
+  beforeBtn.type = "button";
+  beforeBtn.dataset.modeBtn = "before";
+  beforeBtn.setAttribute("aria-pressed", "false");
+
+  const afterBtn = el("button", "delta-mode-btn mono", "After");
+  afterBtn.type = "button";
+  afterBtn.dataset.modeBtn = "after";
+  afterBtn.setAttribute("aria-pressed", "true");
+
+  const replayBtn = el("button", "delta-replay-btn mono", "Replay ↻");
+  replayBtn.type = "button";
+  replayBtn.setAttribute("aria-label", `Replay animation for ${d.label}`);
+
+  controls.appendChild(beforeBtn);
+  controls.appendChild(afterBtn);
+  controls.appendChild(replayBtn);
+
+  stageTop.appendChild(liveWrap);
+  stageTop.appendChild(controls);
+  box.appendChild(stageTop);
+
+  const track = el("div", "delta-stage-track");
+  const fill = el("div", "delta-stage-fill");
+  const afterScale = Math.max(0.04, d.afterPct / 100);
+  const beforeScale = Math.max(0.04, d.beforePct / 100);
+  fill.style.setProperty("--scale", afterScale.toFixed(3));
+  track.appendChild(fill);
+  box.appendChild(track);
+
+  const refLine = el("div", "delta-ref-line mono");
+  refLine.appendChild(el("span", "", `Before: ${d.before}`));
+  refLine.appendChild(el("span", "", `After: ${d.after}`));
+  box.appendChild(refLine);
+
+  const explain = el("p", "delta-explain", d.afterExplain || d.note || "");
+  box.appendChild(explain);
+
+  let currentMode = "after";
+  let cancelAnim = null;
+  let replayTimer = 0;
+
+  const stopPending = () => {
+    if (cancelAnim) {
+      cancelAnim();
+      cancelAnim = null;
+    }
+    if (replayTimer) {
+      clearTimeout(replayTimer);
+      replayTimer = 0;
+    }
+  };
+  dialogCleanupFns.push(stopPending);
+
+  const applyMode = (mode, animateFromOther = true) => {
+    stopPending();
+    const prevMode = currentMode;
+    currentMode = mode;
+    box.dataset.mode = mode;
+
+    beforeBtn.setAttribute("aria-pressed", mode === "before" ? "true" : "false");
+    afterBtn.setAttribute("aria-pressed", mode === "after" ? "true" : "false");
+    modeTag.textContent = mode === "before" ? "Before" : "After";
+    fill.style.setProperty("--scale", (mode === "before" ? beforeScale : afterScale).toFixed(3));
+    explain.textContent = mode === "before" ? (d.beforeExplain || d.note || "") : (d.afterExplain || d.note || "");
+
+    const hasNumeric = Number.isFinite(d.beforeNum) && Number.isFinite(d.afterNum);
+    if (hasNumeric && animateFromOther) {
+      const fromVal = prevMode === "before" ? d.beforeNum : d.afterNum;
+      const toVal = mode === "before" ? d.beforeNum : d.afterNum;
+      animateNumber(liveNum, fromVal, toVal, d.decimals ?? 0, d.unit || "", 460, (c) => {
+        cancelAnim = c;
+      });
+    } else {
+      liveNum.textContent = mode === "before" ? d.before : d.after;
+    }
+  };
+
+  const triggerReplay = (delayBeforeAfter = 140) => {
+    applyMode("before", false);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      applyMode("after", false);
+      return;
+    }
+    replayTimer = setTimeout(() => {
+      replayTimer = 0;
+      applyMode("after", true);
+    }, delayBeforeAfter);
+  };
+
+  beforeBtn.addEventListener("click", () => applyMode("before", true));
+  afterBtn.addEventListener("click", () => applyMode("after", true));
+  replayBtn.addEventListener("click", () => triggerReplay(180));
+
+  return { node: box, triggerReplay };
+}
+
+function buildInteractivePipeline(steps) {
+  const frag = document.createDocumentFragment();
+  const normalized = steps.map((s) =>
+    typeof s === "string" ? { label: s, detail: "" } : s
+  );
+
+  const headRow = el("div", "pipeline-head-row");
+  headRow.appendChild(el("h2", "drawer-h2", "System Pipeline"));
+
+  const playBtn = el("button", "pipeline-play-btn mono", "Trace flow ▶");
+  playBtn.type = "button";
+  playBtn.setAttribute("aria-pressed", "false");
+  headRow.appendChild(playBtn);
+  frag.appendChild(headRow);
+
+  const pipe = el("div", "pipeline-row mono");
+  pipe.setAttribute("role", "group");
+  pipe.setAttribute("aria-label", "Interactive system pipeline stages");
+
+  const buttons = [];
+  normalized.forEach((step, idx) => {
+    const chip = el("button", "pipeline-chip", step.label);
+    chip.type = "button";
+    chip.style.setProperty("--i", String(idx));
+    chip.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+    pipe.appendChild(chip);
+    buttons.push(chip);
+    if (idx < normalized.length - 1) {
+      pipe.appendChild(el("span", "pipeline-arrow", "→"));
+    }
+  });
+  frag.appendChild(pipe);
+
+  const inspector = el("div", "pipeline-inspector");
+  inspector.setAttribute("aria-live", "polite");
+  const kicker = el("span", "pipeline-inspector-kicker mono");
+  const detailText = el("p", "pipeline-inspector-text");
+  inspector.appendChild(kicker);
+  inspector.appendChild(detailText);
+  frag.appendChild(inspector);
+
+  let traceTimer = 0;
+  let activeIdx = 0;
+
+  const stopTrace = () => {
+    if (traceTimer) {
+      clearInterval(traceTimer);
+      traceTimer = 0;
+    }
+    playBtn.setAttribute("aria-pressed", "false");
+    playBtn.textContent = "Trace flow ▶";
+  };
+  dialogCleanupFns.push(stopTrace);
+
+  const selectStage = (idx, animate = true) => {
+    activeIdx = idx;
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
+    const item = normalized[idx];
+    kicker.textContent = `Stage ${idx + 1} / ${normalized.length} · ${item.label}`;
+    detailText.textContent = item.detail || "Click any pipeline stage to inspect its role.";
+    if (animate) {
+      inspector.classList.remove("is-updating");
+      void inspector.offsetWidth;
+      inspector.classList.add("is-updating");
+    }
+  };
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      stopTrace();
+      selectStage(idx, true);
+    });
+  });
+
+  playBtn.addEventListener("click", () => {
+    if (traceTimer) {
+      stopTrace();
+      return;
+    }
+    playBtn.setAttribute("aria-pressed", "true");
+    playBtn.textContent = "Stop ■";
+    let step = activeIdx >= normalized.length - 1 ? 0 : activeIdx;
+    selectStage(step, true);
+    traceTimer = setInterval(() => {
+      step += 1;
+      if (step >= normalized.length) {
+        stopTrace();
+        return;
+      }
+      selectStage(step, true);
+    }, 1350);
+  });
+
+  selectStage(0, false);
+  return frag;
+}
+
 function openProjectDialog(slug) {
   const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
   const dialog = document.getElementById("detail-dialog");
@@ -133,6 +318,7 @@ function openProjectDialog(slug) {
   const body = document.getElementById("dialog-body");
   if (!proj || !dialog || !title || !eyebrow || !body) return;
 
+  runDialogCleanups();
   setInspectedCard(slug);
 
   eyebrow.textContent = `${proj.eyebrow} · ${proj.version}`;
@@ -153,51 +339,20 @@ function openProjectDialog(slug) {
 
   frag.appendChild(el("p", "drawer-summary", proj.summary));
 
+  const deltaReplays = [];
   if (Array.isArray(proj.deltas) && proj.deltas.length) {
     frag.appendChild(el("h2", "drawer-h2", "Measured Before → After"));
     const deltaWrap = el("div", "drawer-deltas");
     for (const d of proj.deltas) {
-      const box = el("div", "delta-card");
-      const top = el("div", "delta-head");
-      top.appendChild(el("span", "delta-label", d.label));
-      top.appendChild(el("span", "delta-note mono", d.note));
-      box.appendChild(top);
-
-      const beforeRow = el("div", "delta-row");
-      beforeRow.appendChild(el("span", "delta-tag mono", "Before"));
-      const bTrack = el("div", "delta-track");
-      const bFill = el("div", "delta-fill delta-fill--before");
-      bFill.style.setProperty("--pct", `${Math.max(4, d.beforePct)}%`);
-      bTrack.appendChild(bFill);
-      beforeRow.appendChild(bTrack);
-      beforeRow.appendChild(el("span", "delta-val mono", d.before));
-      box.appendChild(beforeRow);
-
-      const afterRow = el("div", "delta-row");
-      afterRow.appendChild(el("span", "delta-tag mono", "After"));
-      const aTrack = el("div", "delta-track");
-      const aFill = el("div", "delta-fill delta-fill--after");
-      aFill.style.setProperty("--pct", `${Math.max(4, d.afterPct)}%`);
-      aTrack.appendChild(aFill);
-      afterRow.appendChild(aTrack);
-      afterRow.appendChild(el("span", "delta-val delta-val--after mono", d.after));
-      box.appendChild(afterRow);
-
-      deltaWrap.appendChild(box);
+      const built = buildInteractiveDeltaCard(d);
+      deltaWrap.appendChild(built.node);
+      deltaReplays.push(built.triggerReplay);
     }
     frag.appendChild(deltaWrap);
   }
 
   if (Array.isArray(proj.pipeline) && proj.pipeline.length) {
-    frag.appendChild(el("h2", "drawer-h2", "System Pipeline"));
-    const pipe = el("div", "pipeline-row mono");
-    proj.pipeline.forEach((step, idx) => {
-      pipe.appendChild(el("span", "pipeline-chip", step));
-      if (idx < proj.pipeline.length - 1) {
-        pipe.appendChild(el("span", "pipeline-arrow", "→"));
-      }
-    });
-    frag.appendChild(pipe);
+    frag.appendChild(buildInteractivePipeline(proj.pipeline));
   }
 
   const metricGrid = el("div", "dialog-metrics");
@@ -222,7 +377,7 @@ function openProjectDialog(slug) {
   frag.appendChild(el("p", "", proj.architecture));
 
   if (proj.tryCmd) {
-    frag.appendChild(el("h2", "drawer-h2", "Run Locally / Inspect"));
+    frag.appendChild(el("h2", "drawer-h2", proj.tryLabel || "Install / Run Locally"));
     const cmdBox = el("div", "try-cmd-box");
     const code = el("code", "mono", proj.tryCmd);
     const copyBtn = el("button", "pill-btn try-copy-btn", "Copy");
@@ -241,6 +396,9 @@ function openProjectDialog(slug) {
     cmdBox.appendChild(code);
     cmdBox.appendChild(copyBtn);
     frag.appendChild(cmdBox);
+    if (proj.tryNote) {
+      frag.appendChild(el("p", "try-cmd-note", proj.tryNote));
+    }
   }
 
   frag.appendChild(el("h2", "drawer-h2", "Stack & Links"));
@@ -262,6 +420,17 @@ function openProjectDialog(slug) {
   dialog.removeAttribute("data-closing");
   dialog.showModal();
   body.scrollTop = 0;
+
+  // Run one smooth Before -> After sweep right after the drawer enters
+  if (deltaReplays.length) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      const openSweep = setTimeout(() => {
+        deltaReplays.forEach((fn, i) => fn(160 + i * 110));
+      }, 120);
+      dialogCleanupFns.push(() => clearTimeout(openSweep));
+    }
+  }
 }
 
 function closePopover(pop) {
@@ -366,6 +535,99 @@ function initFilters() {
   }
 }
 
+function initUpstreamFilters() {
+  const buttons = Array.from(document.querySelectorAll(".upstream-filter-btn[data-upstream-filter]"));
+  const rows = Array.from(document.querySelectorAll("#upstream .ledger-row[data-upstream-cat]"));
+  if (!buttons.length || !rows.length) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const moveThumb = (activeBtn) => {
+    for (const b of buttons) {
+      const existing = b.querySelector(".upstream-filter-thumb");
+      if (existing) existing.remove();
+      b.setAttribute("aria-pressed", b === activeBtn ? "true" : "false");
+    }
+    const thumb = el("span", "upstream-filter-thumb");
+    thumb.setAttribute("aria-hidden", "true");
+    activeBtn.prepend(thumb);
+  };
+
+  const initialActive = buttons.find((b) => b.getAttribute("aria-pressed") === "true") || buttons[0];
+  if (initialActive) moveThumb(initialActive);
+
+  for (const btn of buttons) {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.upstreamFilter || "all";
+      const applyFilter = () => {
+        moveThumb(btn);
+        for (const row of rows) {
+          const cat = row.dataset.upstreamCat || "";
+          row.hidden = target !== "all" && cat !== target;
+        }
+      };
+
+      if (typeof document.startViewTransition === "function" && !reducedMotion.matches) {
+        document.documentElement.classList.add("is-filtering");
+        const vt = document.startViewTransition(applyFilter);
+        vt.finished.finally(() => {
+          document.documentElement.classList.remove("is-filtering");
+        });
+      } else {
+        applyFilter();
+      }
+    });
+  }
+}
+
+function initHeroMetrics() {
+  for (const btn of document.querySelectorAll(".hero-metric[data-metric-action]")) {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.metricAction;
+      if (action === "upstream-merged") {
+        document.querySelector('.upstream-filter-btn[data-upstream-filter="merged"]')?.click();
+        document.getElementById("upstream")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "upstream-open") {
+        document.querySelector('.upstream-filter-btn[data-upstream-filter="open"]')?.click();
+        document.getElementById("upstream")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (action === "inspect-asusius") {
+        const card = document.getElementById("asusius");
+        resetFilterIfHidden(card);
+        card?.scrollIntoView({ behavior: "smooth", block: "center" });
+        openProjectDialog("asusius");
+      } else if (action === "filter-commercial") {
+        document.querySelector('.filter-btn[data-filter="commercial"]')?.click();
+        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+}
+
+function initTelemetryCounterAnim() {
+  const strip = document.querySelector(".telemetry-strip");
+  const targets = Array.from(document.querySelectorAll(".telemetry-after[data-count-to]"));
+  if (!strip || !targets.length) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || typeof IntersectionObserver !== "function") return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      for (const node of targets) {
+        const from = Number(node.dataset.countFrom);
+        const to = Number(node.dataset.countTo);
+        const decimals = Number(node.dataset.countDecimals || 0);
+        const suffix = node.dataset.countSuffix || "";
+        animateNumber(node, from, to, decimals, suffix, 620);
+      }
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(strip);
+}
+
 function initHashReveal() {
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     link.addEventListener("click", () => {
@@ -387,6 +649,8 @@ function initDialog() {
   const dialog = document.getElementById("detail-dialog");
   const closeBtn = document.getElementById("dialog-close-btn");
   if (!dialog) return;
+
+  dialog.addEventListener("close", runDialogCleanups);
 
   for (const trigger of document.querySelectorAll(".card-trigger[data-slug]")) {
     trigger.addEventListener("click", () => {
@@ -476,23 +740,50 @@ function initTelemetryPopovers() {
   }
 }
 
+function appendHighlightedText(parent, text, query) {
+  if (!query) {
+    parent.appendChild(document.createTextNode(text));
+    return;
+  }
+  const lower = text.toLowerCase();
+  const qLower = query.toLowerCase();
+  let cursor = 0;
+  let idx = lower.indexOf(qLower, cursor);
+  while (idx !== -1) {
+    if (idx > cursor) {
+      parent.appendChild(document.createTextNode(text.slice(cursor, idx)));
+    }
+    const mark = el("mark", "cmd-hl", text.slice(idx, idx + qLower.length));
+    parent.appendChild(mark);
+    cursor = idx + qLower.length;
+    idx = lower.indexOf(qLower, cursor);
+  }
+  if (cursor < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(cursor)));
+  }
+}
+
 function initCommandPalette() {
   const pop = document.getElementById("cmd-palette");
   const input = document.getElementById("cmd-input");
   const list = document.getElementById("cmd-list");
+  const countEl = document.getElementById("cmd-count");
+  const closeBtn = document.getElementById("cmd-close");
   const trigger = document.getElementById("cmd-trigger");
   const kbd = document.getElementById("cmd-kbd");
   if (kbd) {
     const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
-    kbd.textContent = isMac ? "⌘K" : "Ctrl+K";
+    kbd.textContent = isMac ? "⌘K" : "Ctrl K";
   }
   if (!pop || !input || !list) return;
 
   const actions = [
     ...FLAGSHIP_PROJECTS.map((p) => ({
+      group: "Flagship Systems",
       label: p.title,
+      sub: p.eyebrow,
       meta: p.version,
-      keywords: `${p.title} ${p.eyebrow} ${p.stack.join(" ")}`.toLowerCase(),
+      keywords: `${p.title} ${p.eyebrow} ${p.captionStat || ""} ${p.stack.join(" ")}`.toLowerCase(),
       run: () => {
         const card = document.getElementById(p.slug);
         resetFilterIfHidden(card);
@@ -501,15 +792,19 @@ function initCommandPalette() {
       }
     })),
     ...WRITING_ARTICLES.map((w) => ({
+      group: "Engineering Field Notes",
       label: w.title,
-      meta: w.meta,
+      sub: w.meta,
+      meta: "Note",
       keywords: `${w.title} ${w.keywords}`.toLowerCase(),
       run: () => {
         window.location.href = w.url;
       }
     })),
     ...COMMERCIAL_WORK.filter((c) => !FLAGSHIP_PROJECTS.some((p) => p.slug === c.slug)).map((c) => ({
+      group: "Flagship Systems",
       label: c.title,
+      sub: c.stack,
       meta: c.version,
       keywords: `${c.title} ${c.stack}`.toLowerCase(),
       run: () => {
@@ -517,50 +812,160 @@ function initCommandPalette() {
       }
     })),
     {
+      group: "Quick Actions",
       label: "Switch Espresso Dark / Parchment Light Theme",
+      sub: "Toggle circular radial color theme transition",
       meta: "Theme",
-      keywords: "theme dark light espresso parchment color",
+      keywords: "theme dark light espresso parchment color switch",
       run: () => toggleThemeWithTransition(document.getElementById("theme-toggle"))
     },
     {
+      group: "Quick Actions",
       label: "Download 1-Page A4 CV (PDF)",
+      sub: "Open Hamza_Gouda_CV.pdf in a new tab",
       meta: "PDF",
       keywords: "cv resume pdf download hire",
       run: () => window.open(PROFILE.cvUrl, "_blank", "noopener")
     },
     {
+      group: "Quick Actions",
       label: `Copy Email (${PROFILE.email})`,
+      sub: "Copy direct inquiry address to clipboard",
       meta: "Contact",
       keywords: "email contact mail hire contract",
       run: () => navigator.clipboard?.writeText(PROFILE.email)
     }
   ];
 
+  let flatButtons = [];
+  let flatItems = [];
+  let activeIndex = 0;
+
+  const setActive = (idx, scroll = true) => {
+    if (!flatButtons.length) {
+      activeIndex = -1;
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    const clamped = ((idx % flatButtons.length) + flatButtons.length) % flatButtons.length;
+    activeIndex = clamped;
+    flatButtons.forEach((btn, i) => {
+      const isAct = i === clamped;
+      btn.classList.toggle("is-active", isAct);
+      btn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    const activeBtn = flatButtons[clamped];
+    input.setAttribute("aria-activedescendant", activeBtn.id);
+    if (scroll) {
+      activeBtn.scrollIntoView({ block: "nearest" });
+    }
+  };
+
   function render(query) {
-    const q = query.trim().toLowerCase();
-    const matched = q
-      ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.keywords.includes(q))
+    const q = query.trim();
+    const qLower = q.toLowerCase();
+    const matched = qLower
+      ? actions.filter(
+          (a) =>
+            a.label.toLowerCase().includes(qLower) ||
+            (a.sub && a.sub.toLowerCase().includes(qLower)) ||
+            a.keywords.includes(qLower)
+        )
       : actions;
+
+    if (countEl) {
+      countEl.textContent = `${matched.length} ${matched.length === 1 ? "result" : "results"}`;
+    }
+
+    flatButtons = [];
+    flatItems = [];
+
     const frag = document.createDocumentFragment();
-    for (const item of matched.slice(0, 14)) {
-      const btn = el("button", "cmd-item");
-      btn.type = "button";
-      btn.appendChild(el("span", "", item.label));
-      btn.appendChild(el("span", "mono kbd", item.meta));
-      btn.addEventListener("click", () => {
-        closePopover(pop);
-        item.run();
-      });
-      frag.appendChild(btn);
+    const groupOrder = ["Flagship Systems", "Engineering Field Notes", "Quick Actions"];
+    let uid = 0;
+
+    for (const groupName of groupOrder) {
+      const items = matched.filter((m) => m.group === groupName);
+      if (!items.length) continue;
+
+      const label = el("div", "cmd-group-label mono", groupName);
+      label.setAttribute("role", "presentation");
+      frag.appendChild(label);
+
+      for (const item of items) {
+        const btn = el("button", "cmd-item");
+        btn.type = "button";
+        btn.id = `cmd-opt-${uid}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", "false");
+
+        const main = el("div", "cmd-item-main");
+        const titleSpan = el("span", "cmd-item-title");
+        appendHighlightedText(titleSpan, item.label, q);
+        main.appendChild(titleSpan);
+        if (item.sub) {
+          const subSpan = el("span", "cmd-item-sub");
+          appendHighlightedText(subSpan, item.sub, q);
+          main.appendChild(subSpan);
+        }
+
+        const metaWrap = el("div", "cmd-item-meta");
+        metaWrap.appendChild(el("span", "badge mono", item.meta));
+        metaWrap.appendChild(el("span", "cmd-item-enter mono", "↵"));
+
+        btn.appendChild(main);
+        btn.appendChild(metaWrap);
+
+        const itemIdx = uid;
+        btn.addEventListener("pointerenter", () => setActive(itemIdx, false));
+        btn.addEventListener("click", () => {
+          closePopover(pop);
+          item.run();
+        });
+
+        frag.appendChild(btn);
+        flatButtons.push(btn);
+        flatItems.push(item);
+        uid += 1;
+      }
     }
+
     if (!matched.length) {
-      frag.appendChild(el("div", "cmd-item", "No matching systems or commands."));
+      frag.appendChild(el("div", "cmd-empty", `No matches for "${q}". Try "asusius", "kernel", or "theme".`));
     }
+
     list.replaceChildren(frag);
+    setActive(matched.length ? 0 : -1, false);
   }
 
   render("");
   input.addEventListener("input", () => render(input.value));
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive(activeIndex + 1, true);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive(activeIndex - 1, true);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActive(0, true);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActive(flatButtons.length - 1, true);
+    } else if (event.key === "Enter" && activeIndex >= 0 && flatItems[activeIndex]) {
+      event.preventDefault();
+      event.stopPropagation();
+      const target = flatItems[activeIndex];
+      closePopover(pop);
+      // Defer past the in-flight Enter key dispatch so dialog.showModal()'s
+      // synchronous focus onto #dialog-close-btn doesn't trigger an immediate close.
+      setTimeout(() => target.run(), 0);
+    }
+  });
+
+  closeBtn?.addEventListener("click", () => closePopover(pop));
+
   pop.addEventListener("toggle", (e) => {
     if (e.newState === "open") {
       input.value = "";
@@ -578,26 +983,34 @@ function initCommandPalette() {
       event.preventDefault();
       togglePopover(pop);
       input.focus();
+      return;
+    }
+
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const target = event.target;
+      const isEditable =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT");
+      if (isEditable || document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      if (typeof pop.showPopover === "function") {
+        try {
+          if (!pop.matches(":popover-open")) pop.showPopover();
+        } catch {
+          pop.classList.add(":popover-open");
+        }
+      } else {
+        pop.classList.add(":popover-open");
+      }
+      input.focus();
     }
   });
 }
 
-function initThemeAndContact() {
-  syncFavicon(getEffectiveTheme());
-  const toggleBtn = document.getElementById("theme-toggle");
-  toggleBtn?.addEventListener("click", (event) => {
-    toggleThemeWithTransition(toggleBtn, event);
-  });
-
-  window.addEventListener("storage", (event) => {
-    if (event.key === "color-scheme") {
-      const scheme = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "dark";
-      const meta = getSchemeMeta();
-      if (meta) meta.content = scheme;
-      syncFavicon(scheme);
-    }
-  });
-
+function initContact() {
   const copyBtn = document.getElementById("copy-email-btn");
   copyBtn?.addEventListener("click", async () => {
     try {
@@ -616,8 +1029,16 @@ function initThemeAndContact() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeAndContact();
+  initThemeToggle({
+    faviconDark: "assets/favicon.svg",
+    faviconLight: "assets/favicon-light.svg"
+  });
+  initSwipeNavigation();
+  initContact();
   initFilters();
+  initUpstreamFilters();
+  initHeroMetrics();
+  initTelemetryCounterAnim();
   initHashReveal();
   initDialog();
   initTelemetryPopovers();
