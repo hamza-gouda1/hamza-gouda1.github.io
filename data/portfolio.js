@@ -24,12 +24,12 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.6.0",
+    version: "v1.7.0",
     isPrivate: false,
-    eyebrow: "Pure-Rust Hardware Control · Direct /sys + GTK4 + MCP",
-    captionStat: "5.55 MiB live daemon · 24.1–35.8 ms PPD switch · Direct /sys + udev · 2,572 Rust tests",
+    eyebrow: "Pure-Rust Hardware Control · Direct /sys + USB HID + GTK4 + MCP",
+    captionStat: "5.55 MiB live daemon · Direct /sys + USB HID Aura · 2,689 Rust · 1,025 GJS tests",
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, multiarch :i386 Updates + dpkg audit, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 319 KiB forbid(unsafe_code) helper, custom presets, AC/battery auto refresh rate, rule simulator, and approval-gated MCP server.",
+      "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates parity, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 321 KiB forbid(unsafe_code) helper, deterministic EGO bundler, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
     stack: ["Rust Workspace", "Direct /sys + udev", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
     media: {
@@ -43,21 +43,21 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Live Daemon", value: "5.55 MiB RSS · 3.19 MiB PSS" },
       { label: "Switch Latency", value: "24.1–35.8 ms · RGB 30.5–54.2 ms" },
       { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
-      { label: "Automated Suites", value: "2,572 Rust · 791 GJS" },
+      { label: "Automated Suites", value: "2,689 Rust · 1,025 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter pass" },
-      { label: "Polkit Helper", value: "319 KiB · 0 unsafe" }
+      { label: "Polkit Helper", value: "321 KiB · 0 unsafe" }
     ],
     highlights: [
-      "Standalone Phase 2 adds least-privilege udev rules (99-asusius.rules) for direct sysfs RGB, platform_profile, and battery threshold writes alongside the 319 KiB forbid(unsafe_code) polkit helper (asusd optional).",
-      "Live v1.6.0 daemon measures 5.55 MiB VmRSS (3.19 MiB PSS, 0.73 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
-      "Primary OpenGamingCollective/cardwire GPU-mode backend with legacy supergfxd fallback, multiarch :i386 Updates handling with dpkg audit surfacing, and SLSA v1 attested prebuilt .deb packages.",
-      "21-page GTK4/Libadwaita UI (v1.6.0 --measure peak: 73.34 MiB RSS / 31.90 MiB PSS, +0.00 MiB drift) passes 105/105 isolated headless Mutter layout checks."
+      "Standalone Phase 2 adds direct USB HID Aura discovery/packets (hid.rs, excluding LampArray PID 0x19B6), expanded asus-armoury metadata/bounds, AC/battery keyboard idle controls, DMI quirks, and least-privilege udev/sysusers rules alongside the 321 KiB forbid(unsafe_code) polkit helper (asusd optional).",
+      "Live v1.6.0 FX608JHR daemon baseline measures 5.55 MiB VmRSS (3.19 MiB PSS, 0.73 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
+      "Non-APT Updates parity (dnf4/dnf5, pacman, zypper with DOCTYPE/ENTITY rejection), PackageKitBackend bounded unreachable-host retry, deb822/IPv6/proxy preflight hardening, cardwire GPU-mode backend with legacy supergfxd fallback, and SLSA v1 attested prebuilt .deb packages.",
+      "21-page GTK4/Libadwaita UI (v1.7.0 --measure peak: 73.79 MiB RSS / 37.00 MiB PSS; 5-sweep --soak: 74.55 MiB RSS / +0.37 MiB drift) passes 105/105 isolated headless Mutter layout checks, 2,689 Rust tests, and 1,025 GJS assertions across 7 suites (deterministic EGO bundler)."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.6.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.6.0" },
+      { label: "Releases (v1.7.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" },
       { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },

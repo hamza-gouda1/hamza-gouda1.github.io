@@ -19,7 +19,7 @@
   <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.6.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs (valkey, turso, candle, reqwest, coreutils, edgejs), and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.7.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs (valkey, turso, candle, reqwest, coreutils, edgejs), and client platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -82,7 +82,7 @@
           <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
 
           <p class="hero-lead">
-            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.6.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
+            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.7.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
           </p>
 
           <div class="cta-row">
@@ -103,7 +103,7 @@
             </div>
             <div class="hero-metric">
               <span class="hero-metric-val mono">5.55 MiB RSS</span>
-              <span class="hero-metric-lbl">Asusius v1.6.0 · 0 dGPU FDs</span>
+              <span class="hero-metric-lbl">Asusius v1.7.0 · 0 dGPU FDs</span>
             </div>
             <div class="hero-metric">
               <span class="hero-metric-val mono">415.5 ms PAM</span>
@@ -125,7 +125,7 @@
             >
           </picture>
           <figcaption class="hero-figcaption">
-            <span><strong>Asusius v1.6.0</strong> · Direct /sys + udev · 5.55 MiB RSS</span>
+            <span><strong>Asusius v1.7.0</strong> · Direct /sys + USB HID · 5.55 MiB RSS</span>
             <a href="#asusius" class="text-link">Inspect details</a>
           </figcaption>
         </figure>
@@ -162,17 +162,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>Pure Rust · GTK4 + polkit + MCP</span>
-                <span class="card-version">v1.6.0</span>
+                <span class="card-version">v1.7.0</span>
               </div>
               <h3>Asusius</h3>
               <p class="card-summary">
-                Six-crate ASUS TUF/ROG control suite in pure Rust: Standalone Phase 2 direct /sys + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, multiarch :i386 Updates + dpkg audit, attested .deb packages, 21-page GTK4 UI, 319 KiB forbid(unsafe_code) helper, and approval-gated MCP server.
+                Six-crate ASUS TUF/ROG control suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates, attested .deb releases, 21-page GTK4 UI, 321 KiB forbid(unsafe_code) helper, and approval-gated MCP server.
               </p>
-              <p class="card-statline mono">5.55 MiB daemon · 24.1–35.8 ms PPD · 2,572 Rust tests · 105/105 Mutter</p>
+              <p class="card-statline mono">5.55 MiB daemon · 2,689 Rust · 1,025 GJS · 105/105 Mutter</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.6.0" target="_blank" rel="noopener" class="text-link">v1.6.0</a>
+                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">v1.7.0</a>
                   <a href="writing/asusius-rust-d3cold/" class="text-link">Postmortem</a>
                 </div>
                 <button type="button" class="pill-btn inspect-btn" data-slug="asusius">Dossier</button>
@@ -418,7 +418,7 @@
               How strict crate boundaries, <code>smaps_rollup</code> profiling, pre-rendered assets, and zero idle <code>/dev/nvidia*</code> file descriptors cut background footprint while leaving discrete GPUs parked in <code>D3cold</code>.
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 record (updated v1.6.0: 5.55 MiB daemon RSS, 24.1–35.8 ms PPD switch)</span>
+              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 record (updated v1.7.0: 321 KiB helper, 73.79 MiB GUI RSS / 37.00 MiB PSS, 2,689 Rust tests)</span>
               <a href="writing/asusius-rust-d3cold/" class="text-link">Read Postmortem &rarr;</a>
             </div>
           </article>
