@@ -16,15 +16,17 @@
       document.querySelector('meta[name="color-scheme"]').content = "dark";
     }
   </script>
-  <title>Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer</title>
+  <title>Hamza Gouda — Systems, Rust &amp; AI Infrastructure Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, and database engineering (Asusius v1.7.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs (valkey, turso, candle, reqwest, coreutils, edgejs), and client platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, database, and AI infrastructure engineering (Asusius v1.7.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs, and commercial web platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hamza Gouda — Linux Systems, Rust &amp; GTK Engineer">
+  <meta property="og:title" content="Hamza Gouda — Systems, Rust &amp; AI Infrastructure Engineer">
   <meta
     property="og:description"
     content="Pure-Rust Linux &amp; database systems, rtw89 kernel patches, 11 merged + 10 open upstream PRs (gaze, dreamshift, gtk-rs, valkey, turso, candle, reqwest, coreutils, edgejs), and commercial web systems."
@@ -68,6 +70,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="content">
@@ -76,10 +79,10 @@
         <div>
           <div class="status-line mono">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Available for Remote Rust &amp; Linux Systems Contracts · Cairo (UTC+2)</span>
+            <span>Available for Remote Systems, Rust &amp; Full-Stack Contracts · Cairo (UTC+2)</span>
           </div>
 
-          <h1 id="hero-heading">Linux systems, Rust &amp; GTK engineer.</h1>
+          <h1 id="hero-heading">Systems, Rust &amp; AI infrastructure engineer.</h1>
 
           <p class="hero-lead">
             I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.7.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
@@ -145,9 +148,10 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter flagship systems">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work (8)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work (10)</button>
           <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Linux &amp; Systems (6)</button>
           <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">GNOME Desktop (4)</button>
+          <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial Web (2)</button>
           <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Private Research (2)</button>
         </div>
 
@@ -166,7 +170,7 @@
               </div>
               <h3>Asusius</h3>
               <p class="card-summary">
-                Six-crate ASUS TUF/ROG control suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates, attested .deb releases, 21-page GTK4 UI, 321 KiB forbid(unsafe_code) helper, and approval-gated MCP server.
+                Six-crate pure-Rust ASUS TUF/ROG control suite: direct /sys + USB HID Aura (asusd optional), 5.55 MiB live daemon with zero idle dGPU FDs, cardwire rebootless GPU switching, 21-page GTK4 UI, and approval-gated MCP server.
               </p>
               <p class="card-statline mono">5.55 MiB daemon · 2,689 Rust · 1,025 GJS · 105/105 Mutter</p>
               <div class="card-footer">
@@ -184,7 +188,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/art-rtl8852ce.webp" type="image/webp">
-                <img src="assets/art-rtl8852ce.jpg" alt="Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence." width="1200" height="750" decoding="async">
+                <img src="assets/art-rtl8852ce.jpg" alt="Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence." width="1200" height="750" loading="lazy" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -212,7 +216,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/art-gaze.webp" type="image/webp">
-                <img src="assets/art-gaze.jpg" alt="Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo." width="1200" height="750" decoding="async">
+                <img src="assets/art-gaze.jpg" alt="Antique brass and obsidian twin-lens optical rangefinder resting on smoked walnut with warm burgundy glass reflections representing gaze-turbo." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -240,7 +244,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/espial-ui.webp" type="image/webp">
-                <img src="assets/espial-ui.jpg" alt="Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial." width="1200" height="750" decoding="async">
+                <img src="assets/espial-ui.jpg" alt="Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -267,7 +271,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/bordeaux-desktop.webp" type="image/webp">
-                <img src="assets/bordeaux-desktop.jpg" alt="Bordeaux GNOME desktop with a dark wine theme, a left dock and overlapping Files, Terminal and Calculator windows." width="1200" height="750" decoding="async">
+                <img src="assets/bordeaux-desktop.jpg" alt="Bordeaux GNOME desktop with a dark wine theme, a left dock and overlapping Files, Terminal and Calculator windows." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -295,7 +299,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/hippocrene-ui.webp" type="image/webp">
-                <img src="assets/hippocrene-ui.jpg" alt="Hippocrene GNOME top-bar media player cards showing Arabic RTL synced lyrics and Spotify queue on a warm Bordeaux backdrop." width="1200" height="750" decoding="async">
+                <img src="assets/hippocrene-ui.jpg" alt="Hippocrene GNOME top-bar media player cards showing Arabic RTL synced lyrics and Spotify queue on a warm Bordeaux backdrop." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -318,11 +322,63 @@
             </div>
           </article>
 
+          <article id="fabrika" class="work-card" data-cats="commercial">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/preview-b2b-catalog.webp" type="image/webp">
+                <img src="assets/preview-b2b-catalog.jpg" alt="Anonymized Arabic RTL B2B wholesale catalog and order routing preview using synthetic sample data." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Commercial Web · Arabic RTL B2B</span>
+                <span class="card-version">v2.0 · Paid Client</span>
+              </div>
+              <h3>Fabrika — B2B Wholesale Catalog</h3>
+              <p class="card-summary">
+                Arabic RTL wholesale catalog and admin CRUD portal on Node 22, Express 5, and SQLite (schema v4): magic-byte upload checks, 3-channel WhatsApp routing, signed HttpOnly + CSRF auth, and daily 06:00 WAL backups.
+              </p>
+              <p class="card-statline mono">Node 22 · SQLite WAL · 91 integration · 2 Playwright E2E</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" class="text-link">Scope B2B Build</a>
+                </div>
+                <button type="button" class="pill-btn inspect-btn" data-slug="fabrika">Dossier</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="stage-hub" class="work-card" data-cats="commercial">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/preview-school-ops.webp" type="image/webp">
+                <img src="assets/preview-school-ops.jpg" alt="Anonymized school operations deadline and department tracking dashboard preview using synthetic sample data." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Commercial Web · Operations SaaS</span>
+                <span class="card-version">Vercel · 300 Tests</span>
+              </div>
+              <h3>Stage Hub — School Operations SaaS</h3>
+              <p class="card-summary">
+                Operations dashboard serving 25 teachers across 6 departments: deadline tracking, drafted reminder workflows, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.
+              </p>
+              <p class="card-statline mono">Next.js 16 · Prisma · Postgres · 300 passing tests</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" class="text-link">Scope SaaS Build</a>
+                </div>
+                <button type="button" class="pill-btn inspect-btn" data-slug="stage-hub">Dossier</button>
+              </div>
+            </div>
+          </article>
+
           <article id="birdseye" class="work-card" data-cats="research">
             <div class="card-media">
               <picture>
                 <source srcset="assets/art-birdseye.webp" type="image/webp">
-                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" decoding="async">
+                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -348,7 +404,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/art-lex-suprema.webp" type="image/webp">
-                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" decoding="async">
+                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -382,7 +438,7 @@
       </div>
     </section>
 
-    <section id="writing" class="section" aria-labelledby="writing-heading">
+    <section id="writing" class="section deferred-section" aria-labelledby="writing-heading">
       <div class="container">
         <div class="section-head">
           <div>
@@ -426,7 +482,7 @@
       </div>
     </section>
 
-    <section id="upstream" class="section" aria-labelledby="upstream-heading">
+    <section id="upstream" class="section deferred-section" aria-labelledby="upstream-heading">
       <div class="container">
         <div class="section-head">
           <div>
@@ -518,58 +574,14 @@
       </div>
     </section>
 
-    <section id="commercial" class="section" aria-labelledby="commercial-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Shipped Client Software (Private Repositories)</p>
-            <h2 id="commercial-heading">Commercial Web &amp; Client Delivery</h2>
-            <p class="section-copy">
-              Bilingual production web platforms shipped for real wholesale and school operations clients with automated integration and Playwright E2E suites.
-            </p>
-          </div>
-        </div>
-
-        <div class="ledger-grid">
-          <article id="fabrika" class="ledger-card">
-            <div class="ledger-head">
-              <h3>Fabrika — Arabic RTL B2B Wholesale</h3>
-              <span class="badge mono">v2.0 · Paid Client</span>
-            </div>
-            <p class="card-summary">
-              Arabic RTL wholesale catalog and admin CRUD portal (Node 22, Express 5, SQLite schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite tests, and 2 Playwright Chromium E2E tests.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">Node 22 · Express 5 · SQLite (schema v4) · Playwright</span>
-              <a href="mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" class="text-link">Scope B2B Build</a>
-            </div>
-          </article>
-
-          <article id="stage-hub" class="ledger-card">
-            <div class="ledger-head">
-              <h3>Stage Hub — School Operations SaaS</h3>
-              <span class="badge mono">Vercel · 300 Tests</span>
-            </div>
-            <p class="card-summary">
-              Operations dashboard serving 25 teachers across 6 departments: deadline tracking, drafted reminder workflows tailored to stage leadership, Gmail outbox integration, and 300 tests on Next.js 16, React 19, Prisma, and PostgreSQL.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">Next.js 16 · Prisma · Postgres · 300 Tests</span>
-              <a href="mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" class="text-link">Scope SaaS Build</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="capabilities" class="section" aria-labelledby="cap-heading">
+    <section id="capabilities" class="section deferred-section" aria-labelledby="cap-heading">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Bounded Phase-1 Milestones</p>
             <h2 id="cap-heading">How We Can Work Together</h2>
             <p class="section-copy">
-              Focused 5–14 day technical engagements starting with a baseline trace, interface contract, or working staging milestone. Fixed Upwork Catalog packages ($60–$450) or scoped remote contracts.
+              Focused 5–14 day technical engagements starting with a baseline trace, interface contract, or working staging milestone. Fixed-scope Phase-1 milestones or scoped remote contracts via direct invoice or Upwork.
             </p>
           </div>
         </div>
@@ -618,14 +630,14 @@
       </div>
     </section>
 
-    <section id="contact" class="section" aria-labelledby="contact-heading">
+    <section id="contact" class="section deferred-section" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Direct Inquiries · Cairo (UTC+2)</p>
             <h2 id="contact-heading">Start a Technical Conversation</h2>
             <p class="section-copy">
-              Available for remote hourly Rust/Linux contracts and fixed-scope Phase-1 engineering sprints.
+              Available for remote Rust/Linux systems, AI infrastructure, and full-stack contract sprints.
             </p>
           </div>
         </div>
@@ -644,7 +656,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Hamza Gouda · Linux Systems, Rust &amp; GTK Engineer</span>
+      <span>Hamza Gouda · Systems, Rust &amp; AI Infrastructure Engineer</span>
       <span class="mono">Zero CDN · Static Verified · Cairo, Egypt</span>
     </div>
   </footer>

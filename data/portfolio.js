@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: "Hamza Gouda",
   handle: "hamza-gouda1",
-  role: "Linux Systems, Rust & GTK Engineer",
+  role: "Systems, Rust & AI Infrastructure Engineer",
   location: "Cairo, Egypt",
   languages: "Bilingual EN / AR",
   availability: "Available for Remote Contracts",
@@ -14,9 +14,10 @@ export const PROFILE = {
 };
 
 export const FILTER_CATEGORIES = [
-  { id: "all", label: "All Work (8)" },
+  { id: "all", label: "All Work (10)" },
   { id: "systems", label: "Linux & Systems (6)" },
   { id: "desktop", label: "GNOME Desktop (4)" },
+  { id: "commercial", label: "Commercial Web (2)" },
   { id: "research", label: "Private Research (2)" }
 ];
 
@@ -120,7 +121,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-gaze.jpg",
       width: 1200,
       height: 750,
-      alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
+      alt: "Antique brass and obsidian twin-lens optical rangefinder resting on smoked walnut with warm burgundy glass reflections representing gaze-turbo."
     },
     metrics: [
       { label: "Upstream PRs", value: "7 merged" },
@@ -258,6 +259,78 @@ export const FLAGSHIP_PROJECTS = [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/hippocrene" },
       { label: "Release v0.1.8", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" },
       { label: "Performance Notes", url: "https://github.com/hamza-gouda1/hippocrene/blob/main/docs/PERFORMANCE.md" }
+    ]
+  },
+  {
+    slug: "fabrika",
+    title: "Fabrika — B2B Wholesale Catalog",
+    version: "v2.0 · Paid Client",
+    isPrivate: true,
+    eyebrow: "Commercial Web · Arabic RTL B2B Wholesale",
+    captionStat: "Node 22 · Express 5 · SQLite schema v4 · 91 integration + 2 E2E tests",
+    summary:
+      "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite integration tests, and 2 Playwright Chromium E2E tests.",
+    categories: ["commercial"],
+    stack: ["Node 22", "Express 5", "SQLite (schema v4)", "Arabic RTL", "CSRF + HttpOnly Auth", "Playwright E2E"],
+    media: {
+      webp: "assets/preview-b2b-catalog.webp",
+      fallback: "assets/preview-b2b-catalog.jpg",
+      width: 1200,
+      height: 750,
+      alt: "Anonymized Arabic RTL B2B wholesale catalog and order routing preview using synthetic sample data."
+    },
+    metrics: [
+      { label: "Stack", value: "Node 22 · Express 5" },
+      { label: "Database", value: "SQLite v4 · WAL" },
+      { label: "Backups", value: "Daily 06:00 WAL" },
+      { label: "Order Routing", value: "3 WhatsApp channels" },
+      { label: "Integration", value: "91 HTTP/SQLite tests" },
+      { label: "Browser E2E", value: "2 Playwright suites" }
+    ],
+    highlights: [
+      "Full Arabic RTL catalog and admin CRUD portal with magic-byte upload verification and signed HttpOnly cookie + CSRF authentication.",
+      "Automated daily 06:00 SQLite WAL backups paired with 91 HTTP/SQLite integration tests and 2 Playwright Chromium E2E tests."
+    ],
+    architecture:
+      "Single-process Node 22 + Express 5 server backed by WAL-mode SQLite schema v4, keeping operational cost minimal with predictable local backups (anonymized preview shown; client repo private).",
+    links: [
+      { label: "Scope a Similar B2B Build", url: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" }
+    ]
+  },
+  {
+    slug: "stage-hub",
+    title: "Stage Hub — School Operations SaaS",
+    version: "Shipped Client · Vercel",
+    isPrivate: true,
+    eyebrow: "Commercial Web · Multi-Department Workflow SaaS",
+    captionStat: "Next.js 16 · Prisma · PostgreSQL · 25 staff · 300 tests",
+    summary:
+      "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging tailored to stage leadership, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
+    categories: ["commercial"],
+    stack: ["Next.js 16", "React 19", "Prisma", "PostgreSQL", "Gmail Outbox", "300 Tests"],
+    media: {
+      webp: "assets/preview-school-ops.webp",
+      fallback: "assets/preview-school-ops.jpg",
+      width: 1200,
+      height: 750,
+      alt: "Anonymized school operations deadline and department tracking dashboard preview using synthetic sample data."
+    },
+    metrics: [
+      { label: "Active Users", value: "25 staff · 6 depts" },
+      { label: "Frontend", value: "Next.js 16 · React 19" },
+      { label: "Data Layer", value: "Prisma · PostgreSQL" },
+      { label: "Messaging", value: "Gmail outbox drafts" },
+      { label: "Automated Tests", value: "300 passing" },
+      { label: "Deployment", value: "Vercel production" }
+    ],
+    highlights: [
+      "Replaces scattered chat spreadsheets with structured checkpoint tracking across 6 academic departments and 25 active staff accounts.",
+      "Generates drafted reminder workflows synced through Gmail outbox and backed by 300 automated tests (anonymized preview shown; client repo private)."
+    ],
+    architecture:
+      "Type-safe Next.js 16 App Router application with Prisma ORM over PostgreSQL and automated regression coverage across workflow transitions.",
+    links: [
+      { label: "Discuss an Operations Dashboard", url: "mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" }
     ]
   },
   {

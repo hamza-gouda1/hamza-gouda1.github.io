@@ -135,18 +135,69 @@ function togglePopover(pop) {
   }
 }
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 400))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
 function initFilters() {
   const buttons = Array.from(document.querySelectorAll(".filter-btn[data-filter]"));
   const cards = Array.from(document.querySelectorAll("#work-grid .work-card[data-cats]"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const target = btn.dataset.filter || "all";
-      for (const b of buttons) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      }
-      for (const card of cards) {
-        const cats = (card.dataset.cats || "").split(/\s+/);
-        card.hidden = target !== "all" && !cats.includes(target);
+      const applyFilter = () => {
+        for (const b of buttons) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        }
+        for (const card of cards) {
+          const cats = (card.dataset.cats || "").split(/\s+/);
+          card.hidden = target !== "all" && !cats.includes(target);
+        }
+      };
+
+      if (typeof document.startViewTransition === "function" && !reducedMotion.matches) {
+        document.documentElement.classList.add("is-filtering");
+        const vt = document.startViewTransition(applyFilter);
+        vt.finished.finally(() => {
+          document.documentElement.classList.remove("is-filtering");
+        });
+      } else {
+        applyFilter();
       }
     });
   }
@@ -178,7 +229,12 @@ function initDialog() {
     btn.addEventListener("click", () => openProjectDialog(btn.dataset.slug));
   }
 
-  closeBtn?.addEventListener("click", () => dialog.close());
+  closeBtn?.addEventListener("click", () => closeTopLayer(dialog));
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeTopLayer(dialog);
+  });
 
   // Fallback light-dismiss for engines without HTMLDialogElement.prototype.closedBy
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -190,7 +246,7 @@ function initDialog() {
         event.clientY <= rect.top + rect.height &&
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
-      if (!inside) dialog.close();
+      if (!inside) closeTopLayer(dialog);
     });
   }
 }
@@ -227,7 +283,7 @@ function initCommandPalette() {
         window.location.href = w.url;
       }
     })),
-    ...COMMERCIAL_WORK.map((c) => ({
+    ...COMMERCIAL_WORK.filter((c) => !FLAGSHIP_PROJECTS.some((p) => p.slug === c.slug)).map((c) => ({
       label: c.title,
       meta: c.version,
       keywords: `${c.title} ${c.stack}`.toLowerCase(),
