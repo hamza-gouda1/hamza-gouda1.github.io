@@ -6,6 +6,7 @@ import {
   UPSTREAM_CONTRIBUTIONS,
   ENGAGEMENTS
 } from "./data/portfolio.js";
+import { UPSTREAM_PRS } from "./data/prs.js";
 import {
   initThemeToggle,
   toggleThemeWithTransition,
@@ -85,6 +86,14 @@ function svgIcon(kind, className = "btn-icon", size = 14) {
       svgNode("path", {
         d: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
       })
+    );
+  } else if (kind === "pr") {
+    svg.append(
+      svgNode("circle", { cx: 6, cy: 6, r: 2.5 }),
+      svgNode("circle", { cx: 18, cy: 18, r: 2.5 }),
+      svgNode("circle", { cx: 6, cy: 18, r: 2.5 }),
+      svgNode("path", { d: "M6 8.5v7" }),
+      svgNode("path", { d: "M8.5 6H13a5 5 0 0 1 5 5v4.5" })
     );
   }
   return svg;
@@ -386,6 +395,93 @@ function buildInteractivePipeline(steps) {
 
   selectStage(0, false);
   return frag;
+}
+
+function openPrDialog(prId) {
+  const pr = UPSTREAM_PRS.find((item) => item.id === prId);
+  const dialog = document.getElementById("detail-dialog");
+  const title = document.getElementById("dialog-title");
+  const eyebrow = document.getElementById("dialog-eyebrow");
+  const body = document.getElementById("dialog-body");
+  if (!pr || !dialog || !title || !eyebrow || !body) return;
+
+  runDialogCleanups();
+  eyebrow.textContent = `${pr.repo} · #${pr.num} · ${pr.language}`;
+  title.textContent = pr.title;
+
+  const frag = document.createDocumentFragment();
+
+  const deepUrl = `prs/?id=${encodeURIComponent(pr.id)}&mode=deep`;
+  const banner = el("a", "drawer-note-banner");
+  banner.href = deepUrl;
+  const left = el("div", "");
+  left.appendChild(el("span", "drawer-note-kicker mono", "Mode 1 · Brief Overview"));
+  left.appendChild(el("strong", "drawer-note-title", "Continue to Full Technical Breakdown"));
+  banner.appendChild(left);
+  const arrow = el("span", "drawer-note-arrow mono");
+  arrow.appendChild(svgIcon("trace", "btn-icon btn-icon--trace", 13));
+  arrow.appendChild(document.createTextNode(" Deep Dive →"));
+  banner.appendChild(arrow);
+  frag.appendChild(banner);
+
+  const strip = el("div", "pr-status-strip mono");
+  strip.appendChild(el("span", pr.category === "merged" ? "badge pr-badge--merged" : "badge", pr.statusBadge));
+  strip.appendChild(el("span", "pr-strip-item", pr.diffStat));
+  strip.appendChild(el("span", "pr-strip-item", `${pr.changedFiles} ${pr.changedFiles === 1 ? "file" : "files"}`));
+  strip.appendChild(el("span", "pr-strip-item", pr.subsystem));
+  frag.appendChild(strip);
+
+  frag.appendChild(el("p", "drawer-summary", pr.brief));
+
+  const callout = el("div", "article-callout pr-dialog-callout");
+  callout.appendChild(el("p", "", pr.problem));
+  frag.appendChild(callout);
+
+  if (Array.isArray(pr.flow) && pr.flow.length) {
+    frag.appendChild(buildInteractivePipeline(pr.flow));
+  }
+
+  frag.appendChild(el("h2", "drawer-h2", `Touched Files (${pr.changedFiles})`));
+  const filesList = el("div", "pr-files-list");
+  for (const f of pr.files) {
+    filesList.appendChild(el("code", "pr-file-chip mono", f));
+  }
+  frag.appendChild(filesList);
+
+  const linksRow = el("div", "cta-row drawer-links pr-dialog-ctas");
+  const deepBtn = el("a", "btn-primary");
+  deepBtn.href = deepUrl;
+  deepBtn.appendChild(svgIcon("trace", "btn-icon btn-icon--trace", 14));
+  deepBtn.appendChild(el("span", "", "Full Technical Breakdown →"));
+  linksRow.appendChild(deepBtn);
+
+  const ghBtn = el("a", "btn-secondary");
+  ghBtn.href = pr.url;
+  ghBtn.target = "_blank";
+  ghBtn.rel = "noopener";
+  ghBtn.appendChild(svgIcon("github", "btn-icon btn-icon--github", 14));
+  ghBtn.appendChild(el("span", "", "Inspect Diff on GitHub"));
+  linksRow.appendChild(ghBtn);
+  frag.appendChild(linksRow);
+
+  body.replaceChildren(frag);
+  dialog.removeAttribute("data-closing");
+  dialog.showModal();
+  body.scrollTop = 0;
+}
+
+function initUpstreamPrBriefs() {
+  for (const chip of document.querySelectorAll(".pr-chip[data-pr-id]")) {
+    chip.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      const id = chip.dataset.prId;
+      if (!id) return;
+      event.preventDefault();
+      openPrDialog(id);
+    });
+  }
 }
 
 function openProjectDialog(slug) {
@@ -899,6 +995,15 @@ function initCommandPalette() {
         window.location.href = w.url;
       }
     })),
+    ...UPSTREAM_PRS.map((pr) => ({
+      group: "Upstream Pull Requests",
+      kind: "pr",
+      label: `${pr.shortLabel}: ${pr.title}`,
+      sub: `${pr.repo} · ${pr.language} · ${pr.diffStat}`,
+      meta: pr.category === "merged" ? "Merged" : pr.category === "open" ? "Open PR" : "Listing",
+      keywords: `${pr.shortLabel} ${pr.repo} ${pr.title} ${pr.subsystem} ${pr.language} pr pull request`.toLowerCase(),
+      run: () => openPrDialog(pr.id)
+    })),
     ...COMMERCIAL_WORK.filter((c) => !FLAGSHIP_PROJECTS.some((p) => p.slug === c.slug)).map((c) => ({
       group: "Flagship Systems",
       kind: "project",
@@ -983,7 +1088,7 @@ function initCommandPalette() {
     flatItems = [];
 
     const frag = document.createDocumentFragment();
-    const groupOrder = ["Flagship Systems", "Engineering Case Studies", "Quick Actions"];
+    const groupOrder = ["Flagship Systems", "Engineering Case Studies", "Upstream Pull Requests", "Quick Actions"];
     let uid = 0;
 
     for (const groupName of groupOrder) {
@@ -1148,6 +1253,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initContact();
   initFilters();
   initUpstreamFilters();
+  initUpstreamPrBriefs();
   initHeroMetrics();
   initTelemetryCounterAnim();
   initHashReveal();
