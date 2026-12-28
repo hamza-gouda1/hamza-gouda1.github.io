@@ -455,3 +455,38 @@ export function initNavRail() {
     for (const s of sections) observer.observe(s);
   }
 }
+
+const INLINE_TOKEN_RE = /`([^`]+)`|\*\*([^*]+)\*\*/g;
+
+export function appendFormattedText(parent, text) {
+  if (!text) return parent;
+  let cursor = 0;
+  for (const match of text.matchAll(INLINE_TOKEN_RE)) {
+    const index = match.index ?? 0;
+    if (index > cursor) {
+      parent.appendChild(document.createTextNode(text.slice(cursor, index)));
+    }
+    if (match[1] !== undefined) {
+      const code = document.createElement("code");
+      code.className = "inline-code";
+      code.textContent = match[1];
+      parent.appendChild(code);
+    } else if (match[2] !== undefined) {
+      const strong = document.createElement("strong");
+      strong.textContent = match[2];
+      parent.appendChild(strong);
+    }
+    cursor = index + match[0].length;
+  }
+  if (cursor < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(cursor)));
+  }
+  return parent;
+}
+
+export function setFormattedText(node, text) {
+  const frag = document.createDocumentFragment();
+  appendFormattedText(frag, text);
+  node.replaceChildren(frag);
+  return node;
+}

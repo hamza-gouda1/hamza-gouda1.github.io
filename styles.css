@@ -2888,6 +2888,25 @@ mark.cmd-hl {
   background: transparent;
 }
 
+.inline-code {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.86em;
+  padding: 0.1em 0.36em;
+  border-radius: 4px;
+  color: var(--ink);
+  background: light-dark(rgba(26, 21, 19, 0.055), rgba(242, 236, 228, 0.075));
+  border: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.pr-section-card strong,
+.drawer-summary strong,
+.pr-dialog-callout strong,
+.pipeline-inspector-text strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .table-wrap {
   margin: 1.35rem 0;
   overflow-x: auto;

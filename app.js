@@ -11,7 +11,8 @@ import {
   initThemeToggle,
   toggleThemeWithTransition,
   initSwipeNavigation,
-  initNavRail
+  initNavRail,
+  setFormattedText
 } from "./ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -106,6 +107,12 @@ function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function formattedEl(tag, className, text) {
+  const node = el(tag, className);
+  if (text !== undefined) setFormattedText(node, text);
   return node;
 }
 
@@ -300,14 +307,14 @@ function buildInteractiveDeltaCard(d) {
   return { node: box, triggerReplay };
 }
 
-function buildInteractivePipeline(steps) {
+function buildInteractivePipeline(steps, headingText = "System Pipeline") {
   const frag = document.createDocumentFragment();
   const normalized = steps.map((s) =>
     typeof s === "string" ? { label: s, detail: "" } : s
   );
 
   const headRow = el("div", "pipeline-head-row");
-  headRow.appendChild(el("h2", "drawer-h2", "System Pipeline"));
+  headRow.appendChild(el("h2", "drawer-h2", headingText));
 
   const playBtn = el("button", "pipeline-play-btn mono", "Trace flow ▶");
   playBtn.type = "button";
@@ -317,7 +324,7 @@ function buildInteractivePipeline(steps) {
 
   const pipe = el("div", "pipeline-row mono");
   pipe.setAttribute("role", "group");
-  pipe.setAttribute("aria-label", "Interactive system pipeline stages");
+  pipe.setAttribute("aria-label", headingText);
 
   const buttons = [];
   normalized.forEach((step, idx) => {
@@ -359,7 +366,7 @@ function buildInteractivePipeline(steps) {
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
     const item = normalized[idx];
     kicker.textContent = `Stage ${idx + 1} / ${normalized.length} · ${item.label}`;
-    detailText.textContent = item.detail || "Click any pipeline stage to inspect its role.";
+    setFormattedText(detailText, item.detail || "Click any stage to inspect its role.");
     if (animate) {
       inspector.classList.remove("is-updating");
       void inspector.offsetWidth;
@@ -431,14 +438,14 @@ function openPrDialog(prId) {
   strip.appendChild(el("span", "pr-strip-item", pr.subsystem));
   frag.appendChild(strip);
 
-  frag.appendChild(el("p", "drawer-summary", pr.brief));
+  frag.appendChild(formattedEl("p", "drawer-summary", pr.brief));
 
   const callout = el("div", "article-callout pr-dialog-callout");
-  callout.appendChild(el("p", "", pr.problem));
+  callout.appendChild(formattedEl("p", "", pr.problem));
   frag.appendChild(callout);
 
   if (Array.isArray(pr.flow) && pr.flow.length) {
-    frag.appendChild(buildInteractivePipeline(pr.flow));
+    frag.appendChild(buildInteractivePipeline(pr.flow, "Mechanism Trace"));
   }
 
   frag.appendChild(el("h2", "drawer-h2", `Touched Files (${pr.changedFiles})`));

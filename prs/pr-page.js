@@ -1,5 +1,5 @@
 import { UPSTREAM_PRS } from "../data/prs.js";
-import { initThemeToggle, initSwipeNavigation, initNavRail } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText } from "../ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let activeTraceCleanup = null;
@@ -8,6 +8,12 @@ function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function formattedEl(tag, className, text) {
+  const node = el(tag, className);
+  if (text !== undefined) setFormattedText(node, text);
   return node;
 }
 
@@ -126,7 +132,7 @@ function buildMechanismTrace(steps, headingText = "Mechanism Trace") {
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === idx ? "true" : "false"));
     const item = steps[idx];
     kicker.textContent = `Stage ${idx + 1} / ${steps.length} · ${item.label}`;
-    detailText.textContent = item.detail;
+    setFormattedText(detailText, item.detail);
     if (animate) {
       inspector.classList.remove("is-updating");
       void inspector.offsetWidth;
@@ -267,7 +273,7 @@ function renderPage(prId, mode, pushHistory = false) {
     if (resolvedMode === "brief") {
       const briefCard = el("section", "pr-section-card pr-brief-card");
       briefCard.appendChild(el("h2", "drawer-h2", "Executive Brief"));
-      briefCard.appendChild(el("p", "pr-lead-copy", pr.brief));
+      briefCard.appendChild(formattedEl("p", "pr-lead-copy", pr.brief));
       frag.appendChild(briefCard);
 
       const grid = el("div", "dialog-metrics pr-metrics-4");
@@ -302,15 +308,15 @@ function renderPage(prId, mode, pushHistory = false) {
     } else {
       const s1 = el("section", "pr-section-card");
       s1.appendChild(el("h2", "drawer-h2", "1. Problem & Real-World Impact"));
-      s1.appendChild(el("p", "pr-lead-copy", pr.brief));
-      s1.appendChild(el("p", "", pr.problem));
+      s1.appendChild(formattedEl("p", "pr-lead-copy", pr.brief));
+      s1.appendChild(formattedEl("p", "", pr.problem));
       frag.appendChild(s1);
 
       frag.appendChild(buildMechanismTrace(pr.flow, "2. Interactive Mechanism Trace"));
 
       const s3 = el("section", "pr-section-card");
       s3.appendChild(el("h2", "drawer-h2", "3. Root Cause Boundary"));
-      s3.appendChild(el("p", "", pr.rootCause));
+      s3.appendChild(formattedEl("p", "", pr.rootCause));
       const filesList = el("div", "pr-files-list");
       for (const f of pr.files) {
         filesList.appendChild(el("code", "pr-file-chip mono", f));
@@ -322,14 +328,14 @@ function renderPage(prId, mode, pushHistory = false) {
       s4.appendChild(el("h2", "drawer-h2", "4. Engineering Fix & Invariants"));
       const ul = el("ul", "dialog-list pr-fix-list");
       for (const step of pr.fixSteps) {
-        ul.appendChild(el("li", "", step));
+        ul.appendChild(formattedEl("li", "", step));
       }
       s4.appendChild(ul);
       frag.appendChild(s4);
 
       const s5 = el("section", "pr-section-card");
       s5.appendChild(el("h2", "drawer-h2", "5. Verification & Upstream Context"));
-      s5.appendChild(el("p", "", pr.verification));
+      s5.appendChild(formattedEl("p", "", pr.verification));
       frag.appendChild(s5);
     }
 
