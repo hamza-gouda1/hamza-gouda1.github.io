@@ -10,6 +10,8 @@ import {
 const FAVICON_DARK = "assets/favicon.svg";
 const FAVICON_LIGHT = "assets/favicon-light.svg";
 
+let lastInspectedSlug = null;
+
 function getSchemeMeta() {
   return document.querySelector('meta[name="color-scheme"]');
 }
@@ -59,6 +61,25 @@ function resetFilterIfHidden(targetEl) {
   }
 }
 
+function setInspectedCard(slug) {
+  lastInspectedSlug = slug;
+  for (const card of document.querySelectorAll("#work-grid .work-card[data-slug], #work-grid .work-card")) {
+    const isMatch = Boolean(slug) && card.id === slug;
+    const cue = card.querySelector(".card-cue");
+    if (isMatch) {
+      card.setAttribute("data-inspected", "true");
+      if (cue && cue.dataset.noteCue) {
+        cue.textContent = cue.dataset.noteCue;
+      }
+    } else {
+      card.removeAttribute("data-inspected");
+      if (cue && cue.dataset.defaultCue) {
+        cue.textContent = cue.dataset.defaultCue;
+      }
+    }
+  }
+}
+
 function openProjectDialog(slug) {
   const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
   const dialog = document.getElementById("detail-dialog");
@@ -67,11 +88,72 @@ function openProjectDialog(slug) {
   const body = document.getElementById("dialog-body");
   if (!proj || !dialog || !title || !eyebrow || !body) return;
 
+  setInspectedCard(slug);
+
   eyebrow.textContent = `${proj.eyebrow} · ${proj.version}`;
   title.textContent = proj.title;
 
   const frag = document.createDocumentFragment();
-  frag.appendChild(el("p", "", proj.summary));
+
+  if (proj.fieldNoteUrl) {
+    const banner = el("a", "drawer-note-banner");
+    banner.href = proj.fieldNoteUrl;
+    const left = el("div", "");
+    left.appendChild(el("span", "drawer-note-kicker mono", `Field Note · ${proj.fieldNoteReadTime || "Deep Dive"}`));
+    left.appendChild(el("strong", "drawer-note-title", proj.fieldNoteTitle || proj.title));
+    banner.appendChild(left);
+    banner.appendChild(el("span", "drawer-note-arrow mono", "Read →"));
+    frag.appendChild(banner);
+  }
+
+  frag.appendChild(el("p", "drawer-summary", proj.summary));
+
+  if (Array.isArray(proj.deltas) && proj.deltas.length) {
+    frag.appendChild(el("h2", "drawer-h2", "Measured Before → After"));
+    const deltaWrap = el("div", "drawer-deltas");
+    for (const d of proj.deltas) {
+      const box = el("div", "delta-card");
+      const top = el("div", "delta-head");
+      top.appendChild(el("span", "delta-label", d.label));
+      top.appendChild(el("span", "delta-note mono", d.note));
+      box.appendChild(top);
+
+      const beforeRow = el("div", "delta-row");
+      beforeRow.appendChild(el("span", "delta-tag mono", "Before"));
+      const bTrack = el("div", "delta-track");
+      const bFill = el("div", "delta-fill delta-fill--before");
+      bFill.style.setProperty("--pct", `${Math.max(4, d.beforePct)}%`);
+      bTrack.appendChild(bFill);
+      beforeRow.appendChild(bTrack);
+      beforeRow.appendChild(el("span", "delta-val mono", d.before));
+      box.appendChild(beforeRow);
+
+      const afterRow = el("div", "delta-row");
+      afterRow.appendChild(el("span", "delta-tag mono", "After"));
+      const aTrack = el("div", "delta-track");
+      const aFill = el("div", "delta-fill delta-fill--after");
+      aFill.style.setProperty("--pct", `${Math.max(4, d.afterPct)}%`);
+      aTrack.appendChild(aFill);
+      afterRow.appendChild(aTrack);
+      afterRow.appendChild(el("span", "delta-val delta-val--after mono", d.after));
+      box.appendChild(afterRow);
+
+      deltaWrap.appendChild(box);
+    }
+    frag.appendChild(deltaWrap);
+  }
+
+  if (Array.isArray(proj.pipeline) && proj.pipeline.length) {
+    frag.appendChild(el("h2", "drawer-h2", "System Pipeline"));
+    const pipe = el("div", "pipeline-row mono");
+    proj.pipeline.forEach((step, idx) => {
+      pipe.appendChild(el("span", "pipeline-chip", step));
+      if (idx < proj.pipeline.length - 1) {
+        pipe.appendChild(el("span", "pipeline-arrow", "→"));
+      }
+    });
+    frag.appendChild(pipe);
+  }
 
   const metricGrid = el("div", "dialog-metrics");
   for (const m of proj.metrics) {
@@ -83,7 +165,7 @@ function openProjectDialog(slug) {
   frag.appendChild(metricGrid);
 
   frag.appendChild(
-    el("h2", "", proj.isPrivate ? "Technical Notes (Private Repository)" : "Measured Engineering Highlights")
+    el("h2", "drawer-h2", proj.isPrivate ? "Technical Notes (Private Repository)" : "Measured Engineering Highlights")
   );
   const ul = el("ul", "dialog-list");
   for (const h of proj.highlights) {
@@ -91,13 +173,35 @@ function openProjectDialog(slug) {
   }
   frag.appendChild(ul);
 
-  frag.appendChild(el("h2", "", "Architecture"));
+  frag.appendChild(el("h2", "drawer-h2", "Architecture"));
   frag.appendChild(el("p", "", proj.architecture));
 
-  frag.appendChild(el("h2", "", "Stack & Links"));
-  frag.appendChild(el("p", "mono", proj.stack.join(" · ")));
+  if (proj.tryCmd) {
+    frag.appendChild(el("h2", "drawer-h2", "Run Locally / Inspect"));
+    const cmdBox = el("div", "try-cmd-box");
+    const code = el("code", "mono", proj.tryCmd);
+    const copyBtn = el("button", "pill-btn try-copy-btn", "Copy");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(proj.tryCmd);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+        }, 1600);
+      } catch {
+        copyBtn.textContent = "Select";
+      }
+    });
+    cmdBox.appendChild(code);
+    cmdBox.appendChild(copyBtn);
+    frag.appendChild(cmdBox);
+  }
 
-  const linksRow = el("div", "cta-row");
+  frag.appendChild(el("h2", "drawer-h2", "Stack & Links"));
+  frag.appendChild(el("p", "mono drawer-stack", proj.stack.join(" · ")));
+
+  const linksRow = el("div", "cta-row drawer-links");
   for (const lk of proj.links) {
     const a = el("a", "btn-secondary", lk.label);
     a.href = lk.url;
@@ -110,7 +214,9 @@ function openProjectDialog(slug) {
   frag.appendChild(linksRow);
 
   body.replaceChildren(frag);
+  dialog.removeAttribute("data-closing");
   dialog.showModal();
+  body.scrollTop = 0;
 }
 
 function closePopover(pop) {
@@ -177,13 +283,25 @@ function initFilters() {
   const cards = Array.from(document.querySelectorAll("#work-grid .work-card[data-cats]"));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const moveThumb = (activeBtn) => {
+    for (const b of buttons) {
+      const existing = b.querySelector(".filter-thumb");
+      if (existing) existing.remove();
+      b.setAttribute("aria-pressed", b === activeBtn ? "true" : "false");
+    }
+    const thumb = el("span", "filter-thumb");
+    thumb.setAttribute("aria-hidden", "true");
+    activeBtn.prepend(thumb);
+  };
+
+  const initialActive = buttons.find((b) => b.getAttribute("aria-pressed") === "true") || buttons[0];
+  if (initialActive) moveThumb(initialActive);
+
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const target = btn.dataset.filter || "all";
       const applyFilter = () => {
-        for (const b of buttons) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        }
+        moveThumb(btn);
         for (const card of cards) {
           const cats = (card.dataset.cats || "").split(/\s+/);
           card.hidden = target !== "all" && !cats.includes(target);
@@ -225,8 +343,18 @@ function initDialog() {
   const closeBtn = document.getElementById("dialog-close-btn");
   if (!dialog) return;
 
-  for (const btn of document.querySelectorAll(".inspect-btn[data-slug]")) {
-    btn.addEventListener("click", () => openProjectDialog(btn.dataset.slug));
+  for (const trigger of document.querySelectorAll(".card-trigger[data-slug]")) {
+    trigger.addEventListener("click", () => {
+      const slug = trigger.dataset.slug;
+      const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
+      if (!proj) return;
+      // Second press on an already-inspected card jumps straight to its Field Note
+      if (lastInspectedSlug === slug && proj.fieldNoteUrl) {
+        window.location.href = proj.fieldNoteUrl;
+        return;
+      }
+      openProjectDialog(slug);
+    });
   }
 
   closeBtn?.addEventListener("click", () => closeTopLayer(dialog));
@@ -247,6 +375,28 @@ function initDialog() {
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
       if (!inside) closeTopLayer(dialog);
+    });
+  }
+}
+
+function initCursorSheen() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    return;
+  }
+  const surfaces = document.querySelectorAll(".work-card, .ledger-card, .telemetry-card");
+  for (const node of surfaces) {
+    let raf = 0;
+    let lastEvent = null;
+    node.addEventListener("pointermove", (e) => {
+      lastEvent = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!lastEvent) return;
+        const rect = node.getBoundingClientRect();
+        node.style.setProperty("--mx", `${lastEvent.clientX - rect.left}px`);
+        node.style.setProperty("--my", `${lastEvent.clientY - rect.top}px`);
+      });
     });
   }
 }
@@ -317,7 +467,7 @@ function initCommandPalette() {
       ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.keywords.includes(q))
       : actions;
     const frag = document.createDocumentFragment();
-    for (const item of matched.slice(0, 12)) {
+    for (const item of matched.slice(0, 14)) {
       const btn = el("button", "cmd-item");
       btn.type = "button";
       btn.appendChild(el("span", "", item.label));
@@ -395,5 +545,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   initHashReveal();
   initDialog();
+  initCursorSheen();
   initCommandPalette();
 });

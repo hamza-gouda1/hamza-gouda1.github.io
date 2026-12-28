@@ -53,7 +53,7 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#work">Work</a>
-        <a href="#writing">Writing</a>
+        <a href="#writing">Field Notes</a>
         <a href="#upstream">Upstream</a>
         <a href="assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="#contact">Contact</a>
@@ -90,7 +90,7 @@
 
           <div class="cta-row">
             <a href="#work" class="btn-primary">Selected Work</a>
-            <a href="#writing" class="btn-secondary">Postmortems</a>
+            <a href="#writing" class="btn-secondary">Field Notes</a>
             <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">Download CV (PDF)</a>
             <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -135,6 +135,49 @@
       </div>
     </section>
 
+    <section class="telemetry-strip" aria-label="Verified before and after benchmarks">
+      <div class="container telemetry-grid">
+        <div class="telemetry-card">
+          <div class="telemetry-head mono">
+            <span>Asusius Daemon RSS</span>
+            <span>−98.2%</span>
+          </div>
+          <div class="telemetry-nums mono">
+            <span class="telemetry-before">314 MiB</span>
+            <span class="telemetry-arrow">→</span>
+            <span>5.55 MiB</span>
+          </div>
+          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
+        </div>
+
+        <div class="telemetry-card">
+          <div class="telemetry-head mono">
+            <span>rtw89 5 GHz A2DP</span>
+            <span>0 stalls</span>
+          </div>
+          <div class="telemetry-nums mono">
+            <span class="telemetry-before">0–7%</span>
+            <span class="telemetry-arrow">→</span>
+            <span>100%</span>
+          </div>
+          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
+        </div>
+
+        <div class="telemetry-card">
+          <div class="telemetry-head mono">
+            <span>gaze-turbo Unlock p50</span>
+            <span>−40%</span>
+          </div>
+          <div class="telemetry-nums mono">
+            <span class="telemetry-before">537.3 ms</span>
+            <span class="telemetry-arrow">→</span>
+            <span>324.0 ms</span>
+          </div>
+          <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="section" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-head">
@@ -168,7 +211,7 @@
                 <span>Pure Rust · GTK4 + polkit + MCP</span>
                 <span class="card-version">v1.7.0</span>
               </div>
-              <h3>Asusius</h3>
+              <h3><button type="button" class="card-trigger" data-slug="asusius">Asusius</button></h3>
               <p class="card-summary">
                 Six-crate pure-Rust ASUS TUF/ROG control suite: direct /sys + USB HID Aura (asusd optional), 5.55 MiB live daemon with zero idle dGPU FDs, cardwire rebootless GPU switching, 21-page GTK4 UI, and approval-gated MCP server.
               </p>
@@ -177,9 +220,11 @@
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub</a>
                   <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">v1.7.0</a>
-                  <a href="writing/asusius-rust-d3cold/" class="text-link">Postmortem</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="asusius">Dossier</button>
+                <div class="card-footer-right">
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
+                  <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
@@ -196,7 +241,7 @@
                 <span>Linux Kernel · rtw89 Firmware Boundary</span>
                 <span class="card-version">v2.0.0</span>
               </div>
-              <h3>RTL8852CE BT Coexistence</h3>
+              <h3><button type="button" class="card-trigger" data-slug="rtl8852ce-bt-coex">RTL8852CE BT Coexistence</button></h3>
               <p class="card-summary">
                 Isolated 35/35 stock SET_CX_POLICY firmware refusals in rtw89 (v3 vs v7 TLV header). Under 25 Mbit/s Wi-Fi load, patched builds lifted 5 GHz campus A2DP delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest pending.
               </p>
@@ -204,10 +249,12 @@
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="writing/rtw89-coex/" class="text-link">Postmortem</a>
                   <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" target="_blank" rel="noopener" class="text-link">Root Cause</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="rtl8852ce-bt-coex">Dossier</button>
+                <div class="card-footer-right">
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
+                  <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
@@ -216,7 +263,7 @@
             <div class="card-media">
               <picture>
                 <source srcset="assets/art-gaze.webp" type="image/webp">
-                <img src="assets/art-gaze.jpg" alt="Antique brass and obsidian twin-lens optical rangefinder resting on smoked walnut with warm burgundy glass reflections representing gaze-turbo." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+                <img src="assets/art-gaze.jpg" alt="Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
             </div>
             <div class="card-body">
@@ -224,18 +271,20 @@
                 <span>Rust Latency · V4L2 + ONNX</span>
                 <span class="card-version">v0.7.0 base</span>
               </div>
-              <h3>gaze-turbo</h3>
+              <h3><button type="button" class="card-trigger" data-slug="gaze-turbo">gaze-turbo</button></h3>
               <p class="card-summary">
-                Turned V4L2/ONNX IR unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased on v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Live FX608JHR v0.7.0 1-frame: 10/10 pass, p50 324.0 ms, 74.0 MB cgroup, 269.7 MiB VSZ. Historical v0.6.1 default PAM: 537.3 ms → 415.5 ms.
+                Turned V4L2/ONNX IR unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Live FX608JHR v0.7.0 1-frame: 10/10 pass, p50 324.0 ms, 74.0 MB cgroup, 269.7 MiB VSZ.
               </p>
               <p class="card-statline mono">7 Merged PRs · v0.7.0 p50 324.0 ms · 74.0 MB cgroup</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/gaze-turbo#live-on-hardware-v070-benchmark-fx608jhr-2026-12-26" target="_blank" rel="noopener" class="text-link">Benchmarks</a>
                   <a href="https://github.com/GunduLabs/gaze" target="_blank" rel="noopener" class="text-link">Upstream</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="gaze-turbo">Dossier</button>
+                <div class="card-footer-right">
+                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Note →">Tap card to inspect</span>
+                  <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
@@ -252,7 +301,7 @@
                 <span>Rust Telemetry · Read-Only MCP</span>
                 <span class="card-version">v0.4.0</span>
               </div>
-              <h3>Espial</h3>
+              <h3><button type="button" class="card-trigger" data-slug="espial">Espial</button></h3>
               <p class="card-summary">
                 Multi-account AI quota monitor in a 2.21 MiB stripped Rust binary (0 unsafe, 53 locked crates) supporting 8 providers (Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, declarative custom HTTPS), a zero-polling GNOME Shell extension, and read-only stdio MCP tools.
               </p>
@@ -262,7 +311,7 @@
                   <a href="https://crates.io/crates/espial" target="_blank" rel="noopener" class="text-link">crates.io</a>
                   <a href="https://github.com/hamza-gouda1/espial" target="_blank" rel="noopener" class="text-link">GitHub</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="espial">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
@@ -279,7 +328,7 @@
                 <span>GNOME 46–49 · Rust + GLSL</span>
                 <span class="card-version">v0.4.8</span>
               </div>
-              <h3>Bordeaux GNOME &amp; Studio</h3>
+              <h3><button type="button" class="card-trigger" data-slug="bordeaux-gnome">Bordeaux GNOME &amp; Studio</button></h3>
               <p class="card-summary">
                 GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO &amp; DateMenu QA) with an 844 KiB Rust Studio, 399/399 WCAG 2.1 contrast checks, and 31/31 repo checks.
               </p>
@@ -290,7 +339,7 @@
                   <a href="https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.8" target="_blank" rel="noopener" class="text-link">v0.4.8</a>
                   <a href="https://github.com/fosslife/awesome-ricing/pull/97" target="_blank" rel="noopener" class="text-link">awesome-ricing</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="bordeaux-gnome">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
@@ -307,7 +356,7 @@
                 <span>GNOME 46 Top-Bar · GLSL + PipeWire</span>
                 <span class="card-version">v0.1.8</span>
               </div>
-              <h3>Hippocrene</h3>
+              <h3><button type="button" class="card-trigger" data-slug="hippocrene">Hippocrene</button></h3>
               <p class="card-summary">
                 Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.
               </p>
@@ -317,59 +366,67 @@
                   <a href="https://github.com/hamza-gouda1/hippocrene" target="_blank" rel="noopener" class="text-link">GitHub</a>
                   <a href="https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" target="_blank" rel="noopener" class="text-link">v0.1.8</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="hippocrene">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
 
-          <article id="fabrika" class="work-card" data-cats="commercial">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/preview-b2b-catalog.webp" type="image/webp">
-                <img src="assets/preview-b2b-catalog.jpg" alt="Anonymized Arabic RTL B2B wholesale catalog and order routing preview using synthetic sample data." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
+          <article id="fabrika" class="work-card work-card--ledger" data-cats="commercial">
+            <div class="card-spec-band">
+              <span class="spec-big mono">91 + 2 Tests · 06:00 WAL</span>
+              <span class="spec-sub mono">Arabic RTL B2B Wholesale · Paid Client Delivery</span>
+              <div class="spec-chips mono">
+                <span class="spec-chip">Node 22</span>
+                <span class="spec-chip">Express 5</span>
+                <span class="spec-chip">SQLite v4</span>
+                <span class="spec-chip">CSRF + HttpOnly</span>
+                <span class="spec-chip">Playwright E2E</span>
+              </div>
             </div>
             <div class="card-body">
               <div class="card-meta mono">
-                <span>Commercial Web · Arabic RTL B2B</span>
-                <span class="card-version">v2.0 · Paid Client</span>
+                <span>Commercial Web · Private Repo</span>
+                <span class="card-version">v2.0</span>
               </div>
-              <h3>Fabrika — B2B Wholesale Catalog</h3>
+              <h3><button type="button" class="card-trigger" data-slug="fabrika">Fabrika — B2B Wholesale Catalog</button></h3>
               <p class="card-summary">
-                Arabic RTL wholesale catalog and admin CRUD portal on Node 22, Express 5, and SQLite (schema v4): magic-byte upload checks, 3-channel WhatsApp routing, signed HttpOnly + CSRF auth, and daily 06:00 WAL backups.
+                Arabic RTL wholesale ordering catalog and admin CRUD portal with magic-byte upload checks, 3-channel WhatsApp routing, signed HttpOnly + CSRF auth, and automated daily SQLite WAL backups.
               </p>
-              <p class="card-statline mono">Node 22 · SQLite WAL · 91 integration · 2 Playwright E2E</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" class="text-link">Scope B2B Build</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="fabrika">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
 
-          <article id="stage-hub" class="work-card" data-cats="commercial">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/preview-school-ops.webp" type="image/webp">
-                <img src="assets/preview-school-ops.jpg" alt="Anonymized school operations deadline and department tracking dashboard preview using synthetic sample data." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
+          <article id="stage-hub" class="work-card work-card--ledger" data-cats="commercial">
+            <div class="card-spec-band">
+              <span class="spec-big mono">300 Tests · 25 Staff</span>
+              <span class="spec-sub mono">Multi-Department Operations SaaS · 6 Departments</span>
+              <div class="spec-chips mono">
+                <span class="spec-chip">Next.js 16</span>
+                <span class="spec-chip">React 19</span>
+                <span class="spec-chip">Prisma</span>
+                <span class="spec-chip">PostgreSQL</span>
+                <span class="spec-chip">Gmail Outbox</span>
+              </div>
             </div>
             <div class="card-body">
               <div class="card-meta mono">
-                <span>Commercial Web · Operations SaaS</span>
-                <span class="card-version">Vercel · 300 Tests</span>
+                <span>Commercial Web · Private Repo</span>
+                <span class="card-version">Vercel</span>
               </div>
-              <h3>Stage Hub — School Operations SaaS</h3>
+              <h3><button type="button" class="card-trigger" data-slug="stage-hub">Stage Hub — School Operations SaaS</button></h3>
               <p class="card-summary">
-                Operations dashboard serving 25 teachers across 6 departments: deadline tracking, drafted reminder workflows, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.
+                Operations dashboard serving 25 teachers across 6 departments: deadline tracking, drafted reminder workflows, Gmail outbox integration, and 300 automated regression tests.
               </p>
-              <p class="card-statline mono">Next.js 16 · Prisma · Postgres · 300 passing tests</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" class="text-link">Scope SaaS Build</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="stage-hub">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
@@ -386,7 +443,7 @@
                 <span>Private Research · Essay Scoring</span>
                 <span class="card-version">Private Repo</span>
               </div>
-              <h3>BirdSeye</h3>
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
               <p class="card-summary">
                 Private research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated across a pre-registered 225-essay benchmark and scorer agreement checks.
               </p>
@@ -395,7 +452,7 @@
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="birdseye">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
@@ -412,7 +469,7 @@
                 <span>Private Research · Arabic Legal Graph</span>
                 <span class="card-version">Private Repo</span>
               </div>
-              <h3>Lex Suprema</h3>
+              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
               <p class="card-summary">
                 Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed statutory article IDs.
               </p>
@@ -421,7 +478,7 @@
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
                 </div>
-                <button type="button" class="pill-btn inspect-btn" data-slug="lex-suprema">Dossier</button>
+                <span class="card-cue mono">Inspect ↗</span>
               </div>
             </div>
           </article>
@@ -442,40 +499,54 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Engineering Postmortems</p>
-            <h2 id="writing-heading">Technical Writing</h2>
+            <p class="eyebrow">Engineering Field Notes</p>
+            <h2 id="writing-heading">Deep Dives &amp; Hardware Traces</h2>
             <p class="section-copy">
-              Primary traces, hardware measurements, and caveats written directly from kernel debugfs counters and Linux memory maps.
+              Primary traces, theme-aware benchmark diagrams, and honest caveats written straight from kernel debugfs counters, V4L2 frames, and Linux memory maps.
             </p>
           </div>
         </div>
 
-        <div class="ledger-grid">
+        <div class="field-notes-grid">
           <article class="ledger-card">
             <div class="ledger-head">
               <h3>35/35 Firmware Refusals in Realtek <code>rtw89</code></h3>
-              <span class="badge mono">Kernel · rtw89</span>
+              <span class="badge mono">4 min</span>
             </div>
             <p class="card-summary">
-              Why stock pre-7.3 Linux kernels dropped A2DP audio under Wi-Fi load on RTL8852CE, and how fixing the <code>SET_CX_POLICY</code> TLV format uncovered a secondary reason-7 AP deauthentication bug.
+              Why stock pre-7.3 Linux kernels dropped A2DP audio under Wi-Fi load on RTL8852CE, and how fixing the <code>SET_CX_POLICY</code> TLV format uncovered a reason-7 AP deauth bug.
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">5 GHz 0–7% → 100% · 2.4 GHz hotspot 27% → 98–100%</span>
-              <a href="writing/rtw89-coex/" class="text-link">Read Postmortem &rarr;</a>
+              <span class="mono" style="font-size:12px;color:var(--muted);">5 GHz 0–7% → 100% · 0 stalls</span>
+              <a href="writing/rtw89-coex/" class="note-btn mono">Field Note &rarr;</a>
             </div>
           </article>
 
           <article class="ledger-card">
             <div class="ledger-head">
-              <h3>Rewriting Asusius in Pure Rust Without Waking <code>D3cold</code></h3>
-              <span class="badge mono">Rust · GTK4 · D3cold</span>
+              <h3>Asusius in Pure Rust Without Waking <code>D3cold</code></h3>
+              <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
-              How strict crate boundaries, <code>smaps_rollup</code> profiling, pre-rendered assets, and zero idle <code>/dev/nvidia*</code> file descriptors cut background footprint while leaving discrete GPUs parked in <code>D3cold</code>.
+              From a 314 MiB Python UI to a 5.55 MiB daemon, zero <code>/dev/nvidia*</code> FDs, arena disk scanning (967 → 93 MiB), and Standalone <code>/sys</code> + USB HID Aura in <code>v1.7.0</code>.
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 record (updated v1.7.0: 321 KiB helper, 73.79 MiB GUI RSS / 37.00 MiB PSS, 2,689 Rust tests)</span>
-              <a href="writing/asusius-rust-d3cold/" class="text-link">Read Postmortem &rarr;</a>
+              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.7.0 · 2,689 tests</span>
+              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">Field Note &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ledger-card">
+            <div class="ledger-head">
+              <h3>Cutting IR Face Unlock: 537 ms → 324 ms</h3>
+              <span class="badge mono">5 min</span>
+            </div>
+            <p class="card-summary">
+              Profiling V4L2 <code>mmap</code>, ONNX sessions, and D-Bus probes in <code>gaze-turbo</code> — yielding 7 merged upstream PRs and cutting daemon VSZ from 839 MiB to 269 MiB.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 74.0 MB cgroup</span>
+              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">Field Note &rarr;</a>
             </div>
           </article>
         </div>

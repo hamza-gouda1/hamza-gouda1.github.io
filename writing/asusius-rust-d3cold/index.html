@@ -16,20 +16,20 @@
       document.querySelector('meta[name="color-scheme"]').content = "dark";
     }
   </script>
-  <title>Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold — Hamza Gouda</title>
+  <title>Rewriting Asusius in Pure Rust Without Waking D3cold — Hamza Gouda</title>
   <meta
     name="description"
-    content="Postmortem on replacing a Python hardware UI with a 6-crate pure-Rust GTK4/Libadwaita control suite (v1.5.1 record: 6.18 MiB daemon VmRSS, 0.00% idle CPU, zero idle /dev/nvidia* descriptors; v1.5.3 settles at 6.39 MiB VmRSS / 38.64 MiB Peak GUI PSS)."
+    content="Field note on moving Asusius from a 314 MiB Python UI to a 6-crate pure-Rust suite (v1.5.1 → v1.7.0): 5.55 MiB daemon RSS, zero /dev/nvidia* FDs, 967→93 MiB arena disk scan, and Standalone /sys + USB HID Aura."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold">
+  <meta property="og:title" content="Rewriting Asusius in Pure Rust Without Waking D3cold">
   <meta
     property="og:description"
-    content="How Asusius v1.5.1 cut daemon footprint to 6.18 MiB VmRSS (0.00% idle CPU), kept RTX dGPUs asleep in D3cold, and passed 105/105 headless Mutter layout checks."
+    content="From 314 MiB Python to 5.55 MiB pure-Rust daemon, 967→93 MiB arena disk scan, zero idle dGPU FDs, and Standalone Phase 2 in v1.7.0."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
@@ -53,6 +53,7 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="../../#work">Work</a>
+        <a href="../../#writing">Field Notes</a>
         <a href="../../#upstream">Upstream</a>
         <a href="../../assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="../../#contact">Contact</a>
@@ -74,107 +75,146 @@
 
       <article>
         <header class="article-header">
-          <p class="eyebrow">Rust &amp; Linux Desktop Postmortem &middot; Historical v1.5.1 Record</p>
+          <p class="eyebrow">Engineering Field Note &middot; Rust &amp; GTK4 &middot; 5 min read</p>
           <h1>Replacing a Python Hardware UI with Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
           <p class="article-subtitle">
-            v1.5.1 engineering record: cutting daemon <code>VmRSS</code> to 6.18 MiB (0.00% 30 s idle CPU), profiling GTK4 footprints via <code>smaps_rollup</code> (44.50 MiB Peak PSS / 73.81 MiB RSS), and enforcing zero <code>/dev/nvidia*</code> file descriptors on hybrid-graphics laptops. (Updated in <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.5.3" target="_blank" rel="noopener" class="text-link"><code>v1.5.3</code></a>: settled daemon 6.39 MiB <code>VmRSS</code>, GUI 38.64 MiB Peak PSS / 73.68 MiB RSS.)
+            From a 314 MiB Python + PyGObject UI to a 6-crate pure-Rust suite (<code>v1.5.1 → v1.7.0</code>): <code>5.55 MiB</code> live daemon <code>VmRSS</code>, zero <code>/dev/nvidia*</code> file descriptors, a <code>967 → 93 MiB</code> arena disk scanner rewrite, and direct <code>/sys</code> + USB HID Aura without requiring <code>asusd</code>.
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
-            <span>Updated: 2026-12-15</span>
-            <span>Repository: <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">asusius v1.5.1</a></span>
+            <span>Updated: 2026-12-28</span>
+            <span>Repository: <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">asusius v1.7.0</a></span>
           </div>
         </header>
 
-        <div class="article-body">
-          <p>
-            A hardware monitor shouldn't be the thing draining your battery. When I profiled an earlier Python + PyGObject implementation of <strong>Asusius</strong> on an ASUS TUF Gaming F16 (<code>FX608JHR</code>, i7-14650HX + RTX 5050, Ubuntu 24.04 Wayland), it sat at <strong><code>314 MiB</code> RSS</strong>, held steady background overhead, and risked poking NVIDIA device nodes even while the dGPU was parked in <code>D3cold</code>.
-          </p>
-          <p>
-            In <a href="https://github.com/hamza-gouda1/asusius/releases" target="_blank" rel="noopener" class="text-link"><code>v1.5.1</code></a>, the whole stack—daemon, GTK4/Libadwaita GUI, CLI, polkit helper, and gated stdio MCP server—is now a 6-crate pure-Rust workspace. Here are the concrete decisions that actually moved memory, idle wakeups, and GPU isolation.
-          </p>
-
-          <h2>1. Keeping an NVIDIA dGPU Asleep in <code>D3cold</code> (0 <code>/dev/nvidia*</code> FDs)</h2>
-          <p>
-            Any background monitor that opens <code>/dev/nvidia*</code>, loads <code>libnvidia-ml</code> / <code>nvidia-smi</code> unguarded, or triggers Vulkan/GL probes inside a GUI process can wake a MUX/Optimus dGPU out of <code>D3cold</code> (adding ~5–15 W idle draw).
-          </p>
-          <p>Our rule in <code>asusiusd</code> and <code>asusius-gui</code>:</p>
-          <ul>
-            <li>Never touch NVML, <code>/dev/nvidia*</code>, or <code>nvidia-smi</code> while PCI <code>power_state</code> (<code>sysfs</code>) reports <code>D3cold</code>.</li>
-            <li>The daemon samples <code>sysfs</code> (<code>hwmon</code>, PCI <code>power/runtime_status</code>) passively only when already awake or on explicit foreground polling.</li>
-            <li>Both live verification and CI enforce <strong>zero <code>/dev/nvidia*</code> file descriptors</strong> (<code>ZERO_NVIDIA_FDS</code>) and zero <code>nvidia</code> mappings inside the GUI process.</li>
-          </ul>
-
-          <h2>2. Measuring Daemon &amp; GTK4 Footprint with <code>smaps_rollup</code>, Not Wishes</h2>
-          <p>Every binary in the release build (<code>cargo build --release --workspace</code>) is small and single-purpose:</p>
-
-          <div class="table-wrap">
-            <table class="article-table">
-              <thead>
-                <tr>
-                  <th>Component</th>
-                  <th>Binary / Config</th>
-                  <th>Measured Footprint &amp; Timing</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>asusiusd</code></td>
-                  <td><code>3.66 MiB</code> binary</td>
-                  <td><code>6.18 MiB</code> <code>VmRSS</code> live, <code>0 kB</code> swap, <code>0.00%</code> 30 s idle CPU</td>
-                </tr>
-                <tr>
-                  <td><code>asusius-helper</code></td>
-                  <td><code>#![forbid(unsafe_code)]</code> polkit writer</td>
-                  <td><code>311 KiB</code> stripped binary</td>
-                </tr>
-                <tr>
-                  <td><code>asusius</code> CLI / MCP</td>
-                  <td><code>4.44 MiB</code> binary</td>
-                  <td><code>status --json</code> in <code>5.22 ms</code>; MCP <code>init</code> + <code>tools/list</code> in <code>1.00 ms</code></td>
-                </tr>
-                <tr>
-                  <td><code>asusius-gui</code> (Local)</td>
-                  <td><code>6.28 MiB</code> binary, 21 pages (5 sweeps)</td>
-                  <td><code>73.81 MiB</code> peak RSS, <code>44.50 MiB</code> peak PSS (<code>20.45 MiB</code> <code>Pss_Anon</code>, <code>0.00 MiB</code> <code>SwapPss</code>, <code>+0.86 MiB</code> drift)</td>
-                </tr>
-                <tr>
-                  <td><code>asusius-gui</code> (CI Mutter)</td>
-                  <td>Headless Mutter 5 sweeps</td>
-                  <td><code>53.79 MiB</code> peak RSS, <code>38.41 MiB</code> peak PSS; <code>105/105</code> checks with <code>0</code> stderr warnings</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>What actually cut the GTK4 GUI down from early ~90+ MiB RSS runs to ~38–44 MiB PSS:</p>
-          <ul>
-            <li>Pre-rendering static SVG assets to PNG so <code>librsvg</code>/<code>libxml2</code> never load into process memory.</li>
-            <li>Breaking strong widget reference cycles across pages and calling <code>mallopt</code> / <code>malloc_trim(0)</code> cleanly on page/idle transitions.</li>
-            <li>Isolating <code>qa</code>-only screenshot and layout audit code behind <code>--features qa</code> so production binaries carry zero test harness weight.</li>
-          </ul>
-
-          <h2>3. Try It Without ASUS Hardware — Or Test on Your TUF/ROG Laptop</h2>
-          <p>
-            You don't need an ASUS laptop to inspect all 21 pages locally (<code>ASUSIUS_FAKE_WORLD=1</code> runs a deterministic hardware simulator—see <a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener" class="text-link"><code>docs/QUICKSTART.md</code></a>).
-          </p>
-
-          <div class="article-callout">
+        <div class="article-layout">
+          <div class="article-body">
             <p>
-              <strong>Physical hardware caveat:</strong> Hardware verification so far is limited to my <code>FX608JHR</code> on Ubuntu 24.04 Wayland. Experimental Arch <code>PKGBUILD</code>, <code>.deb</code>, <code>.rpm</code>, Nix, and Flatpak definitions in <code>packaging/</code> still need real-machine testing on other ASUS TUF and ROG models.
+              A hardware monitor shouldn't be the thing draining your battery. When I profiled an earlier Python + PyGObject implementation of <strong>Asusius</strong> on an ASUS TUF Gaming F16 (<code>FX608JHR</code>, i7-14650HX + RTX 5050, Ubuntu 24.04 Wayland), it sat at <strong><code>314 MiB</code> RSS</strong>, held steady background overhead, and risked poking NVIDIA device nodes even while the dGPU was parked in <code>D3cold</code>.
             </p>
+
+            <figure class="svg-figure">
+              <svg viewBox="0 0 680 238" width="680" height="238" role="img" aria-labelledby="asusius-svg-title">
+                <title id="asusius-svg-title">Asusius Daemon Memory and Disk Scan Peak Reductions</title>
+                <text x="0" y="18" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.2">DAEMON RSS &amp; LIVE / DISK-SCAN PEAK (MIB, LOWER IS BETTER)</text>
+
+                <text x="0" y="54" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Early Python + PyGObject UI</text>
+                <rect x="0" y="64" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="64" width="540" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
+                <text x="554" y="79" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">314 MiB</text>
+
+                <text x="0" y="108" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Pure-Rust asusiusd (v1.6.0 live baseline)</text>
+                <rect x="0" y="118" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="118" width="12" height="20" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                <text x="554" y="133" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">5.55 MiB</text>
+
+                <text x="0" y="164" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Live / scan peak · v1.5.3 (jwalk + rayon)</text>
+                <rect x="0" y="174" width="540" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="174" width="540" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
+                <text x="554" y="189" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">967.1 MiB</text>
+
+                <text x="0" y="216" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Live / scan peak · v1.5.4 (single-thread arena)</text>
+                <rect x="0" y="224" width="540" height="14" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="224" width="52" height="14" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                <text x="554" y="236" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">93.4 MiB</text>
+              </svg>
+              <figcaption class="mono">Measured on FX608JHR (Ubuntu 24.04 Wayland, Cairo renderer, 2.56M inodes for live / scan).</figcaption>
+            </figure>
+
+            <h2 id="d3cold">1. Keeping an NVIDIA dGPU Asleep in <code>D3cold</code> (0 FDs)</h2>
+            <p>
+              Any background monitor that opens <code>/dev/nvidia*</code>, loads <code>libnvidia-ml</code> / <code>nvidia-smi</code> unguarded, or triggers Vulkan/GL probes inside a GUI process can wake a MUX/Optimus dGPU out of <code>D3cold</code> (adding ~5–15 W idle draw).
+            </p>
+            <ul>
+              <li>Never touch NVML, <code>/dev/nvidia*</code>, or <code>nvidia-smi</code> while PCI <code>power_state</code> (<code>sysfs</code>) reports <code>D3cold</code>.</li>
+              <li>Sample <code>sysfs</code> (<code>hwmon</code>, PCI <code>power/runtime_status</code>) passively and skip heavy probes when asleep.</li>
+              <li>Enforce <strong>zero <code>/dev/nvidia*</code> file descriptors</strong> and zero NVIDIA library mappings inside headless Mutter QA.</li>
+            </ul>
+
+            <h2 id="smaps">2. Measuring with <code>smaps_rollup</code>, Not Wishes</h2>
+            <p>
+              Every binary in the <code>v1.7.0</code> release build (<code>cargo build --release --workspace</code>) is compact and isolated:
+            </p>
+
+            <div class="table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Binary / Config</th>
+                    <th>Measured Footprint &amp; Verification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>asusiusd</code></td>
+                    <td><code>4.02 MiB</code> (<code>v1.7.0</code>)</td>
+                    <td><code>5.55 MiB</code> live <code>VmRSS</code> (<code>3.19 MiB</code> PSS, <code>v1.6.0</code> baseline), <code>0 kB</code> swap, <code>0.00%</code> idle CPU</td>
+                  </tr>
+                  <tr>
+                    <td><code>asusius-helper</code></td>
+                    <td><code>#![forbid(unsafe_code)]</code> polkit writer</td>
+                    <td><code>321 KiB</code> stripped binary</td>
+                  </tr>
+                  <tr>
+                    <td><code>asusius</code> CLI / MCP</td>
+                    <td><code>4.86 MiB</code> (<code>v1.7.0</code>)</td>
+                    <td><code>cardwire</code> + legacy <code>supergfxd</code>, APT/<code>dnf</code>/<code>pacman</code>/<code>zypper</code>, fake-mode state isolation</td>
+                  </tr>
+                  <tr>
+                    <td><code>asusius-gui</code></td>
+                    <td><code>6.52 MiB</code>, 21 pages</td>
+                    <td><code>v1.7.0</code> 1-sweep: <code>73.79 MiB</code> RSS / <code>37.00 MiB</code> PSS; 5-sweep soak: <code>+0.37 MiB</code> drift; <code>105/105</code> Mutter QA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              What cut GTK4 memory early on: pre-rendering static SVG icons so <code>librsvg</code>/<code>libxml2</code> stay unmapped, breaking strong widget reference cycles, calling <code>malloc_trim(0)</code> on page/idle transitions, and isolating all QA harness code behind <code>--features qa</code>.
+            </p>
+
+            <h2 id="arena">3. Cutting Live Disk-Scan Peak by 90.3% (<code>967 → 93 MiB</code>)</h2>
+            <p>
+              In <code>v1.5.4</code>, replacing <code>jwalk</code> + <code>rayon</code> with a single-thread iterative DFS scanner backed by a contiguous <code>name_arena: String</code>, flat CSR <code>children_pool: Vec&lt;u32&gt;</code>, and capped <code>16,384</code>-entry <code>CompactHog</code> table eliminated per-directory path cloning and persistent worker arenas — dropping 9 crates from <code>Cargo.lock</code> and bringing live <code>/</code> scans (<code>2.56M</code> inodes) from <strong><code>967.1 MiB</code> <code>VmHWM</code></strong> down to <strong><code>93.4 MiB</code></strong> (settling back to <code>75.0 MiB</code> after <code>StoragePage</code> parks).
+            </p>
+
+            <h2 id="v170">4. From <code>v1.5.1</code> to <code>v1.7.0</code>: Standalone <code>/sys</code> &amp; USB HID Aura</h2>
+            <ul>
+              <li><strong>Standalone Phase 1 &amp; 2:</strong> <code>asusd</code> is now strictly optional on Linux <code>6.12+</code>. Profiles, 8-point fan curves, battery thresholds, expanded <code>asus-armoury</code> attributes, and direct USB HID Aura packets (<code>hid.rs</code>, excluding LampArray PID <code>0x19B6</code>) work directly via <code>/sys</code>, least-privilege <code>99-asusius.rules</code> udev rules, and the <code>321 KiB</code> <code>forbid(unsafe_code)</code> helper.</li>
+              <li><strong>Rebootless GPU Switching:</strong> Primary <code>OpenGamingCollective/cardwire</code> backend with automatic fallback to legacy <code>supergfxd</code>.</li>
+              <li><strong>Updates &amp; Packaging Parity:</strong> Added <code>dnf4</code>/<code>dnf5</code>, <code>pacman</code>, and <code>zypper</code> (with DOCTYPE/ENTITY rejection), <code>sysusers.d/asusius.conf</code> parity across Debian/RPM/Arch/Nix, deterministic EGO extension bundling, SLSA v1 attested <code>.deb</code> releases, <strong><code>2,689</code> Rust tests</strong>, and <strong><code>1,025</code> GJS assertions</strong> across 7 suites.</li>
+            </ul>
+
+            <div class="article-callout">
+              <p>
+                <strong>Hardware caveat:</strong> Author hardware testing is on <code>FX608JHR</code> (Ubuntu 24.04 Wayland). Community reports on other TUF/ROG/Zenbook models and non-APT distros (Fedora, Arch, openSUSE) are still welcome in Issue #3. Try the entire 21-page UI safely without ASUS hardware via <code>ASUSIUS_FAKE_WORLD=1 asusius-gui</code>.
+              </p>
+            </div>
+
+            <h2 id="links">Links &amp; Methodology</h2>
+            <ul>
+              <li><a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">Release v1.7.0 (SLSA-attested .deb)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener" class="text-link">Performance Methodology (PERFORMANCE.md)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" class="text-link">Install &amp; Distro Packages (INSTALL.md)</a></li>
+            </ul>
           </div>
 
-          <ul>
-            <li><a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub Repository &amp; Releases</a></li>
-            <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener" class="text-link">Performance Methodology (PERFORMANCE.md)</a></li>
-            <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" class="text-link">Install &amp; Distro Packages (INSTALL.md)</a></li>
-          </ul>
+          <aside class="article-toc" aria-label="On this page">
+            <p class="toc-kicker mono">Field Note · 5 min</p>
+            <ol>
+              <li><a href="#d3cold">1. D3cold Isolation</a></li>
+              <li><a href="#smaps">2. smaps_rollup Footprint</a></li>
+              <li><a href="#arena">3. Arena Disk Scanner</a></li>
+              <li><a href="#v170">4. v1.5.1 → v1.7.0</a></li>
+              <li><a href="#links">Links &amp; Methodology</a></li>
+            </ol>
+          </aside>
         </div>
 
-        <nav class="article-nav" aria-label="Postmortem navigation">
+        <nav class="article-nav" aria-label="Field Note navigation">
           <a href="../rtw89-coex/" class="text-link">&larr; Previous: 35/35 Firmware Refusals in rtw89</a>
-          <a href="../../" class="text-link">Portfolio Overview &rarr;</a>
+          <a href="../gaze-turbo-v4l2/" class="text-link">Next: Cutting IR Face Unlock to 324 ms &rarr;</a>
         </nav>
       </article>
     </div>
@@ -182,7 +222,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Hamza Gouda &middot; Systems, Linux Kernel &amp; Applied AI Engineer</span>
+      <span>Hamza Gouda &middot; Systems, Rust &amp; AI Infrastructure Engineer</span>
       <span class="mono">Cairo, Egypt &middot; hraafat357@gmail.com</span>
     </div>
   </footer>

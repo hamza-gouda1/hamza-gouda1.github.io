@@ -29,6 +29,15 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware Control · Direct /sys + USB HID + GTK4 + MCP",
     captionStat: "5.55 MiB live daemon · Direct /sys + USB HID Aura · 2,689 Rust · 1,025 GJS tests",
+    fieldNoteUrl: "writing/asusius-rust-d3cold/",
+    fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
+    fieldNoteReadTime: "5 min read",
+    tryCmd: "ASUSIUS_FAKE_WORLD=1 asusius-gui",
+    pipeline: ["GTK4 / Adwaita", "Unix Socket IPC", "asusiusd (5.55 MiB)", "Direct /sys + USB HID", "321 KiB polkit"],
+    deltas: [
+      { label: "Daemon Memory (Python → Pure Rust)", before: "314 MiB", after: "5.55 MiB", beforePct: 100, afterPct: 4, note: "−98.2% RSS · 0 dGPU FDs" },
+      { label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)", before: "967.1 MiB", after: "93.4 MiB", beforePct: 100, afterPct: 10, note: "−90.3% peak RSS" }
+    ],
     summary:
       "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates parity, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 321 KiB forbid(unsafe_code) helper, deterministic EGO bundler, and approval-gated MCP server.",
     categories: ["systems", "desktop"],
@@ -59,7 +68,6 @@ export const FLAGSHIP_PROJECTS = [
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
       { label: "Releases (v1.7.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" },
-      { label: "Postmortem (v1.5.1 Record)", url: "writing/asusius-rust-d3cold/" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
       { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" }
@@ -72,6 +80,15 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "Linux Kernel · rtw89 Firmware Boundary",
     captionStat: "35/35 stock FW refusals · 5 GHz 0–7% → 100% · 2.4 GHz hotspot 27% → 98–100% · 7 kernel patches",
+    fieldNoteUrl: "writing/rtw89-coex/",
+    fieldNoteTitle: "35/35 Firmware Refusals in Realtek rtw89",
+    fieldNoteReadTime: "4 min read",
+    tryCmd: "git clone https://github.com/hamza-gouda1/rtl8852ce-bt-coex.git",
+    pipeline: ["A2DP Stream", "rtw89 Driver", "v7 11 B H2C TLV", "Firmware TDMA", "100% Delivery"],
+    deltas: [
+      { label: "5 GHz Campus A2DP (25 Mbit/s Wi-Fi)", before: "0–7%", after: "100%", beforePct: 7, afterPct: 100, note: "0 stalls > 50 ms" },
+      { label: "2.4 GHz Hotspot A2DP (PS-TDMA Override)", before: "27%", after: "98–100%", beforePct: 27, afterPct: 100, note: "63.9–65.1 kB/s" }
+    ],
     summary:
       "Traced Realtek RTL8852CE Bluetooth A2DP dropouts under 25 Mbit/s Wi-Fi load on FX608JHR to 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header mismatch). Patched kernel builds lifted 5 GHz campus delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with PS-TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest remains pending.",
     categories: ["systems"],
@@ -100,7 +117,6 @@ export const FLAGSHIP_PROJECTS = [
       "Separates the TLV format fix for pre-7.3 kernels (DKMS v2.0.0) from the 1-line checkpatch-clean [PATCH RFC rtw-next] PS-TDMA change inspected against mainline v7.3-rc1+.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex" },
-      { label: "Postmortem Article", url: "writing/rtw89-coex/" },
       { label: "Root Cause (ROOT-CAUSE.md)", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" },
       { label: "Measurements (MEASUREMENTS.md)", url: "https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/MEASUREMENTS.md" }
     ]
@@ -112,6 +128,15 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "Rust Biometric Latency · 7 Merged Upstream PRs",
     captionStat: "7 PRs merged in GunduLabs/gaze · live v0.7.0 p50 324.0 ms · 74.0 MB cgroup · 269.7 MiB VSZ",
+    fieldNoteUrl: "writing/gaze-turbo-v4l2/",
+    fieldNoteTitle: "Cutting Linux IR Face Unlock from 537 ms to 324 ms",
+    fieldNoteReadTime: "5 min read",
+    tryCmd: "gaze doctor --verbose",
+    pipeline: ["3277:0096 IR Cam", "V4L2 mmap GREY", "Strobe Gate", "Shared ONNX Pool", "324 ms Unlock"],
+    deltas: [
+      { label: "Unlock p50 Latency (v0.6.1 Stock → v0.7.0 1-frame)", before: "537.3 ms", after: "324.0 ms", beforePct: 100, afterPct: 60, note: "10/10 pass · ~296 ms cam floor" },
+      { label: "Daemon Virtual Memory (VSZ)", before: "839.4 MiB", after: "269.7 MiB", beforePct: 100, afterPct: 32, note: "74.0 MB cgroup · 0 B swap" }
+    ],
     summary:
       "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Live FX608JHR v0.7.0 single-frame benchmark (N=10): 10/10 pass, p50 324.0 ms (323–1618 ms), 74.0 MB cgroup (74.1 MB peak), 269.7 MiB VSZ, 0 B swap. Historical v0.6.1 default PAM (N=3): 537.3 ms → 415.5 ms at 263.3 MiB VSZ.",
     categories: ["systems"],
@@ -121,7 +146,7 @@ export const FLAGSHIP_PROJECTS = [
       fallback: "assets/art-gaze.jpg",
       width: 1200,
       height: 750,
-      alt: "Antique brass and obsidian twin-lens optical rangefinder resting on smoked walnut with warm burgundy glass reflections representing gaze-turbo."
+      alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
     },
     metrics: [
       { label: "Upstream PRs", value: "7 merged" },
@@ -151,6 +176,10 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
     captionStat: "2.21 MiB stripped · 0 unsafe · 8 providers + custom HTTPS · 97 Rust tests",
+    fieldNoteUrl: null,
+    tryCmd: "cargo install espial",
+    pipeline: ["8 Providers / Keyring", "espial Core (53 crates)", "Snapshot Store", "Read-Only MCP", "GNOME Shell"],
+    deltas: [],
     summary:
       "Multi-account AI subscription & balance monitor in Rust (2.21 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, and a declarative custom HTTPS provider, plus a systemd daemon, zero-polling GNOME Shell extension, and read-only stdio MCP server.",
     categories: ["systems", "desktop"],
@@ -191,6 +220,10 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
     captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 844 KiB Rust Studio · 399/399 WCAG pairs",
+    fieldNoteUrl: null,
+    tryCmd: "git clone https://github.com/hamza-gouda1/bordeaux-gnome.git",
+    pipeline: ["OKLCH Tokens", "Python Generator", "GNOME / GTK3·4 / GDM", "GLSL Direct Stage", "844 KiB Studio"],
+    deltas: [],
     summary:
       "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO & DateMenu QA) with an 844 KiB Rust GTK4 Studio, 399/399 WCAG 2.1 contrast verification, and 31/31 repo checks.",
     categories: ["desktop", "systems"],
@@ -229,6 +262,10 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: false,
     eyebrow: "GNOME 46 Top-Bar Player · GLSL + PipeWire",
     captionStat: "0 fps paused · 0.19% i915 render at 165 Hz · 3.11 MiB Rust PipeWire helper · Arabic RTL Pango",
+    fieldNoteUrl: null,
+    tryCmd: "git clone https://github.com/hamza-gouda1/hippocrene.git",
+    pipeline: ["MPRIS / Spotify PKCE", "3.11 MiB PipeWire FFT", "LRCLIB + Pango RTL", "Direct-Stage GLSL", "0 fps Paused"],
+    deltas: [],
     summary:
       "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.",
     categories: ["desktop", "systems"],
@@ -268,17 +305,13 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: true,
     eyebrow: "Commercial Web · Arabic RTL B2B Wholesale",
     captionStat: "Node 22 · Express 5 · SQLite schema v4 · 91 integration + 2 E2E tests",
+    fieldNoteUrl: null,
+    pipeline: ["Arabic RTL UI", "Express 5 + CSRF", "SQLite v4 WAL", "06:00 Backups", "3× WhatsApp"],
+    deltas: [],
     summary:
       "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite integration tests, and 2 Playwright Chromium E2E tests.",
     categories: ["commercial"],
     stack: ["Node 22", "Express 5", "SQLite (schema v4)", "Arabic RTL", "CSRF + HttpOnly Auth", "Playwright E2E"],
-    media: {
-      webp: "assets/preview-b2b-catalog.webp",
-      fallback: "assets/preview-b2b-catalog.jpg",
-      width: 1200,
-      height: 750,
-      alt: "Anonymized Arabic RTL B2B wholesale catalog and order routing preview using synthetic sample data."
-    },
     metrics: [
       { label: "Stack", value: "Node 22 · Express 5" },
       { label: "Database", value: "SQLite v4 · WAL" },
@@ -292,7 +325,7 @@ export const FLAGSHIP_PROJECTS = [
       "Automated daily 06:00 SQLite WAL backups paired with 91 HTTP/SQLite integration tests and 2 Playwright Chromium E2E tests."
     ],
     architecture:
-      "Single-process Node 22 + Express 5 server backed by WAL-mode SQLite schema v4, keeping operational cost minimal with predictable local backups (anonymized preview shown; client repo private).",
+      "Single-process Node 22 + Express 5 server backed by WAL-mode SQLite schema v4, keeping operational cost minimal with predictable local backups (client repo private).",
     links: [
       { label: "Scope a Similar B2B Build", url: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" }
     ]
@@ -304,17 +337,13 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: true,
     eyebrow: "Commercial Web · Multi-Department Workflow SaaS",
     captionStat: "Next.js 16 · Prisma · PostgreSQL · 25 staff · 300 tests",
+    fieldNoteUrl: null,
+    pipeline: ["Next.js 16 + React 19", "Prisma ORM", "PostgreSQL", "Draft Engine", "Gmail Outbox"],
+    deltas: [],
     summary:
       "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging tailored to stage leadership, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
     categories: ["commercial"],
     stack: ["Next.js 16", "React 19", "Prisma", "PostgreSQL", "Gmail Outbox", "300 Tests"],
-    media: {
-      webp: "assets/preview-school-ops.webp",
-      fallback: "assets/preview-school-ops.jpg",
-      width: 1200,
-      height: 750,
-      alt: "Anonymized school operations deadline and department tracking dashboard preview using synthetic sample data."
-    },
     metrics: [
       { label: "Active Users", value: "25 staff · 6 depts" },
       { label: "Frontend", value: "Next.js 16 · React 19" },
@@ -325,7 +354,7 @@ export const FLAGSHIP_PROJECTS = [
     ],
     highlights: [
       "Replaces scattered chat spreadsheets with structured checkpoint tracking across 6 academic departments and 25 active staff accounts.",
-      "Generates drafted reminder workflows synced through Gmail outbox and backed by 300 automated tests (anonymized preview shown; client repo private)."
+      "Generates drafted reminder workflows synced through Gmail outbox and backed by 300 automated tests (client repo private)."
     ],
     architecture:
       "Type-safe Next.js 16 App Router application with Prisma ORM over PostgreSQL and automated regression coverage across workflow transitions.",
@@ -340,6 +369,9 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: true,
     eyebrow: "Private Research · Essay Evaluation & LoRA",
     captionStat: "Python workspace · Qwen3-4B SFT/KTO LoRA · 225-essay benchmark · Rubric hash provenance",
+    fieldNoteUrl: null,
+    pipeline: ["Versioned Rubrics", "Hash Provenance", "Qwen3-4B SFT/KTO", "225-Essay Eval", "Agreement Audit"],
+    deltas: [],
     summary:
       "Multi-rubric essay scoring research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated on a pre-registered 225-essay benchmark.",
     categories: ["research"],
@@ -376,6 +408,9 @@ export const FLAGSHIP_PROJECTS = [
     isPrivate: true,
     eyebrow: "Private Research · Arabic Legal Retrieval",
     captionStat: "Egyptian Legislation · Neo4j Graph · Hybrid Vector/BM25 · Indexed Citation Check",
+    fieldNoteUrl: null,
+    pipeline: ["Arabic Statutes", "Neo4j Graph", "Vector + BM25", "Cross-Encoder", "Article-ID Gate"],
+    deltas: [],
     summary:
       "Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed article IDs.",
     categories: ["research"],
@@ -411,41 +446,27 @@ export const WRITING_ARTICLES = [
   {
     slug: "rtw89-coex",
     title: "35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in rtw89",
-    meta: "Postmortem · Linux rtw89",
+    meta: "Field Note · Linux rtw89 · 4 min",
     url: "writing/rtw89-coex/",
-    keywords: "writing postmortem rtw89 rtl8852ce wifi bluetooth coexistence linux kernel 35/35"
+    keywords: "writing postmortem field note rtw89 rtl8852ce wifi bluetooth coexistence linux kernel 35/35"
   },
   {
     slug: "asusius-rust-d3cold",
-    title: "Rewriting a Linux Laptop Control App in Pure Rust Without Waking D3cold",
-    meta: "Postmortem · Asusius",
+    title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.7.0)",
+    meta: "Field Note · Asusius · 5 min",
     url: "writing/asusius-rust-d3cold/",
-    keywords: "writing postmortem asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter"
+    keywords: "writing postmortem field note asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.7.0"
+  },
+  {
+    slug: "gaze-turbo-v4l2",
+    title: "Cutting Linux IR Face Unlock from 537 ms to 324 ms (and Upstreaming 7 PRs)",
+    meta: "Field Note · gaze-turbo · 5 min",
+    url: "writing/gaze-turbo-v4l2/",
+    keywords: "writing postmortem field note gaze turbo v4l2 onnx pam latency rust 7 prs"
   }
 ];
 
-export const COMMERCIAL_WORK = [
-  {
-    slug: "fabrika",
-    title: "Fabrika — B2B Arabic RTL Wholesale Platform",
-    version: "v2.0 · Paid Client",
-    summary:
-      "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite tests, and 2 Playwright Chromium E2E tests.",
-    stack: "Node 22 · Express 5 · SQLite (schema v4) · Playwright E2E",
-    ctaLabel: "Scope a similar B2B build",
-    ctaUrl: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint"
-  },
-  {
-    slug: "stage-hub",
-    title: "Stage Hub — School Operations SaaS",
-    version: "Shipped Client · Vercel",
-    summary:
-      "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging, Gmail outbox integration, and 300 tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
-    stack: "Next.js 16 · React 19 · Prisma · PostgreSQL · 300 Tests",
-    ctaLabel: "Discuss an operations dashboard",
-    ctaUrl: "mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build"
-  }
-];
+export const COMMERCIAL_WORK = [];
 
 export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Amerged", scope: "#1099–#1102, #1119, #1317, #1318: V4L2 GREY mmap, lazy ONNX pool, wake pre-warm, dim IR skip, Rust 1.101 clippy", status: "7 Merged" },

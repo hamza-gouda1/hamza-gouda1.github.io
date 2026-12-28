@@ -16,7 +16,7 @@
       document.querySelector('meta[name="color-scheme"]').content = "dark";
     }
   </script>
-  <title>35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in rtw89 — Hamza Gouda</title>
+  <title>35/35 Firmware Refusals: Realtek RTL8852CE Coexistence in rtw89 — Hamza Gouda</title>
   <meta
     name="description"
     content="How I traced Realtek RTL8852CE Bluetooth A2DP dropouts under Wi-Fi load on Linux to 35/35 firmware policy refusals (v3 vs v7 TLV headers) and a reason-7 AP deauthentication bug."
@@ -26,7 +26,7 @@
   <link rel="preload" href="../../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="article">
-  <meta property="og:title" content="35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in rtw89">
+  <meta property="og:title" content="35/35 Firmware Refusals: Realtek RTL8852CE Coexistence in rtw89">
   <meta
     property="og:description"
     content="Tracing Realtek RTL8852CE Bluetooth A2DP dropouts (0–27% delivery) under Wi-Fi load to H2C policy rejections and a reason-7 deauthentication bug, lifting delivery to 98–100%."
@@ -53,6 +53,7 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="../../#work">Work</a>
+        <a href="../../#writing">Field Notes</a>
         <a href="../../#upstream">Upstream</a>
         <a href="../../assets/Hamza_Gouda_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
         <a href="../../#contact">Contact</a>
@@ -74,113 +75,164 @@
 
       <article>
         <header class="article-header">
-          <p class="eyebrow">Linux Kernel Postmortem &middot; rtw89</p>
+          <p class="eyebrow">Engineering Field Note &middot; Linux Kernel rtw89 &middot; 4 min read</p>
           <h1>35/35 Firmware Refusals: Debugging Realtek RTL8852CE BT/Wi-Fi Coexistence in <code>rtw89</code></h1>
           <p class="article-subtitle">
             Why stock pre-7.3 Linux kernels collapse Bluetooth A2DP delivery to 0–27% under Wi-Fi traffic on Realtek RTL8852CE hardware—and what surfaced once firmware stopped refusing H2C commands.
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
-            <span>Updated: 2026-12-15</span>
+            <span>Updated: 2026-12-28</span>
             <span>Repository: <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" target="_blank" rel="noopener" class="text-link">rtl8852ce-bt-coex v2.0.0</a></span>
           </div>
         </header>
 
-        <div class="article-body">
-          <p>
-            If you use a Linux laptop with a Realtek RTL8852CE card and Bluetooth A2DP audio starts stuttering or dropping the moment Wi-Fi pushes real traffic, the problem is not necessarily interference on 2.4 GHz or PulseAudio/PipeWire buffering. Even on <strong>5 GHz Wi-Fi</strong>, stock <code>rtw89</code> on pre-7.3 kernels can collapse A2DP delivery down to <strong>0–27%</strong> because the Wi-Fi firmware never runs coexistence TDMA at all.
-          </p>
-          <p>
-            Here is how I traced that on an ASUS TUF Gaming F16 (<code>FX608JHR</code>) running kernel <code>7.0.13-3-liquorix-amd64</code> with RTL8852CE firmware <code>0.27.125.0</code> and <code>0.27.129.4</code>.
-          </p>
-
-          <h2>1. The Symptom vs. Hardware Counters</h2>
-          <p>
-            Under a 25 Mbit/s UDP Wi-Fi load (15 s A/B/A windows compared against a separate 600 s, 37,149-frame Wi-Fi-off baseline at <code>65.1 kB/s</code>), stock <code>rtw89</code> delivered:
-          </p>
-
-          <div class="table-wrap">
-            <table class="article-table">
-              <thead>
-                <tr>
-                  <th>Condition (25 Mbit/s UDP Wi-Fi load)</th>
-                  <th>Stock <code>rtw89</code> A2DP</th>
-                  <th>Patched TDMA Delivery</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>2.4 GHz campus AP</td>
-                  <td><code>8–16%</code> byte delivery</td>
-                  <td>Re-verify pending on strict AP</td>
-                </tr>
-                <tr>
-                  <td>5 GHz campus AP (patch <code>0005</code>/<code>0006</code>)</td>
-                  <td><code>0–7%</code> byte delivery</td>
-                  <td><code>100%</code> (<code>65.1 kB/s</code>, <code>0</code> stalls &gt; 50 ms)</td>
-                </tr>
-                <tr>
-                  <td>2.4 GHz hotspot (PS-TDMA via runtime override)</td>
-                  <td><code>27%</code> byte delivery</td>
-                  <td><code>98–100%</code> (<code>63.9–65.1 kB/s</code>, <code>0</code> stalls)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            Checking <code>rtw89</code> debugfs coexistence state while streaming showed TDMA was flatly disabled (<code>type: 0, rx_flow_ctrl: 0</code>). The driver was computing coexistence policies and sending H2C commands to the Wi-Fi firmware, and the firmware was silently rejecting them.
-          </p>
-
-          <h2>2. Root Cause #1: <code>SET_CX_POLICY</code> v3 (14 B) vs. v7 (11 B)</h2>
-          <p>
-            Inspecting the H2C done-acks from <code>rtw89</code> (<code>H2C 0x10</code>/<code>0x03</code>, <code>SET_CX_POLICY</code>) showed the firmware was refusing <strong>35 out of 35</strong> policy commands (<code>17/17</code> on firmware <code>0.27.125.0</code>, <code>18/18</code> on <code>0.27.129.4</code>) with <code>ret 3</code>. Whole-table <code>SET_SLOT_TABLE</code> commands failed <strong>37 out of 37</strong> times with <code>ret 3</code> for the same reason.
-          </p>
-          <p>
-            The mismatch was in the TLV header format configured for RTL8852C on <code>&lt; v7.3</code> kernels: the driver sent the legacy <code>v3</code> 14 B layout (<code>fcxtdma</code>), whereas firmware <code>0.27.125.0</code> / <code>0.27.129.4</code> expected the <code>v7</code> 3-byte TLV header (<code>version 4</code>, 11 B). Switching the RTL8852C table descriptors in patch <code>0005</code> flipped firmware acks from <code>35/35 ret 3</code> to <strong><code>3/3 ret 0</code></strong>, and firmware TDMA began executing commanded slot policies immediately.
-          </p>
-          <p>
-            Measured impact under identical 25 Mbit/s UDP load:
-          </p>
-          <ul>
-            <li><strong>5 GHz campus AP (patch <code>0005</code>/<code>0006</code>):</strong> <strong>100%</strong> A2DP delivery (<code>65.1 kB/s</code>), <strong>0</strong> stalls &gt; 50 ms, <strong>0</strong> link drops across 4 windows.</li>
-            <li><strong>2.4 GHz hotspot (PS-TDMA via runtime override):</strong> <strong>98–100%</strong> delivery (<code>63.9–65.1 kB/s</code>), <strong>0</strong> stalls on <code>PAUTO_TD50B1</code> / <code>PAUTO_TDW1B1</code>, with <code>3.1–3.3 MB/s</code> Wi-Fi throughput maintained (<code>60–101 ms</code> ping avg).</li>
-          </ul>
-
-          <h2>3. Root Cause #2: The Reason-7 Deauth Bug Once TDMA Actually Runs</h2>
-          <p>
-            Fixing the H2C format uncovered a second bug that was invisible while firmware refused every command.
-          </p>
-          <p>
-            On a strict 2.4 GHz campus AP, once TDMA started running during <strong>idle Wi-Fi + active A2DP</strong>, <code>_action_bt_a2dp()</code> selected <code>BTC_CXP_AUTO_TD20B1</code>—which switches slots without a null-frame power-save handshake (<code>rx_flow_ctrl: 0</code>). The campus AP saw packets sent during blind BT windows as missed frames/unresponsive client behavior and deauthenticated the station with <strong>reason 7 every 8–9 seconds</strong> (3/4 windows deauthed; the 4th failed to re-associate).
-          </p>
-          <p>
-            Patch <code>0006</code> switches <code>BTC_WIDLE</code> to <code>BTC_CXP_PAUTO_TD50B1</code> (null-frame PS-TDMA), matching sibling handlers <code>_action_bt_a2dp_hid()</code> and <code>_action_bt_a2dp_pan()</code> and keeping firmware readback stable (<code>100%</code> / <code>0</code> stalls).
-          </p>
-
-          <div class="article-callout">
+        <div class="article-layout">
+          <div class="article-body">
             <p>
-              <strong>Measured caveats:</strong> On <code>7.0.13</code>, <code>fcxslots=1</code> triggers <code>dm_error_map: 0x100</code> (<code>TDMA_NONSYNC</code>) on <code>20 &lt;-&gt; 50 ms</code> slot width transitions because <code>.fcxslots = 2</code> only landed later upstream, and I still need to re-verify <code>PAUTO_TD50B1</code> on that exact campus AP plus booted <code>v7.3+</code> hardware before dropping the <code>RFC</code> tag on the 1-line upstream patch.
+              If you use a Linux laptop with a Realtek RTL8852CE card and Bluetooth A2DP audio starts stuttering or dropping the moment Wi-Fi pushes real traffic, the problem is not necessarily interference on 2.4 GHz or PulseAudio/PipeWire buffering. Even on <strong>5 GHz Wi-Fi</strong>, stock <code>rtw89</code> on pre-7.3 kernels can collapse A2DP delivery down to <strong>0–27%</strong> because the Wi-Fi firmware never runs coexistence TDMA at all.
             </p>
+            <p>
+              Here is how I traced that on an ASUS TUF Gaming F16 (<code>FX608JHR</code>) running kernel <code>7.0.13-3-liquorix-amd64</code> with RTL8852CE firmware <code>0.27.125.0</code> and <code>0.27.129.4</code>.
+            </p>
+
+            <figure class="svg-figure">
+              <svg viewBox="0 0 680 238" width="680" height="238" role="img" aria-labelledby="rtw-svg-title">
+                <title id="rtw-svg-title">RTL8852CE A2DP Byte Delivery Under 25 Mbit/s UDP Wi-Fi Load</title>
+                <text x="0" y="18" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.2">A2DP DELIVERY UNDER 25 MBIT/S UDP WI-FI LOAD</text>
+
+                <text x="0" y="54" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock rtw89 · 5 GHz campus (35/35 FW refusals)</text>
+                <rect x="0" y="64" width="560" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="64" width="39" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
+                <text x="574" y="79" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">0–7%</text>
+
+                <text x="0" y="108" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock rtw89 · 2.4 GHz hotspot</text>
+                <rect x="0" y="118" width="560" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="118" width="151" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
+                <text x="574" y="133" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">27%</text>
+
+                <text x="0" y="162" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Patched v2.0.0 · 2.4 GHz hotspot (PS-TDMA override)</text>
+                <rect x="0" y="172" width="560" height="20" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="172" width="552" height="20" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                <text x="574" y="187" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">98–100%</text>
+
+                <text x="0" y="216" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Patched v2.0.0 · 5 GHz campus (0 stalls &gt; 50 ms)</text>
+                <rect x="0" y="224" width="560" height="14" rx="5" fill="var(--surface-2)"/>
+                <rect class="svg-bar-anim" x="0" y="224" width="560" height="14" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
+                <text x="574" y="236" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">100%</text>
+              </svg>
+              <figcaption class="mono">Measured 15 s A/B/A windows against a separate 600 s, 37,149-frame Wi-Fi-off baseline (65.1 kB/s).</figcaption>
+            </figure>
+
+            <h2 id="symptom">1. The Symptom vs. Hardware Counters</h2>
+            <p>
+              Under a 25 Mbit/s UDP Wi-Fi load, stock <code>rtw89</code> delivered:
+            </p>
+
+            <div class="table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Condition (25 Mbit/s UDP Wi-Fi load)</th>
+                    <th>Stock <code>rtw89</code> A2DP</th>
+                    <th>Patched TDMA Delivery</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2.4 GHz campus AP</td>
+                    <td><code>8–16%</code> byte delivery</td>
+                    <td>Re-verify pending on strict AP</td>
+                  </tr>
+                  <tr>
+                    <td>5 GHz campus AP (patch <code>0005</code>/<code>0006</code>)</td>
+                    <td><code>0–7%</code> byte delivery</td>
+                    <td><code>100%</code> (<code>65.1 kB/s</code>, <code>0</code> stalls &gt; 50 ms)</td>
+                  </tr>
+                  <tr>
+                    <td>2.4 GHz hotspot (PS-TDMA via runtime override)</td>
+                    <td><code>27%</code> byte delivery</td>
+                    <td><code>98–100%</code> (<code>63.9–65.1 kB/s</code>, <code>0</code> stalls)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Checking <code>rtw89</code> debugfs coexistence state while streaming showed TDMA was flatly disabled (<code>type: 0, rx_flow_ctrl: 0</code>). The driver was computing coexistence policies and sending H2C commands to the Wi-Fi firmware, and the firmware was silently rejecting them.
+            </p>
+
+            <h2 id="tlv">2. Root Cause #1: <code>SET_CX_POLICY</code> v3 (14 B) vs. v7 (11 B)</h2>
+            <p>
+              Inspecting the H2C done-acks from <code>rtw89</code> (<code>H2C 0x10</code>/<code>0x03</code>, <code>SET_CX_POLICY</code>) showed the firmware was refusing <strong>35 out of 35</strong> policy commands (<code>17/17</code> on firmware <code>0.27.125.0</code>, <code>18/18</code> on <code>0.27.129.4</code>) with <code>ret 3</code>. Whole-table <code>SET_SLOT_TABLE</code> commands failed <strong>37 out of 37</strong> times with <code>ret 3</code> for the same reason.
+            </p>
+
+            <div class="tlv-grid">
+              <div class="tlv-box tlv-box--bad">
+                <strong>Stock &lt; v7.3 Descriptor (Legacy v3 · 14 B)</strong>
+                <div class="tlv-bytes mono">
+                  Header layout mismatch → 35/35 <code>SET_CX_POLICY</code> and 37/37 <code>SET_SLOT_TABLE</code> commands rejected with <code>ret 3</code>. TDMA stays off (<code>type: 0</code>).
+                </div>
+              </div>
+              <div class="tlv-box tlv-box--good">
+                <strong>Patch 0005 Descriptor (v7 TLV · 11 B)</strong>
+                <div class="tlv-bytes mono">
+                  3-byte TLV header (<code>version 4</code>) matches FW <code>0.27.125.0</code> / <code>0.27.129.4</code> → <code>3/3 ret 0</code> acks. Firmware runs TDMA immediately.
+                </div>
+              </div>
+            </div>
+
+            <ul>
+              <li><strong>5 GHz campus AP (patch <code>0005</code>/<code>0006</code>):</strong> <strong>100%</strong> A2DP delivery (<code>65.1 kB/s</code>), <strong>0</strong> stalls &gt; 50 ms, <strong>0</strong> link drops across 4 windows.</li>
+              <li><strong>2.4 GHz hotspot (PS-TDMA via runtime override):</strong> <strong>98–100%</strong> delivery (<code>63.9–65.1 kB/s</code>), <strong>0</strong> stalls on <code>PAUTO_TD50B1</code> / <code>PAUTO_TDW1B1</code>, with <code>3.1–3.3 MB/s</code> Wi-Fi throughput maintained (<code>60–101 ms</code> ping avg).</li>
+            </ul>
+
+            <h2 id="deauth">3. Root Cause #2: The Reason-7 Deauth Bug</h2>
+            <p>
+              Fixing the H2C format uncovered a second bug that was invisible while firmware refused every command.
+            </p>
+            <p>
+              On a strict 2.4 GHz campus AP, once TDMA started running during <strong>idle Wi-Fi + active A2DP</strong>, <code>_action_bt_a2dp()</code> selected <code>BTC_CXP_AUTO_TD20B1</code>—which switches slots without a null-frame power-save handshake (<code>rx_flow_ctrl: 0</code>). The campus AP treated frames sent during blind BT windows as unresponsive client behavior and deauthenticated the station with <strong>reason 7 every 8–9 seconds</strong> (3/4 windows deauthed; the 4th failed to re-associate).
+            </p>
+            <p>
+              Patch <code>0006</code> switches <code>BTC_WIDLE</code> to <code>BTC_CXP_PAUTO_TD50B1</code> (null-frame PS-TDMA), matching sibling handlers <code>_action_bt_a2dp_hid()</code> and <code>_action_bt_a2dp_pan()</code>.
+            </p>
+
+            <div class="article-callout">
+              <p>
+                <strong>Measured caveats:</strong> On <code>7.0.13</code>, <code>fcxslots=1</code> triggers <code>dm_error_map: 0x100</code> (<code>TDMA_NONSYNC</code>) on <code>20 &lt;-&gt; 50 ms</code> slot width transitions because <code>.fcxslots = 2</code> only landed later upstream, and I still need to re-verify <code>PAUTO_TD50B1</code> on that exact campus AP plus booted <code>v7.3+</code> hardware before dropping the <code>RFC</code> tag on the 1-line upstream patch.
+              </p>
+            </div>
+
+            <h2 id="mainline">4. Mainline Linux <code>v7.3+</code> Status</h2>
+            <p>
+              Mainline <code>linux</code> <code>v7.3-rc1+</code> (<code>rtw-next</code> <code>8b29fd95e2d3</code>) already carries <code>.fcxtdma = 4</code>, <code>.fcxslots = 2</code>, and <code>.fcxmreg = 2</code> for RTL8852C <code>0.27.97.0</code> / <code>0.27.130.1</code>, superseding the DKMS format patches (<code>0005</code>/<code>0007</code>) for newer kernels. However, <code>_action_bt_a2dp()</code> still selects <code>BTC_CXP_AUTO_TD20B1</code> upstream, which is why the repo also carries a <code>checkpatch.pl --strict</code>-clean <code>[PATCH RFC rtw-next]</code> patch for <code>linux-wireless</code>.
+            </p>
+
+            <h2 id="traces">Traces, Reproduction &amp; Patch Links</h2>
+            <ul>
+              <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" target="_blank" rel="noopener" class="text-link">Root cause trace (ROOT-CAUSE.md)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/MEASUREMENTS.md" target="_blank" rel="noopener" class="text-link">Packet &amp; A/B/A measurements (MEASUREMENTS.md)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/UPSTREAMING.md" target="_blank" rel="noopener" class="text-link">Upstreaming checklist (UPSTREAMING.md)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" target="_blank" rel="noopener" class="text-link">GitHub repository (rtl8852ce-bt-coex v2.0.0)</a></li>
+            </ul>
           </div>
 
-          <h2>4. Mainline Linux <code>v7.3+</code> Status</h2>
-          <p>
-            Mainline <code>linux</code> <code>v7.3-rc1+</code> (<code>rtw-next</code> <code>8b29fd95e2d3</code>) already carries <code>.fcxtdma = 4</code>, <code>.fcxslots = 2</code>, and <code>.fcxmreg = 2</code> for RTL8852C <code>0.27.97.0</code> / <code>0.27.130.1</code>, superseding the DKMS format patches (<code>0005</code>/<code>0007</code>) for newer kernels. However, <code>_action_bt_a2dp()</code> still selects <code>BTC_CXP_AUTO_TD20B1</code> upstream, which is why the repo also carries a <code>checkpatch.pl --strict</code>-clean <code>[PATCH RFC rtw-next]</code> patch for <code>linux-wireless</code>.
-          </p>
-
-          <h2>Traces, Reproduction &amp; Patch Links</h2>
-          <ul>
-            <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" target="_blank" rel="noopener" class="text-link">Root cause trace (ROOT-CAUSE.md)</a></li>
-            <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/MEASUREMENTS.md" target="_blank" rel="noopener" class="text-link">Packet &amp; A/B/A measurements (MEASUREMENTS.md)</a></li>
-            <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/UPSTREAMING.md" target="_blank" rel="noopener" class="text-link">Upstreaming checklist (UPSTREAMING.md)</a></li>
-            <li><a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" target="_blank" rel="noopener" class="text-link">GitHub repository (rtl8852ce-bt-coex v2.0.0)</a></li>
-          </ul>
+          <aside class="article-toc" aria-label="On this page">
+            <p class="toc-kicker mono">Field Note · 4 min</p>
+            <ol>
+              <li><a href="#symptom">1. Symptom &amp; Counters</a></li>
+              <li><a href="#tlv">2. v3 vs v7 TLV Header</a></li>
+              <li><a href="#deauth">3. Reason-7 Deauth Bug</a></li>
+              <li><a href="#mainline">4. Mainline v7.3+ Status</a></li>
+              <li><a href="#traces">Traces &amp; Patches</a></li>
+            </ol>
+          </aside>
         </div>
 
-        <nav class="article-nav" aria-label="Postmortem navigation">
+        <nav class="article-nav" aria-label="Field Note navigation">
           <a href="../../" class="text-link">&larr; Portfolio Overview</a>
-          <a href="../asusius-rust-d3cold/" class="text-link">Next: Moving a Linux Control App to Pure Rust Without Waking D3cold &rarr;</a>
+          <a href="../asusius-rust-d3cold/" class="text-link">Next: Asusius Pure Rust &amp; D3cold &rarr;</a>
         </nav>
       </article>
     </div>
@@ -188,7 +240,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Hamza Gouda &middot; Systems, Linux Kernel &amp; Applied AI Engineer</span>
+      <span>Hamza Gouda &middot; Systems, Rust &amp; AI Infrastructure Engineer</span>
       <span class="mono">Cairo, Egypt &middot; hraafat357@gmail.com</span>
     </div>
   </footer>
