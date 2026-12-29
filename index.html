@@ -216,6 +216,7 @@
             </div>
 
             <div class="deck-tabs" role="tablist" aria-label="Engineering tracks">
+              <span class="deck-tab-glider" aria-hidden="true"></span>
               <button type="button" class="deck-tab mono" id="deck-tab-kernel" role="tab" aria-selected="true" aria-controls="deck-panel-kernel" data-deck-tab="kernel" tabindex="0">Core Systems</button>
               <button type="button" class="deck-tab mono" id="deck-tab-upstream" role="tab" aria-selected="false" aria-controls="deck-panel-upstream" data-deck-tab="upstream" tabindex="-1">Upstream OSS</button>
               <button type="button" class="deck-tab mono" id="deck-tab-ai" role="tab" aria-selected="false" aria-controls="deck-panel-ai" data-deck-tab="ai" tabindex="-1">Kernel &amp; Vision</button>
@@ -223,7 +224,7 @@
             </div>
 
             <div class="deck-panels">
-              <div class="deck-panel" id="deck-panel-kernel" role="tabpanel" aria-labelledby="deck-tab-kernel" data-deck-panel="kernel">
+              <div class="deck-panel" id="deck-panel-kernel" role="tabpanel" aria-labelledby="deck-tab-kernel" data-deck-panel="kernel" data-deck-pos="active">
                 <button type="button" class="deck-row" data-deck-project="asusius">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Asusius v1.7.0</strong>
@@ -263,7 +264,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" hidden inert aria-hidden="true">
+              <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" data-deck-pos="after" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row deck-row--compact" data-deck-pr="gaze-1102">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">gaze#1102 · Merged</strong>
@@ -298,7 +299,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" hidden inert aria-hidden="true">
+              <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" data-deck-pos="after" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row" data-deck-project="rtl8852ce-bt-coex">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">RTL8852CE Coex</strong>
@@ -338,7 +339,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" hidden inert aria-hidden="true">
+              <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" data-deck-pos="after" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row" data-deck-project="hippocrene">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Hippocrene v0.1.8</strong>
@@ -435,7 +436,7 @@
             </div>
           </button>
           <div id="explain-asusius" class="telemetry-note" hidden aria-labelledby="pop-asusius-title">
-            <p class="eyebrow" id="pop-asusius-title">Plain English · Asusius v1.7.0</p>
+            <p class="eyebrow" id="pop-asusius-title">Summary · Asusius v1.7.0</p>
             <p class="pop-copy">
               Laptop control tools run quietly in the background all day — heavy ones eat hundreds of megabytes of RAM and accidentally wake the discrete GPU, draining battery. Rewriting Asusius from Python into pure Rust cut background memory by 98.2% and leaves the RTX GPU completely asleep when idle.
             </p>
@@ -478,7 +479,7 @@
             </div>
           </button>
           <div id="explain-rtw89" class="telemetry-note" hidden aria-labelledby="pop-rtw89-title">
-            <p class="eyebrow" id="pop-rtw89-title">Plain English · Realtek rtw89 Kernel</p>
+            <p class="eyebrow" id="pop-rtw89-title">Summary · Realtek rtw89 Kernel</p>
             <p class="pop-copy">
               On Linux laptops with Realtek RTL8852CE cards, Bluetooth headphones drop out whenever Wi-Fi gets busy because the Wi-Fi firmware silently ignores coexistence rules. I traced 35 out of 35 rejected commands, fixed the Linux kernel packet header, and restored 100% glitch-free audio under 25 Mbit/s Wi-Fi load.
             </p>
@@ -523,7 +524,7 @@
             </div>
           </button>
           <div id="explain-gaze" class="telemetry-note" hidden aria-labelledby="pop-gaze-title">
-            <p class="eyebrow" id="pop-gaze-title">Plain English · gaze-turbo</p>
+            <p class="eyebrow" id="pop-gaze-title">Summary · gaze-turbo</p>
             <p class="pop-copy">
               Linux infrared face unlock (like Windows Hello) used to freeze for over half a second on every login or sudo prompt. By reading raw infrared frames directly from the camera and keeping AI model sessions warm, I cut unlock time by 40% (near the ~296 ms physical camera floor) and merged 7 fixes upstream.
             </p>

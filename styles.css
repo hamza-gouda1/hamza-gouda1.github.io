@@ -895,6 +895,7 @@ h3 {
 }
 
 .deck-tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
@@ -905,7 +906,36 @@ h3 {
   margin-bottom: 12px;
 }
 
+.deck-tab-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--surface-2);
+  border: 1px solid light-dark(rgba(115, 83, 29, 0.42), rgba(198, 161, 91, 0.42));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.7), rgba(242, 236, 228, 0.08)),
+    0 2px 8px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.28));
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  width: var(--tw, 0px);
+  height: var(--th, 0px);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.deck-tabs.has-glider .deck-tab-glider {
+  opacity: 1;
+}
+
 .deck-tab {
+  position: relative;
+  z-index: 1;
   padding: 7px 6px;
   border-radius: 6px;
   font-size: 11px;
@@ -929,8 +959,14 @@ h3 {
   font-weight: 500;
 }
 
+.deck-tabs.has-glider .deck-tab[aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
 .deck-panels {
   display: grid;
+  overflow: hidden;
 }
 
 .deck-panel {
@@ -938,7 +974,13 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: opacity 160ms ease;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 240ms allow-discrete;
 }
 
 .deck-panel .deck-foot {
@@ -950,6 +992,14 @@ h3 {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+.deck-panel[data-deck-pos="before"] {
+  transform: translate3d(-18px, 0, 0) scale(0.99);
+}
+
+.deck-panel[data-deck-pos="after"] {
+  transform: translate3d(18px, 0, 0) scale(0.99);
 }
 
 .deck-row {
@@ -3213,6 +3263,7 @@ mark.cmd-hl {
   .btn-arrow,
   .cv-pill,
   .cv-pill-ext,
+  .deck-tab-glider,
   .deck-panel,
   .deck-row,
   .deck-tab,
@@ -3224,6 +3275,10 @@ mark.cmd-hl {
   .telemetry-chevron {
     transition: none !important;
     animation: none !important;
+  }
+  .deck-panel[data-deck-pos="before"],
+  .deck-panel[data-deck-pos="after"] {
+    transform: none !important;
   }
 }
 

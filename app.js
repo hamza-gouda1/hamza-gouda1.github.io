@@ -752,33 +752,62 @@ function initEngagementCards() {
 function initHeroDeck() {
   const deck = document.querySelector(".hero-deck");
   if (!deck) return;
+  const tabList = deck.querySelector(".deck-tabs");
   const tabs = Array.from(deck.querySelectorAll(".deck-tab[data-deck-tab]"));
   const panels = Array.from(deck.querySelectorAll(".deck-panel[data-deck-panel]"));
   const indexEl = document.getElementById("deck-index");
 
+  const positionGlider = (target) => {
+    if (!tabList || !target) return;
+    const listRect = tabList.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const cs = getComputedStyle(tabList);
+    const bl = parseFloat(cs.borderLeftWidth) || 0;
+    const bt = parseFloat(cs.borderTopWidth) || 0;
+    tabList.style.setProperty("--tx", `${(targetRect.left - listRect.left - bl).toFixed(2)}px`);
+    tabList.style.setProperty("--ty", `${(targetRect.top - listRect.top - bt).toFixed(2)}px`);
+    tabList.style.setProperty("--tw", `${targetRect.width.toFixed(2)}px`);
+    tabList.style.setProperty("--th", `${targetRect.height.toFixed(2)}px`);
+    tabList.classList.add("has-glider");
+  };
+
+  let activeTab = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+  let resizeRaf = 0;
+
   const activateTab = (nextTab, focusTab = false) => {
     const key = nextTab.dataset.deckTab;
     const idx = tabs.indexOf(nextTab);
-    const apply = () => {
-      tabs.forEach((tab) => {
-        const selected = tab === nextTab;
-        tab.setAttribute("aria-selected", selected ? "true" : "false");
-        tab.setAttribute("tabindex", selected ? "0" : "-1");
-      });
-      panels.forEach((panel) => {
-        const isHidden = panel.dataset.deckPanel !== key;
-        panel.hidden = isHidden;
-        panel.inert = isHidden;
-        panel.setAttribute("aria-hidden", isHidden ? "true" : "false");
-      });
-      if (indexEl && idx >= 0) {
-        indexEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
-      }
-      if (focusTab) nextTab.focus();
-    };
-
-    runFilterViewTransition(apply);
+    activeTab = nextTab;
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.setAttribute("tabindex", selected ? "0" : "-1");
+    });
+    panels.forEach((panel, pIdx) => {
+      const isHidden = panel.dataset.deckPanel !== key;
+      panel.dataset.deckPos = pIdx < idx ? "before" : pIdx > idx ? "after" : "active";
+      panel.hidden = isHidden;
+      panel.inert = isHidden;
+      panel.setAttribute("aria-hidden", isHidden ? "true" : "false");
+    });
+    if (indexEl && idx >= 0) {
+      indexEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
+    }
+    positionGlider(nextTab);
+    if (focusTab) nextTab.focus();
   };
+
+  requestAnimationFrame(() => positionGlider(activeTab));
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => positionGlider(activeTab));
+  }
+  window.addEventListener("resize", () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      positionGlider(activeTab);
+    });
+  }, { passive: true });
 
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
@@ -1225,7 +1254,7 @@ function initTelemetryNotes() {
     .map((btn) => {
       const id = btn.dataset.telemetryTarget;
       const note = id ? document.getElementById(id) : null;
-      return note ? { btn, note } : null;
+      return note ? { btn, note, slot: btn.closest(".telemetry-slot") || btn.parentElement } : null;
     })
     .filter(Boolean);
   if (!pairs.length) return;
@@ -1244,6 +1273,13 @@ function initTelemetryNotes() {
       setOpen(pair, !currentlyOpen);
     });
   }
+
+  document.addEventListener("click", (event) => {
+    const openPair = pairs.find((p) => p.btn.getAttribute("aria-expanded") === "true");
+    if (!openPair) return;
+    if (event.target instanceof Node && openPair.slot?.contains(event.target)) return;
+    setOpen(openPair, false);
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
