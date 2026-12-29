@@ -27,7 +27,7 @@ export const FLAGSHIP_PROJECTS = [
     version: "v1.7.0",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware Control · Direct /sys + USB HID + GTK4 + MCP",
-    captionStat: "5.55 MiB live daemon · Direct /sys + USB HID Aura · 2,689 Rust · 1,025 GJS tests",
+    captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,689 Rust · 1,025 GJS tests",
     fieldNoteUrl: "writing/asusius-rust-d3cold/",
     fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
     fieldNoteReadTime: "5 min read",
@@ -35,26 +35,26 @@ export const FLAGSHIP_PROJECTS = [
     tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.7.0/asusius_1.7.0_amd64.deb && sudo apt install ./asusius_1.7.0_amd64.deb",
     tryNote: "SLSA v1 attested .deb from GitHub Releases. Preview safely without ASUS hardware via ASUSIUS_FAKE_WORLD=1 asusius-gui.",
     pipeline: [
-      { label: "GTK4 / Adwaita", detail: "21-page pure-Rust reactive UI isolated from hardware writes and QA harness code (--features qa)." },
-      { label: "Unix Socket IPC", detail: "Typed ConfigPatch messages travel over a local Unix domain socket with strict schema validation." },
-      { label: "asusiusd (5.55 MiB)", detail: "Live background daemon holding 0 /dev/nvidia* FDs so hybrid RTX GPUs stay parked in D3cold." },
-      { label: "Direct /sys + USB HID", detail: "Reads/writes kernel sysfs, asus-armoury, and USB HID Aura packets directly (asusd strictly optional)." },
-      { label: "321 KiB polkit", detail: "Minimal forbid(unsafe_code) privilege helper scoped exclusively to validated root sysfs mutations." }
+      { label: "GTK4 / Adwaita", detail: "21-page pure-Rust reactive UI (Cairo default, MAX_LIVE_PAGES=2 LRU) isolated from QA harness code (--features qa)." },
+      { label: "v1 NDJSON IPC", detail: "ipc.sock carries v1 NDJSON IpcOp/IpcEventKind frames guarded by flock, atomic 0700/0600 staging, and kernel SO_PEERCRED UID checks." },
+      { label: "asusiusd (5.97 MiB)", detail: "Live daemon (v1.5.8 baseline) holding 0 /dev/nvidia* FDs so hybrid RTX GPUs stay parked in D3cold; 0.033% idle CPU." },
+      { label: "Direct /sys + USB HID", detail: "Reads/writes kernel sysfs, asus-armoury, passive evdev 4/5-finger gestures, and USB HID Aura packets directly (asusd optional)." },
+      { label: "321 KiB polkit + MCP", detail: "5/6 crates enforce #![forbid(unsafe_code)]. 24-tool hardened MCP server with prompt-injection sanitization and dual 0600 audit logs." }
     ],
     deltas: [
       {
-        label: "Daemon Memory (Python → Pure Rust)",
-        before: "314 MiB",
-        after: "5.55 MiB",
+        label: "Matched GUI Private Heap (Pss_Anon)",
+        before: "208.2 MiB",
+        after: "20.23 MiB",
         beforePct: 100,
-        afterPct: 4,
-        beforeNum: 314,
-        afterNum: 5.55,
+        afterPct: 10,
+        beforeNum: 208.2,
+        afterNum: 20.23,
         decimals: 2,
         unit: " MiB",
-        note: "−98.2% RSS · 0 dGPU FDs",
-        beforeExplain: "The earlier Python + PyGObject UI kept 314 MiB resident in RAM and risked poking NVIDIA nodes while idle.",
-        afterExplain: "Pure-Rust asusiusd idles at 5.55 MiB VmRSS (3.19 MiB PSS) with 0 /dev/nvidia* file descriptors, leaving the dGPU asleep in D3cold."
+        note: "−90.3% Pss_Anon · 0 B swap",
+        beforeExplain: "The earlier Python + PyGObject GUI (v0.4.0 Cairo) held 261.1 MiB RSS, 208.2 MiB private heap, and 125.4 MiB swap.",
+        afterExplain: "Pure-Rust GTK4 v1.7.0 runs at 73.79 MiB RSS / 37.00 MiB PSS / 20.23 MiB Pss_Anon with 0 B swap; live asusiusd idles at 5.97 MiB RSS (v1.5.8) with 0 /dev/nvidia* FDs."
       },
       {
         label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)",
@@ -72,9 +72,9 @@ export const FLAGSHIP_PROJECTS = [
       }
     ],
     summary:
-      "ASUS TUF/ROG Linux hardware suite in pure Rust: Standalone Phase 2 direct /sys + USB HID Aura + expanded asus-armoury + least-privilege udev rules (asusd optional), live daemon at 5.55 MiB VmRSS (3.19 MiB PSS, zero idle /dev/nvidia* FDs in D3cold, v1.6.0 baseline), 24.1–35.8 ms PPD switching (30.5–54.2 ms RGB), cardwire GPU switching with legacy supergfxd fallback, APT/dnf/pacman/zypper updates parity, attested prebuilt .deb releases, 21-page Bordeaux GTK4/Libadwaita UI, 321 KiB forbid(unsafe_code) helper, deterministic EGO bundler, and approval-gated MCP server.",
+      "Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates #![forbid(unsafe_code)]): direct /sys + USB HID Aura + cardwire rebootless GPU switching (asusd optional), 5.97 MiB live daemon RSS (v1.5.8, 0 /dev/nvidia* FDs in D3cold), 124.5× faster CLI startup, passive evdev 4/5-finger gestures, a 24-tool hardened MCP server, SLSA-attested .deb releases, and 3,819 verified checks.",
     categories: ["systems", "desktop"],
-    stack: ["Rust Workspace", "Direct /sys + udev", "GTK 4 / Libadwaita", "cardwire D-Bus", "GNOME Quick Settings", "MCP Server", "SLSA CI"],
+    stack: ["Rust Workspace (5/6 0 unsafe)", "Direct /sys + USB HID", "GTK 4 / Libadwaita", "cardwire D-Bus", "24-Tool Hardened MCP", "SLSA CI · Deb/RPM/Arch/Nix"],
     media: {
       webp: "assets/asusius-ui.webp",
       fallback: "assets/asusius-ui.jpg",
@@ -83,21 +83,21 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Asusius dashboard on an ASUS TUF Gaming F16 showing CPU temperature, fan speed, GPU status and battery charge."
     },
     metrics: [
-      { label: "Live Daemon", value: "5.55 MiB RSS · 3.19 MiB PSS" },
-      { label: "Switch Latency", value: "24.1–35.8 ms · RGB 30.5–54.2 ms" },
-      { label: "GPU Backend", value: "cardwire + supergfxd fallback" },
+      { label: "Live Daemon (v1.5.8)", value: "5.97 MiB RSS · 3.64 MiB PSS" },
+      { label: "CLI / MCP Startup", value: "0.62 ms (124.5×) · 1.00 ms (58.4×)" },
+      { label: "GUI Private Heap", value: "208.2 → 20.23 MiB (0 B swap)" },
       { label: "Automated Suites", value: "2,689 Rust · 1,025 GJS" },
-      { label: "Wayland UI QA", value: "105/105 Mutter pass" },
-      { label: "Polkit Helper", value: "321 KiB · 0 unsafe" }
+      { label: "Wayland UI QA", value: "105/105 Mutter (5 viewports)" },
+      { label: "Safety & Audit", value: "5/6 crates 0 unsafe · 44/44 tel" }
     ],
     highlights: [
-      "Standalone Phase 2 adds direct USB HID Aura discovery/packets (hid.rs, excluding LampArray PID 0x19B6), expanded asus-armoury metadata/bounds, AC/battery keyboard idle controls, DMI quirks, and least-privilege udev/sysusers rules alongside the 321 KiB forbid(unsafe_code) polkit helper (asusd optional).",
-      "Live v1.6.0 FX608JHR daemon baseline measures 5.55 MiB VmRSS (3.19 MiB PSS, 0.73 MiB Pss_Anon, 0 kB SwapPss, 4 threads with POLLPRI watcher) with zero idle /dev/nvidia* descriptors so hybrid dGPUs stay in D3cold.",
-      "Non-APT Updates parity (dnf4/dnf5, pacman, zypper with DOCTYPE/ENTITY rejection), PackageKitBackend bounded unreachable-host retry, deb822/IPv6/proxy preflight hardening, cardwire GPU-mode backend with legacy supergfxd fallback, and SLSA v1 attested prebuilt .deb packages.",
-      "21-page GTK4/Libadwaita UI (v1.7.0 --measure peak: 73.79 MiB RSS / 37.00 MiB PSS; 5-sweep --soak: 74.55 MiB RSS / +0.37 MiB drift) passes 105/105 isolated headless Mutter layout checks, 2,689 Rust tests, and 1,025 GJS assertions across 7 suites (deterministic EGO bundler)."
+      "5 of 6 crates enforce #![forbid(unsafe_code)] (unsafe confined to 5 narrow FFI/ioctl islands in asusius-sys). Daemon alone dropped from Python 21.41 MiB to Rust 4.46 MiB (temp XDG, −79%) and idles live at 5.97 MiB VmRSS / 3.64 MiB PSS / 0.56 MiB Pss_Anon (v1.5.8, 0.033% idle CPU, 0 /dev/nvidia* FDs).",
+      "CLI startup dropped 77.17 → 0.62 ms (124.5×), MCP init 58.38 → 1.00 ms (58.4×), and systemd-oomd kills (290.9 MiB peak) were eliminated (17.6 MiB cgroup peak via serialized updates + trim_heap()).",
+      "24-tool MCP server (2025-06-18) enforces prompt-injection sanitization, dual 0600 audit logs, parameter-hash approvals, and Revoke all kill switch. IPC speaks v1 NDJSON over flock + SO_PEERCRED Unix sockets.",
+      "Includes passive evdev MT Protocol B 4/5-finger gestures (0.00% idle CPU, 20 bindings), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, 44/44 independent telemetry checks, 2,689 Rust tests, 1,025 GJS assertions, and 105/105 Mutter QA."
     ],
     architecture:
-      "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic ConfigPatch writes, polkit elevation, and GTK4 UI state.",
+      "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic config.json ConfigPatch writes, v1 NDJSON SO_PEERCRED IPC, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
       { label: "Releases (v1.7.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" },
@@ -112,19 +112,19 @@ export const FLAGSHIP_PROJECTS = [
     version: "v2.0.0",
     isPrivate: false,
     eyebrow: "Linux Kernel · rtw89 Firmware Boundary",
-    captionStat: "35/35 stock FW refusals · 5 GHz 0–7% → 100% · 2.4 GHz hotspot 27% → 98–100% · 7 kernel patches",
+    captionStat: "35/35 stock FW refusals · 5 GHz & 2.4 GHz 40 MHz home AP 100% · hotspot 98–100% · 117 checks",
     fieldNoteUrl: "writing/rtw89-coex/",
     fieldNoteTitle: "35/35 Firmware Refusals in Realtek rtw89",
     fieldNoteReadTime: "4 min read",
     tryLabel: "Clone Official Kernel Patch Repo",
     tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/rtl8852ce-bt-coex.git",
-    tryNote: "Includes pre-7.3 DKMS patches, bt-afh-guard, and checkpatch-clean [PATCH RFC rtw-next] for v7.3+.",
+    tryNote: "Includes 7 DKMS patches (0001–0007), hci-acl-capture.py, bt-afh-guard, and 1 checkpatch-clean [PATCH RFC rtw-next] for v7.3+.",
     pipeline: [
       { label: "A2DP Stream", detail: "PipeWire/BlueZ transmits stereo Bluetooth audio frames alongside 25 Mbit/s UDP Wi-Fi load." },
       { label: "rtw89 Driver", detail: "Linux kernel Wi-Fi driver computes coexistence policy structs and dispatches H2C commands." },
-      { label: "v7 11 B H2C TLV", detail: "Patch 0005 aligns the 3-byte TLV header so FW 0.27.125.0/129.4 accepts policies (3/3 ret 0 acks)." },
+      { label: "v7 11 B H2C TLV", detail: "Patch 0005 aligns the 3-byte TLV header (FW 0.27.129.4: 3/3 ret 0 sweeps; 0.27.125.0: 2/2 5 GHz)." },
       { label: "Firmware TDMA", detail: "Card firmware schedules time-division slots cleanly between Wi-Fi bursts and Bluetooth audio." },
-      { label: "100% Delivery", detail: "Restores 65.1 kB/s 5 GHz A2DP delivery with zero stalls > 50 ms across 15 s A/B/A windows." }
+      { label: "100% Delivery", detail: "Restores 65.1 kB/s A2DP on 5 GHz campus & 2.4 GHz 40 MHz home AP (0 stalls > 50 ms)." }
     ],
     deltas: [
       {
@@ -138,8 +138,8 @@ export const FLAGSHIP_PROJECTS = [
         decimals: 0,
         unit: "%",
         note: "0 stalls > 50 ms",
-        beforeExplain: "Stock rtw89 sent legacy 14 B v3 headers; firmware refused 35/35 SET_CX_POLICY commands with ret 3, collapsing audio to 0–7%.",
-        afterExplain: "Aligning the 11 B v7 TLV header got 3/3 firmware acks and restored 100% glitch-free A2DP (0 stalls > 50 ms)."
+        beforeExplain: "Stock rtw89 sent legacy 14 B v3 headers; firmware refused 35/35 SET_CX_POLICY and 37/37 SET_SLOT_TABLE commands with ret 3.",
+        afterExplain: "Aligning the 11 B v7 TLV header got firmware acks and restored 100% A2DP (0 stalls > 50 ms) on 5 GHz campus and 2.4 GHz 40 MHz home APs."
       },
       {
         label: "2.4 GHz Hotspot A2DP (PS-TDMA Override)",
@@ -151,34 +151,35 @@ export const FLAGSHIP_PROJECTS = [
         afterNum: 99,
         decimals: 0,
         unit: "%",
-        note: "63.9–65.1 kB/s",
+        note: "TD50B1/W1: 100%, 0 stalls",
         beforeExplain: "Without PS-TDMA scheduling under heavy 2.4 GHz traffic, Bluetooth headphones dropped 73% of audio frames.",
-        afterExplain: "Null-frame PS-TDMA scheduling restored 98–100% delivery (63.9–65.1 kB/s) while keeping 3.1–3.3 MB/s Wi-Fi throughput."
+        afterExplain: "PAUTO_TD20B1 hit 98–99% (1–2 stalls) and PAUTO_TD50B1 / TDW1B1 hit 100% (0 stalls, 65.1 kB/s) while keeping 3.1–3.3 MB/s Wi-Fi."
       }
     ],
     summary:
-      "Traced Realtek RTL8852CE Bluetooth A2DP dropouts under 25 Mbit/s Wi-Fi load on FX608JHR to 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header mismatch). Patched kernel builds lifted 5 GHz campus delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with PS-TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest remains pending.",
+      "Traced Realtek RTL8852CE Bluetooth A2DP dropouts under 25 Mbit/s UDP Wi-Fi load to 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header) and a reason-7 AP deauth bug. Patched builds restored 100% A2DP on 5 GHz campus and 2.4 GHz 40 MHz home APs (0 stalls) and 98–100% on hotspot, shipping 7 DKMS patches, a 1-line checkpatch-clean rtw-next RFC, and 117 automated checks.",
     categories: ["systems"],
-    stack: ["Linux Kernel C", "rtw89 / H2C", "checkpatch --strict", "BlueZ / A2DP", "DKMS", "mainline v7.3+ (inspected)"],
+    stack: ["Linux Kernel C", "rtw89 / H2C", "checkpatch --strict", "hci-acl-capture.py", "DKMS (7+1 patches)", "117 checks"],
     media: {
       webp: "assets/art-rtl8852ce.webp",
       fallback: "assets/art-rtl8852ce.jpg",
-      width: 1200,
-      height: 750,
+      width: 1120,
+      height: 630,
       alt: "Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence."
     },
     metrics: [
-      { label: "Stock FW Refusals", value: "35/35 -> 3/3 ok" },
-      { label: "5 GHz Campus (0005/06)", value: "0–7% -> 100%" },
-      { label: "2.4 GHz Hotspot (TDMA)", value: "27% -> 98–100%" },
-      { label: "2.4 GHz Campus AP", value: "8–16% (retest pending)" },
-      { label: "Baseline Trace", value: "37,149 ACL (600 s)" },
-      { label: "Kernel Patches", value: "7 checkpatch clean" }
+      { label: "Stock FW Refusals", value: "35/35 policy · 37/37 slots" },
+      { label: "5 GHz Campus (0005/06)", value: "0–7% → 100% (0 stalls)" },
+      { label: "2.4 GHz 40 MHz Home", value: "100% · 0 link events" },
+      { label: "2.4 GHz Hotspot", value: "27% → 98–100%" },
+      { label: "Kernel Patches", value: "7 DKMS + 1 RFC patch" },
+      { label: "Test Harness", value: "117 automated checks" }
     ],
     highlights: [
-      "H2C done-acks proved RTL8852CE firmware 0.27.125.0 and 0.27.129.4 rejected 35/35 stock SET_CX_POLICY commands with ret 3 until patch 0005 aligned the 11 B v7 TLV header (3/3 accepted).",
-      "Under 25 Mbit/s UDP Wi-Fi load (15 s A/B/A windows against a separate 600 s, 37,149-frame 65.1 kB/s baseline): 5 GHz campus rose from 0–7% to 100%, and 2.4 GHz hotspot rose from 27% to 98–100% with zero stalls.",
-      "Uncovered a second reason-7 deauthentication bug on strict 2.4 GHz APs when idle Wi-Fi selected AUTO_TD20B1 without null-frame power save; PAUTO_TD50B1 patch retest on that AP and booted v7.3+ hardware check are pending."
+      "H2C done-acks proved firmware rejected 35/35 SET_CX_POLICY and 37/37 SET_SLOT_TABLE commands with ret 3 until patch 0005 aligned the 11 B v7 TLV header (FW 0.27.129.4: 3/3 ret 0 sweeps; 0.27.125.0: 2/2 on 5 GHz).",
+      "Under 25 Mbit/s UDP Wi-Fi load (interleaved 15 s A/B/A windows against each run's 65.1 kB/s Wi-Fi-off baseline): 5 GHz campus hit 100% (0 stalls), 2.4 GHz 40 MHz home AP (2026-12-07) hit 100% (0 stalls, 0% ping loss, 3,351 kB/s UDP), and hotspot hit 98–100%. (A separate 600 s, 37,149-frame idle-ish Wi-Fi trace saw 488 stalls / 74.0 s starved.)",
+      "Fixed a kernel use-after-free oops on module reload (patch 0004, 28 oopses on Nov 21), exposed a C2H MREG length mismatch (retracting an earlier September artifact), and built a decoder-free hci-acl-capture.py recorder bypassing a BlueZ 5.72 btmon glibc fortify crash.",
+      "Ships 7 checkpatch-clean DKMS patches + 1 standalone checkpatch --strict clean [PATCH RFC rtw-next] (0 errors/warnings) addressing the reason-7 AP deauth bug. Strict 2.4 GHz campus AP retest and booted v7.3+ check remain pending."
     ],
     architecture:
       "Separates the TLV format fix for pre-7.3 kernels (DKMS v2.0.0) from the 1-line checkpatch-clean [PATCH RFC rtw-next] PS-TDMA change inspected against mainline v7.3-rc1+.",
@@ -194,54 +195,54 @@ export const FLAGSHIP_PROJECTS = [
     version: "v0.7.0 base",
     isPrivate: false,
     eyebrow: "Rust Biometric Latency · 7 Merged Upstream PRs",
-    captionStat: "7 PRs merged in GunduLabs/gaze · live v0.7.0 p50 324.0 ms · 74.0 MB cgroup · 269.7 MiB VSZ",
+    captionStat: "7 PRs merged · ~830 → 324.0 ms (−61%) · 4.56 GiB → 269.7 MiB VSZ · +11 KiB delta",
     fieldNoteUrl: "writing/gaze-turbo-v4l2/",
-    fieldNoteTitle: "Cutting Linux IR Face Unlock from 537 ms to 324 ms",
+    fieldNoteTitle: "Cutting Linux IR Face Unlock from ~830 ms to 324 ms",
     fieldNoteReadTime: "5 min read",
-    tryLabel: "Install Overlay from GitHub (v0.7.0 base)",
-    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/gaze-turbo.git && cd gaze-turbo && sudo ./scripts/install-local.sh",
-    tryNote: "Installs systemd drop-in, uvcvideo wake udev rule, and includes 1-command rollback-stock.sh.",
+    tryLabel: "Build & Install Overlay (Requires GunduLabs/gaze v0.7.0+)",
+    tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/gaze-turbo.git && cd gaze-turbo && cargo build --release --locked -p gazed && ./scripts/install-local.sh --skip-build --usb-wake 3277:0096",
+    tryNote: "Requires upstream GunduLabs/gaze v0.7.0+ installed first. Build as regular user (never sudo cargo build). Includes rollback-stock.sh.",
     pipeline: [
       { label: "3277:0096 IR Cam", detail: "Active-strobe monochrome IR camera runs 640×360 GREY @ 15.0 fps (~296 ms physical UVC boot floor)." },
-      { label: "V4L2 mmap GREY", detail: "Reads monochrome IR frames straight from kernel mmap buffers without BGR-to-RGB pixel copies." },
-      { label: "Strobe Gate", detail: "Confirms active emitter modulation (strobe_delta=70) and skips steady-dim frames with zero allocation." },
-      { label: "Shared ONNX Pool", detail: "Lazily loads only needed models onto a shared 4-thread ORT pool with reused scratch tensors." },
-      { label: "324 ms Unlock", detail: "Returns PAM auth in 324.0 ms median (10/10 pass) inside a 74.0 MB cgroup and 269.7 MiB VSZ." }
+      { label: "Stage 1: Upstream PRs", detail: "5 PRs (#1099–#1102, #1119) cut v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ) to v0.6.1 (537.3 ms, 9 threads, 839.4 MiB)." },
+      { label: "Stage 2: Strobe Overlay", detail: "4-file (+11 KiB) fork adds active-IR strobe liveness, 1.5% clip margin, parallel lid+seat preflight, and MALLOC_ARENA_MAX=2." },
+      { label: "TPM / PAM Isolation", detail: "Preserves TPM-sealed AES-256-GCM templates and check-pam-link.sh zero-ORT linkage in libpam_gaze.so." },
+      { label: "324.0 ms / 269.7 MiB", detail: "Reaches 415.5 ms default 2-frame PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (N=10, 74.0 MB cgroup)." }
     ],
     deltas: [
       {
-        label: "Unlock p50 Latency (v0.6.1 Stock → v0.7.0 1-frame)",
-        before: "537.3 ms",
+        label: "Unlock p50 Latency (v0.5.3 → Stage 1 → Stage 2)",
+        before: "~830 ms",
         after: "324.0 ms",
         beforePct: 100,
-        afterPct: 60,
-        beforeNum: 537.3,
+        afterPct: 39,
+        beforeNum: 830,
         afterNum: 324.0,
         decimals: 1,
         unit: " ms",
-        note: "10/10 pass · ~296 ms cam floor",
-        beforeExplain: "Cold ONNX session creation, redundant BGR conversions, and serialized D-Bus checks stalled sudo/login prompts for > 0.5 s.",
-        afterExplain: "Direct V4L2 GREY mmap, warm shared ONNX pools, and active-IR strobe cut median unlock to 324.0 ms (near the ~296 ms camera floor)."
+        note: "−61% total · ~296 ms cam floor",
+        beforeExplain: "Stock v0.5.3 held 65 threads and 4.56 GiB VSZ, spending ~830 ms (777–896 ms, spikes >2 s) per unlock before the 5 upstream PRs landed.",
+        afterExplain: "Stage 1 cut to 537.3 ms PAM (539.0 ms CLI). Stage 2's 4-file overlay reached 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (v0.7.0, N=10)."
       },
       {
-        label: "Daemon Virtual Memory (VSZ)",
-        before: "839.4 MiB",
+        label: "Daemon Virtual Memory (v0.5.3 → v0.7.0 Overlay)",
+        before: "4,669 MiB",
         after: "269.7 MiB",
         beforePct: 100,
-        afterPct: 32,
-        beforeNum: 839.4,
+        afterPct: 6,
+        beforeNum: 4669,
         afterNum: 269.7,
         decimals: 1,
         unit: " MiB",
-        note: "74.0 MB cgroup · 0 B swap",
-        beforeExplain: "Eagerly loading unused RGB/MiniFASNet sessions and unbounded glibc arenas inflated daemon virtual memory to 839.4 MiB.",
-        afterExplain: "Lazy session loading plus MALLOC_ARENA_MAX=2 cut daemon VSZ by 68% with 74.0 MB cgroup memory and 0 B swap."
+        note: "−94% VSZ · 74.0 MB cgroup",
+        beforeExplain: "Stock v0.5.3 initialized eager ONNX sessions and per-session spin pools (4.56 GiB VSZ, 149 MB swap, 65 threads).",
+        afterExplain: "Stage 1 dropped to 839.4 MiB VSZ (0 B swap, 9 threads); Stage 2 MALLOC_ARENA_MAX=2 reached 269.7 MiB VSZ (74.0 MB cgroup, 10 threads)."
       }
     ],
     summary:
-      "Turned Linux V4L2 and ONNX IR face-unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Rebased cleanly onto v0.7.0 (1,118 Rust tests, 0 advisories, +11 KiB delta). Live FX608JHR v0.7.0 single-frame benchmark (N=10): 10/10 pass, p50 324.0 ms (323–1618 ms), 74.0 MB cgroup (74.1 MB peak), 269.7 MiB VSZ, 0 B swap. Historical v0.6.1 default PAM (N=3): 537.3 ms → 415.5 ms at 263.3 MiB VSZ.",
+      "Two-stage Linux IR face-unlock optimization with 7 PRs merged upstream in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Stage 1 cut stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ, 149 MB swap) to v0.6.1 (537.3 ms PAM, 9 threads, 839.4 MiB). Stage 2's 4-file (+11 KiB) overlay adds active-IR strobe liveness and MALLOC_ARENA_MAX=2 for 415.5 ms default 2-frame PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (v0.7.0, N=10, 74.0 MB cgroup, 269.7 MiB VSZ).",
     categories: ["systems"],
-    stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "systemd / D-Bus", "1,118 Rust tests"],
+    stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "1,118 Rust + 96 KDE PAM", "0 advisories (445 crates)"],
     media: {
       webp: "assets/art-gaze.webp",
       fallback: "assets/art-gaze.jpg",
@@ -250,17 +251,18 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Low-key chiaroscuro portrait swept by a crimson infrared scan band representing gaze-turbo."
     },
     metrics: [
-      { label: "Upstream PRs", value: "7 merged" },
-      { label: "v0.7.0 Tests", value: "1,118 passed · 0 advisories" },
-      { label: "Live v0.7.0 CLI", value: "p50 324.0 ms · 10/10 pass" },
-      { label: "Live v0.7.0 Cgroup", value: "74.0 MB (74.1 MB peak)" },
-      { label: "Live v0.7.0 VSZ", value: "269.7 MiB · 0 B swap" },
-      { label: "v0.6.1 Default PAM", value: "415.5 ms (vs 537.3)" }
+      { label: "Upstream PRs", value: "7 merged (GunduLabs/gaze)" },
+      { label: "Stage 1 (v0.5.3 → 0.6.1)", value: "~830 → 537 ms · 4.56 GiB → 839 MiB" },
+      { label: "Default 2-Frame PAM", value: "415.5 ms · 263.3 MiB VSZ" },
+      { label: "v0.7.0 Warm CLI (N=10)", value: "p50 324.0 ms · 10/10 pass" },
+      { label: "Fork Binary Delta", value: "4 files · +11 KiB (+0.07%)" },
+      { label: "Tests & Audit", value: "1,118 Rust · 96 PAM · 0 advisories" }
     ],
     highlights: [
-      "Upstreamed 7 isolated PRs into GunduLabs/gaze: lazy shared ONNX pools (#1099), zero-copy IR scratch tensors (#1100), parallel D-Bus/PipeWire probes (#1101), direct V4L2 GREY mmap (#1102), wake pre-warm (#1119), Rust 1.101 clippy (#1317), and zero-alloc dim IR skipping (#1318).",
-      "Live FX608JHR v0.7.0 single-frame strobe run (sha256:4e5c396b6ea6): 10/10 pass, p50 324.0 ms (min 323 ms, max 1618 ms, mean 487.7 ms), 74.0 MB cgroup (peak 74.1 MB), 269.7 MiB VSZ, 102.5 MiB RSS, 0 B swap, strobe_delta=70, sim=0.8151.",
-      "Historical v0.6.1 matched default Turbo PAM run dropped from 537.3 ms (839.4 MiB VSZ) to 415.5 ms (263.3 MiB VSZ); opt-in single-frame trades multi-frame liveness checks for lowest latency."
+      "Stage 1 (5 upstream PRs: #1099–#1102, #1119) shipped in v0.6.0/v0.6.1, cutting stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ, 149 MB swap) to 537.3 ms PAM / 539.0 ms CLI, 9 threads, 839.4 MiB VSZ, 0 B swap. PRs #1317/#1318 landed on main.",
+      "Stage 2 fork delta over v0.7.0 touches just 4 Rust files (+11,032 B / +0.07% stripped gazed), adding active-IR strobe liveness, 1.5% edge clip margin, parallel lid+seat preflight, and MALLOC_ARENA_MAX=2.",
+      "Matched comparisons: Warm CLI 539.0 → 408.5 → 324.0 ms (v0.7.0 N=10, 74.0 MB cgroup, 269.7 MiB VSZ, 0 B swap); Real PAM sudo (v0.6.1 N=3) 537.3 → 415.5 ms default 2-frame / 325.0 ms 1-frame. Full 3-way v0.7.0 PAM A/B pending.",
+      "Preserves TPM-sealed AES-256-GCM templates, check-pam-link.sh zero-ORT linkage in libpam_gaze.so, 96 KDE PAM harness cases, and 0 cargo-audit advisories across 445 crates."
     ],
     architecture:
       "Removes cold ONNX session creation, redundant BGR-to-RGB pixel copies on monochrome IR streams, and serialized D-Bus probing from the interactive PAM critical path.",
@@ -276,23 +278,23 @@ export const FLAGSHIP_PROJECTS = [
     version: "v0.4.0",
     isPrivate: false,
     eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
-    captionStat: "2.21 MiB stripped · 0 unsafe · 8 providers + custom HTTPS · 97 Rust tests",
+    captionStat: "2.21 MiB stripped · 3 direct crates · 0 unsafe · 8 providers (7 built-in + custom) · 97 Rust tests",
     fieldNoteUrl: null,
     tryLabel: "Install Official Crate (crates.io)",
     tryCmd: "cargo install espial",
-    tryNote: "Stripped 2.21 MiB binary (0 unsafe). Or download the v0.4.0 tarball + GNOME Shell extension from GitHub Releases.",
+    tryNote: "Stripped 2.21 MiB binary (0 unsafe, v0.4.0). Or download the tarball + GNOME Shell extension from GitHub Releases.",
     pipeline: [
-      { label: "8 Providers / Keyring", detail: "Table-driven HTTPS adapters read Codex, Claude, Antigravity, Z.ai, OpenRouter, DeepSeek, Kimi, and custom endpoints." },
-      { label: "espial Core (53 crates)", detail: "Zero-unsafe Rust core with strict finite-number checks, 1 MiB response cap, and secret redaction." },
-      { label: "Snapshot Store", detail: "Persists normalized quota and monetary balance snapshots locally for trend and alert evaluation." },
-      { label: "Read-Only MCP", detail: "Exposes rate-limited read-only stdio MCP tools verified on Glama and mcpservers.org." },
-      { label: "GNOME Shell", detail: "Zero-polling desktop indicator reacts to D-Bus/snapshot updates instead of timer loops." }
+      { label: "8 Providers / 0700 Homes", detail: "Table-driven HTTPS adapters (7 built-in + custom HTTPS) with 0700 isolated auth homes and 6 cookie-scraping candidates deliberately excluded." },
+      { label: "espial Core (3 direct crates)", detail: "Zero-unsafe Rust using only serde, serde_json, and ureq (rustls/ring) — no async runtime, no OpenSSL, no datetime crate, no MCP SDK." },
+      { label: "Snapshot Store", detail: "Atomic 0600 O_CREAT|O_EXCL + fsync writes persist normalized quota snapshots; adaptive polling (60–300 s)." },
+      { label: "Cache-First Read-Only MCP", detail: "Hand-rolled JSON-RPC 2.0 (4 tools, 2 resources), 64 KiB cap, 60/min rate limit, ANSI/token/JWT/email/path redaction." },
+      { label: "GNOME Shell", detail: "Event-driven Gio.FileMonitor desktop indicator with zero timer polling (runtime-verified on GNOME 46)." }
     ],
     deltas: [],
     summary:
-      "Multi-account AI subscription & balance monitor in Rust (2.21 MiB stripped binary, 0 unsafe blocks, 53 locked crates) spanning Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, and a declarative custom HTTPS provider, plus a systemd daemon, zero-polling GNOME Shell extension, and read-only stdio MCP server.",
+      "Multi-account AI quota monitor in a 2.21 MiB stripped Rust binary (0 unsafe, 3 direct crates, no async runtime, no OpenSSL, no datetime or MCP SDK crates). Supports 8 providers (7 built-in + declarative custom HTTPS) with 0700 isolated homes, a cache-first read-only stdio MCP server (60/min rate limit, token/JWT redaction), zero-polling GNOME Shell UI, and SLSA build provenance attestations.",
     categories: ["systems", "desktop"],
-    stack: ["Rust", "8 Providers + Custom HTTPS", "MCP (stdio)", "GNOME Shell 45–49", "0 unsafe", "crates.io"],
+    stack: ["Rust (3 direct crates)", "No Async / No OpenSSL", "8 Providers (7+custom)", "Read-Only MCP", "SLSA CI · crates.io", "0 unsafe"],
     media: {
       webp: "assets/espial-ui.webp",
       fallback: "assets/espial-ui.jpg",
@@ -301,16 +303,17 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial."
     },
     metrics: [
-      { label: "Stripped Binary", value: "2.21 MiB" },
-      { label: "Memory Safety", value: "0 unsafe" },
-      { label: "Providers", value: "7 built-in + custom" },
-      { label: "Locked Graph", value: "53 crates (+0 delta)" },
-      { label: "GNOME Shell", value: "Zero timer poll" },
+      { label: "Stripped Binary", value: "2.21 MiB (v0.4.0)" },
+      { label: "Direct Crates", value: "3 (53 locked, 0 unsafe)" },
+      { label: "Providers", value: "8 (7 built-in + custom)" },
+      { label: "MCP Limits", value: "64 KiB · 60 calls/min" },
+      { label: "GNOME Shell", value: "Zero timer poll (46)" },
       { label: "Automated Tests", value: "97 Rust (26 mock HTTP)" }
     ],
     highlights: [
-      "Table-driven provider registry covering Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi (global & .cn), and a declarative custom HTTPS endpoint (zero redirects, 1 MiB cap, keyring auth).",
-      "Published on crates.io, Glama, and mcpservers.org with secret redaction, strict finite-number validation, and rate-limited read-only stdio MCP tools."
+      "Zero-async std::thread::scope fan-out with only 3 direct crates (serde, serde_json, ureq + rustls/ring), zero OpenSSL linkage (libc + libgcc_s only), custom RFC 3339 parser, and hand-rolled JSON-RPC 2.0 MCP server.",
+      "Cache-first read-only MCP (4 tools, 2 resources): zero network/keyring access by default, 64 KiB stdin cap, 2 MiB history tail cap, 60 calls/min limit, ANSI/bidi/token/JWT/email/path redaction, and 0600 mcp-audit.jsonl.",
+      "8 providers (7 built-in + declarative custom HTTPS with 0 redirects and 1 MiB response cap), 0700 isolated homes, SLSA provenance attestations, and documented exclusion of 6 fragile cookie-scraping providers."
     ],
     architecture:
       "Separates quota/balance collection (src/providers/), monetary Snapshot tracking, and read-only stdio MCP serialization across compact Rust modules with only serde, serde_json, and ureq.",
@@ -334,17 +337,17 @@ export const FLAGSHIP_PROJECTS = [
     tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/bordeaux-gnome.git && cd bordeaux-gnome && ./install.sh",
     tryNote: "Supports --dry-run, --build-studio, --flatpak, and reversible ./uninstall.sh.",
     pipeline: [
-      { label: "OKLCH Tokens", detail: "Single declarative palette file drives dark (Bordeaux/Oxblood) and light (Merlot Day) themes." },
-      { label: "Python Generator", detail: "Compiles tokens and runs 399/399 automated WCAG 2.1 contrast assertions across every surface pair." },
-      { label: "GNOME / GTK3·4 / GDM", detail: "Applies atomic reversible styling across Shell, GTK3/4, GRUB, Plymouth, and GDM targets." },
-      { label: "GLSL Direct Stage", detail: "Zero-FBO Clutter/Cogl shaders eliminate offscreen buffer churn and settle to 0 fps when idle." },
-      { label: "844 KiB Studio", detail: "Compact native Rust GTK4 companion configures variants and live options without a background daemon." }
+      { label: "Declarative TOML", detail: "Single sRGB tokens/tokens.toml palette compiled by 7 deterministic generators into 52 files across 15 dev & desktop apps." },
+      { label: "WCAG 2.1 Gate", detail: "Automated contrast verification checks 399/399 light and dark surface pairs before any package builds." },
+      { label: "System & Boot Targets", detail: "Atomic reversible installs for GNOME, GTK3/4, GRUB, Plymouth, and GDM with mock-root-tested rollback backups." },
+      { label: "GLSL Direct Stage", detail: "Zero-FBO Clutter/Cogl shaders (0 fps idle) with runtime OKLCH clamping for dominant app-icon radial halos." },
+      { label: "844 KiB Rust Studio", detail: "3-crate zero-daemon workspace (bordeaux-core, Studio, 846 KiB JSON CLI) with live smaps_rollup RAM probes." }
     ],
     deltas: [],
     summary:
-      "GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO & DateMenu QA) with an 844 KiB Rust GTK4 Studio, 399/399 WCAG 2.1 contrast verification, and 31/31 repo checks.",
+      "Desktop design system compiling one declarative sRGB TOML palette into 52 files across 15 dev apps, GNOME Shell, GTK3/4, and boot targets (399/399 WCAG 2.1). Pairs zero-FBO direct-stage GLSL shaders (0 fps idle, runtime OKLCH halo clamping) with an 844 KiB zero-daemon Rust Studio/CLI, native Deb/RPM/Arch/Nix Flake packaging, and headless Mutter frame-trace QA (featured in awesome-ricing #97).",
     categories: ["desktop", "systems"],
-    stack: ["Rust", "GTK 4 / Libadwaita", "GJS", "GLSL / Cogl", "GNOME 46–49", "Nix / Arch / Deb"],
+    stack: ["Rust (3-crate Studio)", "TOML Token Compiler", "GLSL / Cogl", "GNOME 46–49 (QA: 46)", "Deb / RPM / Arch / Nix"],
     media: {
       webp: "assets/bordeaux-desktop.webp",
       fallback: "assets/bordeaux-desktop.jpg",
@@ -353,19 +356,20 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Bordeaux GNOME desktop with a dark wine theme, a left dock and overlapping Files, Terminal and Calculator windows."
     },
     metrics: [
+      { label: "Token Targets", value: "52 files · 15 apps" },
       { label: "Idle Shader Cost", value: "0 fps idle" },
-      { label: "Studio Binary", value: "844 KiB" },
-      { label: "CLI Binary", value: "846 KiB" },
-      { label: "WCAG Audit", value: "399/399 pairs" },
-      { label: "Motion QA", value: "114/114 trace" },
+      { label: "Rust Workspace", value: "844 KiB Studio · 846 KiB CLI" },
+      { label: "WCAG 2.1 Audit", value: "399/399 pairs" },
+      { label: "Motion QA", value: "114/114 frame-trace" },
       { label: "Repo Checks", value: "31/31 pass" }
     ],
     highlights: [
-      "Direct-stage zero-FBO Clutter/Cogl shaders eliminate offscreen framebuffer allocation churn, settle to 0 fps when idle, and pass autohide dock offscreen-FBO regression QA across all three variants.",
-      "Verified on GNOME 46–49 with 399/399 dark/light WCAG 2.1 contrast pair checks (Merlot Day fzf 5.34:1) and 114/114 frame-trace checks across all three variants."
+      "7 deterministic generators compile declarative sRGB tokens/tokens.toml into 52 files across 15 dev apps (Ptyxis, Ghostty, Kitty, Alacritty, Tmux, Neovim, VS Code, Firefox, Chromium) plus GNOME/GTK/boot targets (399/399 WCAG 2.1).",
+      "Direct-stage zero-FBO GLSL shaders settle to 0 fps idle with runtime OKLCH clamping for icon halos, paired with 5 PyCairo cursor packs, 5 icon packs, 21 stereo .oga soundscape clips, and the focus-keys Wayland raise-or-launch extension.",
+      "Native Deb, RPM, Arch PKGBUILD, and NixOS Flake/Home Manager packages with SLSA attestations, mock-root-tested GRUB/Plymouth/GDM rollback, and headless Mutter QA (114/114 frame-trace, 31/31 repo checks)."
     ],
     architecture:
-      "Compiles declarative OKLCH palette tokens into GNOME Shell, GTK3/4, GRUB, Plymouth, and GDM targets via reversible atomic writes with zero background daemon.",
+      "Compiles declarative sRGB TOML palette tokens (with runtime OKLCH icon-halo clamping) into GNOME Shell, GTK3/4, boot targets, and 15 dev tools via reversible atomic writes and a 3-crate zero-daemon Rust workspace.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
       { label: "Release v0.4.8", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.8" },
@@ -377,24 +381,24 @@ export const FLAGSHIP_PROJECTS = [
     title: "Hippocrene",
     version: "v0.1.8",
     isPrivate: false,
-    eyebrow: "GNOME 46 Top-Bar Player · GLSL + PipeWire",
-    captionStat: "0 fps paused · 0.19% i915 render at 165 Hz · 3.11 MiB Rust PipeWire helper · Arabic RTL Pango",
+    eyebrow: "GNOME 46 Top-Bar Player · GLSL + Zero-Crate Rust Audio",
+    captionStat: "287 KiB zero-crate helper · +179.86 MB GPU spike fixed · 0 fps paused (0.19% i915) · 0.02% fullscreen",
     fieldNoteUrl: null,
     tryLabel: "Install Latest from GitHub (User-Only)",
     tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/hippocrene.git && cd hippocrene && ./install.sh",
-    tryNote: "Installs cleanly to ~/.local/share/gnome-shell/extensions (never run with sudo); builds the 3.11 MiB Rust PipeWire helper.",
+    tryNote: "Installs cleanly to ~/.local/share/gnome-shell/extensions (never run with sudo); builds the 287 KiB zero-crate Rust audio helper.",
     pipeline: [
-      { label: "MPRIS / Spotify PKCE", detail: "Syncs playback state from system MPRIS players and Spotify PKCE queue controls over D-Bus/HTTPS." },
-      { label: "3.11 MiB PipeWire FFT", detail: "Dedicated stripped Rust audio helper streams frequency levels with immediate pipe cleanup on stop." },
-      { label: "LRCLIB + Pango RTL", detail: "Fetches time-synced lyrics and shapes Arabic RTL + English LTR lines natively with Pango." },
-      { label: "Direct-Stage GLSL", detail: "Drives damped springs analytically without feedback buffers for smooth 165 Hz top-bar visuals." },
-      { label: "0 fps Paused", detail: "Drops shader state to 0 fps paused (0.19% Intel i915 render occupancy, 1.30% whole-Shell CPU)." }
+      { label: "MPRIS / Spotify PKCE", detail: "Syncs playback state and lazy-loads Spotify PKCE (S256, libsecret, NO_REDIRECT) + SSRF-hardened cover decoding." },
+      { label: "287 KiB Zero-Crate Helper", detail: "Zero-allocation 3-band one-pole IIR filter (no FFT) over libpulse-simple / PipeWire @DEFAULT_MONITOR@ (3.11–3.16 MB PSS)." },
+      { label: "LRCLIB + Pango RTL", detail: "Fetches time-synced lyrics and shapes Arabic RTL + English LTR lines natively with Pango (po/ar.po)." },
+      { label: "Direct-Stage GLSL", detail: "ImageMeltEffect eliminated a +179.86 MB GPU / +23.38 MB PSS cover-melt FBO spike across 500 rapid swaps." },
+      { label: "0 fps / 0.02% FS", detail: "Settles to 0 fps paused (0.19% i915 render) and 0.02% i915 behind fullscreen windows at 165 Hz." }
     ],
     deltas: [],
     summary:
-      "Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 GPU render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.",
+      "Direct-stage GLSL top-bar media player on GNOME Shell 46 at 165 Hz: eliminated a +179.86 MB GPU / +23.38 MB PSS cover-melt FBO spike, settles to 0 fps paused (0.19% i915 render) and 0.02% behind fullscreen windows, and pairs Arabic RTL Pango lyrics + SSRF-hardened out-of-process cover decoding with a 287 KiB zero-crate, zero-allocation Rust 3-band one-pole IIR helper (3.11–3.16 MB PSS).",
     categories: ["desktop", "systems"],
-    stack: ["GJS (GNOME 46)", "GLSL / Cogl", "Rust PipeWire (3.11 MiB)", "Pango RTL", "LRCLIB", "Spotify PKCE"],
+    stack: ["GJS (GNOME 46)", "GLSL / Cogl", "287 KiB 0-Crate Rust IIR", "libpulse-simple", "Pango RTL", "SSRF-Hardened Cover Art"],
     media: {
       webp: "assets/hippocrene-ui.webp",
       fallback: "assets/hippocrene-ui.jpg",
@@ -403,20 +407,20 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Hippocrene GNOME top-bar media player cards showing Arabic RTL synced lyrics and Spotify queue on a warm Bordeaux backdrop."
     },
     metrics: [
-      { label: "Paused Idle", value: "0 fps · 0.19% i915" },
-      { label: "Whole-Shell CPU", value: "1.30% (165 Hz window)" },
-      { label: "PipeWire Binary", value: "3.11 MiB stripped" },
-      { label: "Playing Helper", value: "3.11–3.16 MB PSS" },
-      { label: "Test Suites", value: "22/22 · 81/81 trace" },
-      { label: "Target Tested", value: "GNOME Shell 46" }
+      { label: "Audio Helper Binary", value: "287 KiB · 0 crates" },
+      { label: "Runtime Helper PSS", value: "3.11–3.16 MB · 0.20–0.33% CPU" },
+      { label: "GPU Spike Fixed", value: "+179.86 MB → 0 FBO" },
+      { label: "Paused / Fullscreen", value: "0.19% / 0.02% i915" },
+      { label: "Automated Suites", value: "22 GJS · 10 Rust · 25 QA" },
+      { label: "Leak Soaks", value: "200-cycle · 1,000-track" }
     ],
     highlights: [
-      "Measured paused on GNOME 46 at 165 Hz: 0 fps shader state, 0.19% (1.87 ms/s) Intel i915 render occupancy, and 1.30% whole-Shell CPU.",
-      "Native Pango RTL/LTR shaping for Arabic and English LRCLIB synced lyrics paired with Spotify PKCE queue controls.",
-      "Immediate stdout pipe cleanup on stop/restart (25-cycle flooding tests, 22/22 suites), 81/81 animation trace checks, and clean lock/disable teardown for the 3.11 MiB Rust PipeWire helper."
+      "Zero-crate, zero-allocation Rust 3-band one-pole IIR audio helper (no FFT): 287 KiB (293,720 B) stripped binary using libpulse-simple / PipeWire @DEFAULT_MONITOR@ (hardcoded no-mic privacy), 3.11–3.16 MB PSS, 0.20–0.33% CPU, 0 PipeWire errors.",
+      "Direct-stage ImageMeltEffect eliminated a +179.86 MB GPU / +23.38 MB PSS cover-melt FBO spike; 200-cycle disable/enable (+0.009 MB/cycle), 1,000-track (+3.81 MB, 0 FD delta), and 1,000-cycle helper soaks stay leak-free.",
+      "SSRF- and DNS-rebinding-hardened cover fetcher (blocks RFC 1918/metadata/ULA/NAT64, checks peer IP on CONNECTED, 8 MiB cap) decoding out-of-process in gdk-pixbuf-thumbnailer; 22 GJS suites, 10 Rust tests, 25 headless QA scenes."
     ],
     architecture:
-      "Drives damped springs analytically without feedback buffers and cleanly unhooks timers, signals, and PipeWire child processes across lock and disable boundaries.",
+      "Drives damped springs analytically without feedback buffers and cleanly unhooks timers, signals, and the 287 KiB PR_SET_PDEATHSIG-guarded Rust audio helper across lock, fullscreen, and disable boundaries.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/hippocrene" },
       { label: "Release v0.1.8", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" },
@@ -429,34 +433,35 @@ export const FLAGSHIP_PROJECTS = [
     version: "v2.0 · Paid Client",
     isPrivate: true,
     eyebrow: "Commercial Web · Arabic RTL B2B Wholesale",
-    captionStat: "Node 22 · Express 5 · SQLite schema v4 · 91 integration + 2 E2E tests",
+    captionStat: "3 production deps · Express 5 · SQLite v4 WAL · PDPL retention/erasure · 91 + 2 E2E tests",
     fieldNoteUrl: null,
     pipeline: [
-      { label: "Arabic RTL UI", detail: "Bi-directional wholesale ordering catalog and admin CRUD dashboard tailored for Arabic buyers." },
-      { label: "Express 5 + CSRF", detail: "Signed HttpOnly cookie authentication paired with CSRF protection and magic-byte upload validation." },
-      { label: "SQLite v4 WAL", detail: "Single-process write-ahead-logged SQLite schema keeps hosting lean and writes crash-safe." },
-      { label: "06:00 Backups", detail: "Automated daily 06:00 WAL snapshots preserve order and catalog history without manual intervention." },
+      { label: "Shared UMD Validators", detail: "Zero-bundler SSR storefront + Arabic RTL UI share shared-domain.js verbatim with Node, normalizing Arabic/Persian numerals." },
+      { label: "scrypt + Dual CSRF", detail: "scrypt + timingSafeEqual auth, 8h/2h HttpOnly SameSite=Strict sessions, dual CSRF, anti-spoof proxy IP, and 10k-key LRU rate limiter." },
+      { label: "Sandboxed Uploads", detail: "2 MB magic-byte checks (PNG/JPEG/WebP, SVG blocked), UUID names, served with CSP default-src 'none'; sandbox + CSV formula neutralization." },
+      { label: "SQLite v4 + PDPL", detail: "Transactional WAL migrations (v1–v4), online 0600 daily backups (30-snapshot rotation), and automated Egyptian PDPL anonymization/erasure." },
       { label: "3× WhatsApp", detail: "Routes finalized wholesale carts directly across three dedicated sales WhatsApp channels." }
     ],
     deltas: [],
     summary:
-      "Arabic RTL wholesale ordering catalog and admin CRUD portal built with Node 22, Express 5, and SQLite (schema v4): magic-byte image uploads, 3-channel WhatsApp routing, signed HttpOnly cookie + CSRF auth, daily 06:00 WAL backups, 91 HTTP/SQLite integration tests, and 2 Playwright Chromium E2E tests.",
+      "Minimal 3-dependency Arabic RTL wholesale catalog and admin CRUD portal (express 5.2, better-sqlite3, compression): zero-bundler SSR storefront, shared client/server UMD validator, scrypt + dual CSRF + 10k-key LRU rate limiting, sandboxed magic-byte uploads, CSV formula-injection neutralization, Egyptian PDPL automated anonymization/erasure, and 91 Node + 2 Playwright E2E tests.",
     categories: ["commercial"],
-    stack: ["Node 22", "Express 5", "SQLite (schema v4)", "Arabic RTL", "CSRF + HttpOnly Auth", "Playwright E2E"],
+    stack: ["Node 22 (3 prod deps)", "Express 5 + SQLite v4", "Shared UMD Arabic RTL", "scrypt + Dual CSRF", "PDPL Retention/Erasure", "91 + 2 Playwright E2E"],
     metrics: [
-      { label: "Stack", value: "Node 22 · Express 5" },
-      { label: "Database", value: "SQLite v4 · WAL" },
-      { label: "Backups", value: "Daily 06:00 WAL" },
-      { label: "Order Routing", value: "3 WhatsApp channels" },
-      { label: "Integration", value: "91 HTTP/SQLite tests" },
-      { label: "Browser E2E", value: "2 Playwright suites" }
+      { label: "Runtime Deps", value: "3 (zero bundler)" },
+      { label: "Security", value: "scrypt · 10k LRU · CSRF" },
+      { label: "Uploads / Export", value: "Sandboxed · CSV safe" },
+      { label: "Privacy (PDPL)", value: "Auto anonymize + erase" },
+      { label: "Integration", value: "91 Node --test suites" },
+      { label: "Browser E2E", value: "2 Playwright (390px RTL)" }
     ],
     highlights: [
-      "Full Arabic RTL catalog and admin CRUD portal with magic-byte upload verification and signed HttpOnly cookie + CSRF authentication.",
-      "Automated daily 06:00 SQLite WAL backups paired with 91 HTTP/SQLite integration tests and 2 Playwright Chromium E2E tests."
+      "Only 3 production dependencies with zero frontend bundler; shared-domain.js UMD module eliminates client/server drift while normalizing Arabic/Persian numerals and stripping invisible Unicode control chars.",
+      "Defense-in-depth web security: scrypt + timingSafeEqual, 8h/2h revoked HttpOnly SameSite=Strict sessions, dual CSRF, anti-spoof proxy IP resolver, 10k-key LRU sliding-window rate limiter, inflate: false, sandboxed magic-byte uploads (no SVG), and CSV formula-injection neutralization.",
+      "Egyptian PDPL compliance (automated retention anonymization + immediate erasure), WAL-safe 0600 backups (30-snapshot rotation + media manifest), 91 Node --test suites, and 2 Playwright Chromium E2E tests."
     ],
     architecture:
-      "Single-process Node 22 + Express 5 server backed by WAL-mode SQLite schema v4, keeping operational cost minimal with predictable local backups (client repo private).",
+      "Single-process Node 22 + Express 5 SSR server backed by WAL-mode SQLite schema v4 with transactional migrations, /api/health live probe, Docker Compose, and systemd timers (client repo private).",
     links: [
       { label: "Scope a Similar B2B Build", url: "mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" }
     ]
@@ -467,34 +472,35 @@ export const FLAGSHIP_PROJECTS = [
     version: "Shipped Client · Vercel",
     isPrivate: true,
     eyebrow: "Commercial Web · Multi-Department Workflow SaaS",
-    captionStat: "Next.js 16 · Prisma · PostgreSQL · 25 staff · 300 tests",
+    captionStat: "Next.js 16 · Prisma · Neon Postgres · 25+ staff · 300 Vitest tests (34 files)",
     fieldNoteUrl: null,
     pipeline: [
-      { label: "Next.js 16 + React 19", detail: "App Router interface serving 25 teachers and leadership staff across 6 academic departments." },
-      { label: "Prisma ORM", detail: "Type-safe queries enforce relational integrity across deadlines, stages, and reminder logs." },
-      { label: "PostgreSQL", detail: "Production database storing checkpoint schedules, department ownership, and status transitions." },
-      { label: "Draft Engine", detail: "Generates tailored deadline reminders matched to stage leadership tone and pending items." },
-      { label: "Gmail Outbox", detail: "Hands off drafted follow-ups into Gmail outbox workflows, backed by 300 automated tests." }
+      { label: "Next.js 16 + Vercel", detail: "App Router interface on Vercel serverless + Neon PostgreSQL serving 25+ staff across 6 academic departments." },
+      { label: "Merit Sovereignty", detail: "Automated code paths are barred from mutating merits; every change requires explicit actor: 'PRINCIPAL'." },
+      { label: "Fail-Closed AI Judge", detail: "verify.ts rejects malformed judge JSON, NaN confidence, and future-promise replies without silent repairs." },
+      { label: "Pure Cairo Engine", detail: "UTC storage with injected now enforces Africa/Cairo quiet hours (21:00–06:30) and @@unique reminder idempotency." },
+      { label: "Draft Handoff Outbox", detail: "Active workflow uses AI-drafted Copy-for-ChatGPT handoff (MAIL_MODE=chatgpt) with MailProvider adapter unit-tested behind a flag." }
     ],
     deltas: [],
     summary:
-      "Operations dashboard serving 25 teachers across 6 departments with deadline-driven workflows, drafted reminder messaging tailored to stage leadership, Gmail outbox integration, and 300 automated tests on Next.js 16, React 19, Prisma, and PostgreSQL.",
+      "Operations dashboard on Next.js 16, React 19, Prisma, and Neon PostgreSQL (Vercel serverless + Docker/Render self-host) serving 25+ teachers across 6 departments. Enforces Merit Sovereignty Guard, fail-closed AI verification, DB-constraint @@unique reminder idempotency, time-injected Africa/Cairo quiet hours, and Copy-for-ChatGPT reminder handoff behind an abstracted MailProvider interface — verified by 300 Vitest tests across 34 files.",
     categories: ["commercial"],
-    stack: ["Next.js 16", "React 19", "Prisma", "PostgreSQL", "Gmail Outbox", "300 Tests"],
+    stack: ["Next.js 16 · React 19", "Prisma · Neon Postgres", "Vercel Serverless", "Fail-Closed AI Guard", "MailProvider Abstraction", "300 Vitest (34 files)"],
     metrics: [
-      { label: "Active Users", value: "25 staff · 6 depts" },
-      { label: "Frontend", value: "Next.js 16 · React 19" },
-      { label: "Data Layer", value: "Prisma · PostgreSQL" },
-      { label: "Messaging", value: "Gmail outbox drafts" },
-      { label: "Automated Tests", value: "300 passing" },
-      { label: "Deployment", value: "Vercel production" }
+      { label: "Active Users", value: "25+ staff · 6 depts" },
+      { label: "Automated Tests", value: "300 Vitest (34 files)" },
+      { label: "Data Layer", value: "Prisma · Neon Postgres" },
+      { label: "Idempotency", value: "@@unique DB constraint" },
+      { label: "Active Outbox", value: "Copy-for-ChatGPT + flag" },
+      { label: "Deployment", value: "Vercel + Docker/Render" }
     ],
     highlights: [
-      "Replaces scattered chat spreadsheets with structured checkpoint tracking across 6 academic departments and 25 active staff accounts.",
-      "Generates drafted reminder workflows synced through Gmail outbox and backed by 300 automated tests (client repo private)."
+      "Merit Sovereignty Guard throws unless actor === 'PRINCIPAL'; Fail-Closed AI Verification logs ERR_JUDGE_MALFORMED and rejects NaN confidence or future-promise replies without touching task state.",
+      "DB-constraint @@unique([taskId, kind]) prevents duplicate reminders across retries; pure UTC engine with injected now deterministically enforces Africa/Cairo quiet hours (21:00–06:30).",
+      "Active workflow ships AI-drafted reminders with Copy-for-ChatGPT handoff (MAIL_MODE=chatgpt) alongside a unit-tested MailProvider interface behind a feature flag. Gated by 300 Vitest tests across 34 files."
     ],
     architecture:
-      "Type-safe Next.js 16 App Router application with Prisma ORM over PostgreSQL and automated regression coverage across workflow transitions.",
+      "Type-safe Next.js 16 App Router application with Prisma ORM over Neon PostgreSQL, atomic migrate-before-serve entrypoint, and deterministic pure scheduling/verification modules (client repo private).",
     links: [
       { label: "Discuss an Operations Dashboard", url: "mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" }
     ]
@@ -542,23 +548,23 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "birdseye",
     title: "BirdSeye",
-    version: "Private Research",
+    version: "Pre-Publication · Research Architecture",
     isPrivate: true,
-    eyebrow: "Private Research · Essay Evaluation & LoRA",
-    captionStat: "Python workspace · Qwen3-4B SFT/KTO LoRA · 225-essay benchmark · Rubric hash provenance",
+    eyebrow: "Research Architecture · Pre-Registered ML & Cryptographic Provenance",
+    captionStat: "4,129 passing tests · 22 SQLite migrations · 7 mutation-tested invariants · GPG AES-256 sealed holdouts",
     fieldNoteUrl: null,
     pipeline: [
-      { label: "Versioned Rubrics", detail: "Immutable rubric schemas define multi-trait essay scoring criteria across runs." },
-      { label: "Hash Provenance", detail: "Logs rubric, prompt, and model checkpoint hashes on every run to prevent silent config drift." },
-      { label: "Qwen3-4B SFT/KTO", detail: "Pairs supervised fine-tuning with KTO alignment LoRA adapters in Python/PyTorch." },
-      { label: "225-Essay Eval", detail: "Compares checkpoints against a pre-registered 225-essay evaluation protocol." },
-      { label: "Agreement Audit", detail: "Measures offline scorer agreement and variance before promoting any scoring configuration." }
+      { label: "Frozen Probing + LoRA", detail: "Single 8 GiB consumer GPU: evolved from Qwen3-4B SFT/DPO/KTO LoRA exploration to frozen hidden-state linear probing (4B + 9B NF4)." },
+      { label: "Pre-Reg & Sealed Holdout", detail: "Code-locked analysis SHA-256 verification, GPG AES-256 sealed holdout store, and audited holdout_access.log." },
+      { label: "SQLite + Audit Anchor", detail: "22 SHA-pinned WAL migrations, 7 mutation-tested invariants, hash-chained audit_log, and external O_APPEND anchor." },
+      { label: "Statistical Disclosure", detail: "Cluster bootstrap + Wilcoxon tests with automated k-anonymity cell suppression and complementary secondary suppression." },
+      { label: "Anti-Bias Review Desk", detail: "Server-rendered FastAPI/Jinja desk: AI drafts never pre-filled, no confidence chips, fail-closed PROVISIONAL grade gate." }
     ],
     deltas: [],
     summary:
-      "Multi-rubric essay scoring research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated on a pre-registered 225-essay benchmark.",
+      "Pre-publication research architecture for local 8 GiB consumer-GPU essay scoring: evolved from Qwen3-4B SFT/DPO/KTO LoRA exploration to frozen hidden-state linear probing (4B + 9B NF4). Backed by code-locked pre-registration, GPG AES-256 sealed holdouts, 22 SHA-pinned SQLite migrations, 7 mutation-tested provenance invariants + external O_APPEND audit anchor, anti-automation-bias FastAPI/Jinja review desk, and 4,129 passing automated tests. (Unpublished manuscript titles and institutional metrics withheld pending publication.)",
     categories: ["research"],
-    stack: ["Python", "PyTorch / LoRA", "Qwen3-4B SFT/KTO", "225-Essay Benchmark", "Provenance Hashing"],
+    stack: ["Python · PyTorch (8 GiB GPU)", "Frozen 4B/9B Linear Probing", "GPG AES-256 Sealed Holdouts", "22 SQLite Migrations", "Anti-Bias FastAPI/Jinja", "4,129 Passing Tests"],
     media: {
       webp: "assets/art-birdseye.webp",
       fallback: "assets/art-birdseye.jpg",
@@ -567,19 +573,21 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye."
     },
     metrics: [
-      { label: "Repository", value: "Private research" },
-      { label: "Model Tuning", value: "Qwen3-4B SFT/KTO" },
-      { label: "Eval Protocol", value: "225-essay benchmark" },
-      { label: "Reproducibility", value: "Hash provenance" },
-      { label: "Calibration", value: "Scorer agreement" },
-      { label: "Walkthrough", value: "Available on request" }
+      { label: "Automated Tests", value: "4,129 passed (1,395 + 2,734)" },
+      { label: "DB Migrations", value: "22 SHA-pinned SQLite WAL" },
+      { label: "Provenance Checks", value: "7 mutation-tested invariants" },
+      { label: "Holdout Security", value: "GPG AES-256 · access log" },
+      { label: "Review Desk", value: "FastAPI/Jinja anti-bias" },
+      { label: "Publication Status", value: "Pre-publication (private data)" }
     ],
     highlights: [
-      "Records rubric, prompt, and checkpoint hashes per scoring run to compare fine-tuning variants without hidden config drift.",
-      "Combines supervised fine-tuning (SFT) and KTO alignment stages evaluated against a fixed 225-essay protocol."
+      "4,129 passing automated tests across capture-locked suites (1,395 tools/evalkit incl. 22 Chromium browser tests + 2,734 product), gated by ruff/pyright ratchets and SHA-pinned staged PII leak scanners.",
+      "7 mutation-tested SQLite invariants (nullability asymmetry, static ban on silent default-fill, 3-hash run provenance, tamper-evident hash chain + external O_APPEND anchor, explicit parse_method, FK-independent identity triggers, final-state export gate) plus cross-epoch pooling guards.",
+      "Model & reproducibility pipeline on a single 8 GiB consumer GPU: frozen hidden-state linear probing (4B + 9B NF4, ~3.34 GiB peak) following earlier Qwen3-4B SFT/DPO/KTO LoRA exploration, GPG AES-256 sealed holdouts, and automated k-anonymity + complementary cell suppression.",
+      "Citation provenance companion pipeline: 40 verified BibTeX entries fetched from ACL Anthology / arXiv endpoints, verbatim claim audits against publisher records, and token-level source-line verification. (Zero student data or unpublished manuscript figures exposed.)"
     ],
     architecture:
-      "Separates immutable rubric/prompt versioning from asynchronous scoring workers and offline agreement checks (source private; walkthrough available on request).",
+      "Separates frozen feature probing, GPG-sealed holdout evaluation, SHA-pinned SQLite WAL persistence with an external O_APPEND audit anchor, and a deliberately server-rendered anti-automation-bias human review desk (private data tree; methodology walkthrough on request).",
     links: [
       { label: "Request Walkthrough", url: "mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" }
     ]
@@ -587,23 +595,23 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "lex-suprema",
     title: "Lex Suprema",
-    version: "Private Research",
+    version: "Phase 3 · Private Architecture",
     isPrivate: true,
-    eyebrow: "Private Research · Arabic Legal Retrieval",
-    captionStat: "Egyptian Legislation · Neo4j Graph · Hybrid Vector/BM25 · Indexed Citation Check",
+    eyebrow: "Private Research · Bitemporal Arabic Legal Grounding",
+    captionStat: "Single-PostgreSQL bitemporal + SQLite WAL · 9-stage SSE · 7-tuple + Ed25519 gates · 1,312 Py tests",
     fieldNoteUrl: null,
     pipeline: [
-      { label: "Arabic Statutes", detail: "Ingests structured Egyptian statutory text with amendment lineage and article boundaries." },
-      { label: "Neo4j Graph", detail: "Encodes statutory hierarchy, cross-references, and historical amendment edges." },
-      { label: "Vector + BM25", detail: "Combines dense semantic embeddings with exact Arabic BM25 lexical matching." },
-      { label: "Cross-Encoder", detail: "Reranks hybrid candidates to promote exact controlling provisions to the top context." },
-      { label: "Article-ID Gate", detail: "Deterministically checks that every cited article ID resolves inside the indexed Neo4j corpus." }
+      { label: "Bitemporal Postgres", detail: "Phase 3 replaced legacy graph coupling with single-PostgreSQL bitemporal evidence bundles + per-matter SQLite WAL workspaces." },
+      { label: "9-Stage SSE Orchestrator", detail: "Handles up to 250k-char Arabic RTL narratives with RunBudget, cooperative cancel, clarification pause/resume, and Last-Event-ID replay." },
+      { label: "Layer-A/B Validation", detail: "7-tuple composite canonical key deterministic check + semantic entailment/adverse-authority check (is_legal_correctness_certificate=False)." },
+      { label: "7-Gate + Ed25519", detail: "ReviewedProductionPolicy requires dual-reviewer integrity, bitemporal resolution, rights checks, and Ed25519 signed counsel rules." },
+      { label: "Edit-Preserving Rebase", detail: "Immutable FactVersion staleness propagation with rebase_ai_revision_preserving_user_edits() and 409 optimistic concurrency." }
     ],
     deltas: [],
     summary:
-      "Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed article IDs.",
+      "Phase 3 local-first Arabic legal grounding and case-analysis workbench uniting single-PostgreSQL bitemporal evidence bundles with SQLite WAL matter workspaces (retiring legacy graph coupling). Runs a 9-stage observable SSE orchestrator (up to 250k-char Arabic RTL), 7-tuple Layer-A deterministic + Layer-B semantic claim validation, 7-gate ReviewedProductionPolicy with Ed25519 signed counsel approvals, immutable FactVersion edit-preserving rebase, and Bubblewrap-sandboxed offline CI (1,312 Python tests + browser E2E).",
     categories: ["research"],
-    stack: ["Neo4j GraphRAG", "Hybrid Vector + BM25", "Cross-Encoder Rerank", "Article ID Check", "Arabic NLP"],
+    stack: ["PostgreSQL Bitemporal", "SQLite WAL Workspaces", "9-Stage SSE Orchestrator", "7-Tuple + Ed25519 Gates", "Bubblewrap Offline CI", "1,312 Py + E2E Tests"],
     media: {
       webp: "assets/art-lex-suprema.webp",
       fallback: "assets/art-lex-suprema.jpg",
@@ -612,19 +620,21 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema."
     },
     metrics: [
-      { label: "Repository", value: "Private research" },
-      { label: "Graph Engine", value: "Neo4j statutes" },
-      { label: "Retrieval", value: "Hybrid Vector+BM25" },
-      { label: "Citation Gate", value: "Resolves article IDs" },
-      { label: "Corpus Focus", value: "Egyptian law (AR)" },
-      { label: "Walkthrough", value: "Available on request" }
+      { label: "Automated Tests", value: "1,312 Py (142 files) + E2E" },
+      { label: "Orchestrator", value: "9-stage SSE · 250k RTL" },
+      { label: "Claim Validation", value: "7-tuple + Layer-B check" },
+      { label: "Production Gate", value: "7 gates + Ed25519 sigs" },
+      { label: "CI Isolation", value: "Bubblewrap offline sandbox" },
+      { label: "Security Posture", value: "Loopback-only · strict CSP" }
     ],
     highlights: [
-      "Models statutory amendments and article cross-references inside Neo4j paired with dense and BM25 lexical search.",
-      "Checks whether cited article IDs resolve in the indexed statutory corpus before returning an answer (source private; demo on request)."
+      "Unified Phase 3 architecture: single-PostgreSQL bitemporal evidence bundles paired with per-matter SQLite WAL workspaces (scoped by firm, owner, and matter) with honest BLOCKED_MODEL_UNAVAILABLE degradation.",
+      "9-stage observable, cancellable CaseWorkflowOrchestrator supporting Last-Event-ID replay, pause/resume clarification loops, and untrusted upload prompt-injection fencing (magic-byte + XXE/macro rejection).",
+      "Two-layer fail-closed claim validation: 7-tuple composite canonical key (eliminating cross-section/promulgation collisions) + semantic check enforcing is_legal_correctness_certificate=False, plus 7-gate ReviewedProductionPolicy with Ed25519 signed approvals.",
+      "Immutable FactVersion history + non-destructive artifact rebase (409 optimistic concurrency), loopback-only strict-'self' CSP with 7 self-hosted Arabic fonts, and Bubblewrap read-only offline CI (1,312 Python tests + Node browser E2E)."
     ],
     architecture:
-      "Separates graph/lexical retrieval from a verification step checking each returned statutory identifier against indexed Neo4j article nodes.",
+      "Separates bitemporal statutory evidence bundles (PostgreSQL), matter workspaces (SQLite WAL), 9-stage orchestrated analysis with Layer-A/B validation, and immutable user-edit-preserving artifact revisioning (source private; demo on request).",
     links: [
       { label: "Request Demo", url: "mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" }
     ]
@@ -648,7 +658,7 @@ export const WRITING_ARTICLES = [
   },
   {
     slug: "gaze-turbo-v4l2",
-    title: "Cutting Linux IR Face Unlock from 537 ms to 324 ms (and Upstreaming 7 PRs)",
+    title: "Cutting Linux IR Face Unlock from ~830 ms to 324 ms (and Upstreaming 7 PRs)",
     meta: "Case Study · gaze-turbo · 5 min",
     url: "writing/gaze-turbo-v4l2/",
     keywords: "writing postmortem case study deep dive writeup gaze turbo v4l2 onnx pam latency rust 7 prs"
@@ -664,10 +674,10 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "gtk-rs/gtk-rs-core#2135", url: "https://github.com/gtk-rs/gtk-rs-core/pull/2135", scope: "Validate D-Bus registration and subscription preconditions in gio (@sdroege)", status: "Merged" },
   { repo: "ubuntu/dash-to-dock#2817", url: "https://github.com/ubuntu/dash-to-dock/pull/2817", scope: "Align RTL workspace scroll direction with GNOME Shell (@3v1n0)", status: "Merged" },
   { repo: "valkey-io/valkey#6117–#6119", url: "https://github.com/valkey-io/valkey/pulls?q=is%3Apr+author%3Ahamza-gouda1+is%3Aopen", scope: "3 C database PRs: AOF/RDB trailing-byte EOF check, slot-import ACL/MULTI guard, forkless hash-expiry safety", status: "3 Open PRs" },
-  { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (Autofixer LGTM)", status: "Open PR · CI Green" },
-  { repo: "tursodatabase/turso#14316", url: "https://github.com/tursodatabase/turso/pull/14316", scope: "Populate pg_tables.hasindexes from pg_class.relhasindex (257/257 CI green)", status: "Open PR · CI Green" },
+  { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (248/248 CI green, Autofixer LGTM)", status: "Open PR · CI Green" },
+  { repo: "tursodatabase/turso#14316", url: "https://github.com/tursodatabase/turso/pull/14316", scope: "Populate pg_tables.hasindexes from pg_class.relhasindex (271/271 CI green)", status: "Open PR · CI Green" },
   { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },
-  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (103/103 CI green)", status: "Open PR" },
+  { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (rebased, 102/102 CI green)", status: "Open PR" },
   { repo: "wasmerio/edgejs#201", url: "https://github.com/wasmerio/edgejs/pull/201", scope: "Default numeric fs flags without access mode to O_RDONLY (V8 Linux/macOS/WASIX CI green)", status: "Open PR" },
   { repo: "seanmonstar/reqwest#3164", url: "https://github.com/seanmonstar/reqwest/pull/3164", scope: "HTTP/3 0-RTT early data via quinn::Connecting::into_0rtt", status: "Open PR" },
   { repo: "ubuntu/dash-to-dock#2818", url: "https://github.com/ubuntu/dash-to-dock/pull/2818", scope: "Overview windows-view workspace scroll switching (2/2 CI green)", status: "Open PR" },

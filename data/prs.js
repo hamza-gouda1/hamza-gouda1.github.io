@@ -569,7 +569,7 @@ export const UPSTREAM_PRS = [
     url: "https://github.com/tursodatabase/turso/pull/14110",
     title: "core/translate: skip NotExists for RowSet DELETE on virtual tables",
     category: "open",
-    statusBadge: "Open PR · Autofixer LGTM",
+    statusBadge: "Open PR · 248/248 CI Green",
     language: "Rust",
     subsystem: "SQL VM Bytecode Emitter",
     diffStat: "+31 / -10",
@@ -591,7 +591,7 @@ export const UPSTREAM_PRS = [
       "Added regression cases inside `testing/system/vtab.test`."
     ],
     verification:
-      "Open PR #14110 (Autofixer LGTM, owner `avinassh`). Verified against system virtual table test suite.",
+      "Open PR #14110 (Autofixer LGTM, owner `avinassh`). 248/248 CI checks green on GitHub.",
     flow: [
       { label: "RowSet DELETE on vtab", detail: "Subquery `IN`/`EXISTS` triggers two-pass `RowSet` delete plan on a virtual table." },
       { label: "Closed Cursor Panic", detail: "Emitter emitted B-tree-only `Insn::NotExists` after closing the cursor → panic." },
@@ -607,7 +607,7 @@ export const UPSTREAM_PRS = [
     url: "https://github.com/tursodatabase/turso/pull/14316",
     title: "postgres: populate pg_tables.hasindexes from pg_class.relhasindex",
     category: "open",
-    statusBadge: "Open PR · 257/257 CI Green",
+    statusBadge: "Open PR · 271/271 CI Green",
     language: "Rust",
     subsystem: "PostgreSQL Catalog Frontend",
     diffStat: "+122 / -4",
@@ -629,12 +629,12 @@ export const UPSTREAM_PRS = [
       "Matched PostgreSQL semantics where `DROP INDEX` leaves `relhasindex` set."
     ],
     verification:
-      "Open PR #14316 — 257/257 CI checks green.",
+      "Open PR #14316 — 271/271 CI checks green.",
     flow: [
       { label: "pg_tables Query", detail: "PostgreSQL client inspects `hasindexes` for a table with PK/UNIQUE/index." },
       { label: "Hardcoded 0", detail: "`PgTablesTable::load_rows` ignored persisted `pg_class.relhasindex` and emitted `f`." },
       { label: "Catalog Projection", detail: "Loads `relhasindex` (validating `0|1`) into `RelationClass` and serves it in `pg_tables`." },
-      { label: "Postgres Parity", detail: "Returns `t` accurately for indexed tables across 257/257 green CI checks." }
+      { label: "Postgres Parity", detail: "Returns `t` accurately for indexed tables across 271/271 green CI checks." }
     ]
   },
   {

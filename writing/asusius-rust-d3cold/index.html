@@ -19,7 +19,7 @@
   <title>Rewriting Asusius in Pure Rust Without Waking D3cold — Hamza Gouda</title>
   <meta
     name="description"
-    content="Case study on moving Asusius from a 314 MiB Python UI to a 6-crate pure-Rust suite (v1.5.1 → v1.7.0): 5.55 MiB daemon RSS, zero /dev/nvidia* FDs, 967→93 MiB arena disk scan, and Standalone /sys + USB HID Aura."
+    content="Case study on moving Asusius from a Python GUI (208.2 MiB private heap / 261.1 MiB RSS) to a 6-crate pure-Rust suite (v1.5.1 → v1.7.0): 20.23 MiB GUI Pss_Anon, 5.97 MiB live daemon RSS, zero /dev/nvidia* FDs, 967.1→93.4 MiB arena disk scan, and Standalone /sys + USB HID Aura."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
   <meta property="og:title" content="Rewriting Asusius in Pure Rust Without Waking D3cold">
   <meta
     property="og:description"
-    content="From 314 MiB Python to 5.55 MiB pure-Rust daemon, 967→93 MiB arena disk scan, zero idle dGPU FDs, and Standalone Phase 2 in v1.7.0."
+    content="From 208.2 → 20.23 MiB GUI private heap (−90.3%, 0 B swap), 5.97 MiB live daemon RSS, 967.1→93.4 MiB arena disk scan, zero idle dGPU FDs, and Standalone Phase 2 in v1.7.0."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
@@ -142,7 +142,7 @@
           <p class="eyebrow">Engineering Case Study &middot; Rust &amp; GTK4 &middot; 5 min read</p>
           <h1>Replacing a Python Hardware UI with Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
           <p class="article-subtitle">
-            From a 314 MiB Python + PyGObject UI to a 6-crate pure-Rust suite (<code>v1.5.1 → v1.7.0</code>): <code>5.55 MiB</code> live daemon <code>VmRSS</code>, zero <code>/dev/nvidia*</code> file descriptors, a <code>967 → 93 MiB</code> arena disk scanner rewrite, and direct <code>/sys</code> + USB HID Aura without requiring <code>asusd</code>.
+            From a Python GUI (<code>261.1 MiB</code> RSS / <code>208.2 MiB</code> private heap) to a 6-crate pure-Rust suite (<code>v1.5.1 → v1.7.0</code>): <code>20.23 MiB</code> GUI <code>Pss_Anon</code> (<code>0 B</code> swap), <code>5.97 MiB</code> live daemon <code>VmRSS</code> (<code>v1.5.8</code>), zero <code>/dev/nvidia*</code> FDs, a <code>967.1 → 93.4 MiB</code> arena disk scan, and direct <code>/sys</code> + USB HID Aura.
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
@@ -154,26 +154,26 @@
         <div class="article-layout">
           <div class="article-body">
             <p>
-              A hardware monitor shouldn't be the thing draining your battery. When I profiled an earlier Python + PyGObject implementation of <strong>Asusius</strong> on an ASUS TUF Gaming F16 (<code>FX608JHR</code>, i7-14650HX + RTX 5050, Ubuntu 24.04 Wayland), it sat at <strong><code>314 MiB</code> RSS</strong>, held steady background overhead, and risked poking NVIDIA device nodes even while the dGPU was parked in <code>D3cold</code>.
+              A hardware monitor shouldn't be the thing draining your battery. When I profiled the earlier Python + PyGObject GUI of <strong>Asusius</strong> (<code>v0.4.0</code> Cairo) on an ASUS TUF Gaming F16 (<code>FX608JHR</code>, i7-14650HX + RTX 5050, Ubuntu 24.04 Wayland), it sat at <strong><code>261.1 MiB</code> RSS / <code>208.2 MiB</code> <code>Pss_Anon</code> / <code>125.4 MiB</code> swap</strong>, while the Python daemon alone held <code>21.41 MiB</code> (temp XDG) and risked poking NVIDIA device nodes even while the dGPU was parked in <code>D3cold</code>.
             </p>
 
-            <figure class="bench-figure" aria-label="Asusius daemon memory and disk scan peak reductions">
+            <figure class="bench-figure" aria-label="Asusius matched GUI private heap and disk scan peak reductions">
               <div class="bench-group">
-                <p class="bench-kicker mono">Daemon background RSS · MiB (lower is better)</p>
+                <p class="bench-kicker mono">Matched GUI private heap (Pss_Anon) · MiB (lower is better)</p>
                 <div class="bench-list">
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Early Python + PyGObject UI</span>
-                      <span class="bench-val bench-val--bad mono">314 MiB</span>
+                      <span class="bench-label">Python + PyGObject GUI (v0.4.0 Cairo · 261.1 MiB RSS, 125.4 MiB swap)</span>
+                      <span class="bench-val bench-val--bad mono">208.2 MiB</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 100%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">Pure-Rust <code>asusiusd</code> (v1.6.0 live baseline)</span>
-                      <span class="bench-val bench-val--good mono">5.55 MiB</span>
+                      <span class="bench-label bench-label--strong">Pure-Rust GTK4 GUI (v1.7.0 · 73.79 MiB RSS, 0 B swap)</span>
+                      <span class="bench-val bench-val--good mono">20.23 MiB</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 1.8%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 9.7%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -197,7 +197,7 @@
                   </div>
                 </div>
               </div>
-              <figcaption class="mono">Separate scales per group · measured on FX608JHR (Ubuntu 24.04 Wayland, Cairo renderer).</figcaption>
+              <figcaption class="mono">Separate scales per group · apples-to-apples comparisons from docs/PERFORMANCE.md (FX608JHR, Cairo). Daemon alone: Python 21.41 → Rust 4.46 MiB temp XDG (5.97 MiB live v1.5.8).</figcaption>
             </figure>
 
             <h2 id="d3cold">1. Keeping an NVIDIA dGPU Asleep in <code>D3cold</code> (0 FDs)</h2>
@@ -228,32 +228,35 @@
                   <tr>
                     <td><code>asusiusd</code></td>
                     <td><code>4.02 MiB</code> (<code>v1.7.0</code>)</td>
-                    <td><code>5.55 MiB</code> live <code>VmRSS</code> (<code>3.19 MiB</code> PSS, <code>v1.6.0</code> baseline), <code>0 kB</code> swap, <code>0.00%</code> idle CPU</td>
+                    <td><code>5.97 MiB</code> live <code>VmRSS</code> (<code>3.64 MiB</code> PSS, <code>0.56 MiB</code> <code>Pss_Anon</code>, <code>v1.5.8</code>), <code>0 kB</code> swap, <code>0.033%</code> idle CPU</td>
                   </tr>
                   <tr>
                     <td><code>asusius-helper</code></td>
                     <td><code>#![forbid(unsafe_code)]</code> polkit writer</td>
-                    <td><code>321 KiB</code> stripped binary</td>
+                    <td><code>321 KiB</code> stripped binary (5/6 crates forbid unsafe)</td>
                   </tr>
                   <tr>
                     <td><code>asusius</code> CLI / MCP</td>
                     <td><code>4.86 MiB</code> (<code>v1.7.0</code>)</td>
-                    <td><code>cardwire</code> + legacy <code>supergfxd</code>, APT/<code>dnf</code>/<code>pacman</code>/<code>zypper</code>, fake-mode state isolation</td>
+                    <td><code>0.62 ms</code> <code>--version</code> (<strong>124.5×</strong>), <code>1.00 ms</code> MCP init (<strong>58.4×</strong>), 24-tool hardened MCP</td>
                   </tr>
                   <tr>
                     <td><code>asusius-gui</code></td>
                     <td><code>6.52 MiB</code>, 21 pages</td>
-                    <td><code>v1.7.0</code> 1-sweep: <code>73.79 MiB</code> RSS / <code>37.00 MiB</code> PSS; 5-sweep soak: <code>+0.37 MiB</code> drift; <code>105/105</code> Mutter QA</td>
+                    <td><code>v1.7.0</code>: <code>73.79 MiB</code> RSS / <code>37.00 MiB</code> PSS / <code>20.23 MiB</code> <code>Pss_Anon</code>; <code>105/105</code> Mutter QA (5 viewports)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <p>
-              What cut GTK4 memory early on: pre-rendering static SVG icons so <code>librsvg</code>/<code>libxml2</code> stay unmapped, breaking strong widget reference cycles, calling <code>malloc_trim(0)</code> on page/idle transitions, and isolating all QA harness code behind <code>--features qa</code>.
+              What actually cut GTK4 memory early on: defaulting to the <strong>Cairo</strong> renderer (avoiding ~110 MB Mesa/LLVM + NVIDIA EGL), keeping <code>NoopNvml</code> isolated when asleep (~92 MiB CUDA/NVML avoided), bounding cached UI tabs with <code>MAX_LIVE_PAGES = 2</code> LRU eviction + weak refs, and tuning glibc via <code>mallopt</code> (<code>M_ARENA_MAX=1</code>, 4 KiB thresholds) + <code>malloc_trim(0)</code> (while GTK4, Libadwaita, <code>librsvg</code>, and fonts remain in the shared ~25 MiB <code>Pss_File</code> floor). All QA harness code stays isolated behind <code>--features qa</code>.
+            </p>
+            <p>
+              Daemon &amp; IPC hardening also eliminated 6-hourly <code>systemd-oomd</code> kills (<code>290.9 MiB</code> peak → <code>17.6 MiB</code> cgroup peak by serializing <code>apt</code>/<code>flatpak</code>/<code>fwupd</code> with <code>.kill_on_drop(true)</code> and <code>trim_heap()</code>). Local IPC speaks <strong>v1 NDJSON</strong> (<code>IpcOp</code>/<code>IpcEventKind</code>) over <code>ipc.sock</code> guarded by <code>flock</code>, atomic <code>0700</code>/<code>0600</code> staging, kernel <code>SO_PEERCRED</code> UID checks, and 64 KiB/1 MiB frame caps.
             </p>
 
-            <h2 id="arena">3. Cutting Live Disk-Scan Peak by 90.3% (<code>967 → 93 MiB</code>)</h2>
+            <h2 id="arena">3. Cutting Live Disk-Scan Peak by 90.3% (<code>967.1 → 93.4 MiB</code>)</h2>
             <p>
               In <code>v1.5.4</code>, replacing <code>jwalk</code> + <code>rayon</code> with a single-thread iterative DFS scanner backed by a contiguous <code>name_arena: String</code>, flat CSR <code>children_pool: Vec&lt;u32&gt;</code>, and capped <code>16,384</code>-entry <code>CompactHog</code> table eliminated per-directory path cloning and persistent worker arenas — dropping 9 crates from <code>Cargo.lock</code> and bringing live <code>/</code> scans (<code>2.56M</code> inodes) from <strong><code>967.1 MiB</code> <code>VmHWM</code></strong> down to <strong><code>93.4 MiB</code></strong> (settling back to <code>75.0 MiB</code> after <code>StoragePage</code> parks).
             </p>
@@ -262,7 +265,8 @@
             <ul>
               <li><strong>Standalone Phase 1 &amp; 2:</strong> <code>asusd</code> is now strictly optional on Linux <code>6.12+</code>. Profiles, 8-point fan curves, battery thresholds, expanded <code>asus-armoury</code> attributes, and direct USB HID Aura packets (<code>hid.rs</code>, excluding LampArray PID <code>0x19B6</code>) work directly via <code>/sys</code>, least-privilege <code>99-asusius.rules</code> udev rules, and the <code>321 KiB</code> <code>forbid(unsafe_code)</code> helper.</li>
               <li><strong>Rebootless GPU Switching:</strong> Primary <code>OpenGamingCollective/cardwire</code> backend with automatic fallback to legacy <code>supergfxd</code>.</li>
-              <li><strong>Updates &amp; Packaging Parity:</strong> Added <code>dnf4</code>/<code>dnf5</code>, <code>pacman</code>, and <code>zypper</code> (with DOCTYPE/ENTITY rejection), <code>sysusers.d/asusius.conf</code> parity across Debian/RPM/Arch/Nix, deterministic EGO extension bundling, SLSA v1 attested <code>.deb</code> releases, <strong><code>2,689</code> Rust tests</strong>, and <strong><code>1,025</code> GJS assertions</strong> across 7 suites.</li>
+              <li><strong>Passive Gestures &amp; Telemetry Accuracy:</strong> Read-only <code>evdev</code> MT Protocol B 4/5-finger touchpad gesture engine (<code>0.00%</code> idle CPU, zero <code>EVIOCGRAB</code>, 20 bindings) and <strong>44/44</strong> independent telemetry cross-checks (catching ~450 MiB NVML v1 driver-reservation distortion via <code>nvmlDeviceGetMemoryInfo_v2</code>).</li>
+              <li><strong>Updates &amp; Packaging Parity:</strong> Added <code>dnf4</code>/<code>dnf5</code>, <code>pacman</code>, and <code>zypper</code> (with DOCTYPE/ENTITY rejection), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, <code>sysusers.d</code> parity, SLSA v1 attested <code>.deb</code> releases, <strong><code>2,689</code> Rust tests</strong>, and <strong><code>1,025</code> GJS assertions</strong> across 7 suites.</li>
             </ul>
 
             <div class="article-callout">

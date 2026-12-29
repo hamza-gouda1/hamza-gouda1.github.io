@@ -34,8 +34,8 @@
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/rtw89-coex/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/art-rtl8852ce.jpg">
   <meta property="og:image:alt" content="Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence.">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="750">
+  <meta property="og:image:width" content="1120">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hamza-gouda1.github.io/assets/art-rtl8852ce.jpg">
   <meta name="twitter:image:alt" content="Sculptural deep wine and brass glass interference wave representing RTL8852CE Wi-Fi and Bluetooth coexistence.">
@@ -180,10 +180,17 @@
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">Patched v2.0.0 · 2.4 GHz hotspot (PS-TDMA override)</span>
+                      <span class="bench-label bench-label--strong">Patched v2.0.0 · 2.4 GHz hotspot (PAUTO_TD20B1 / TD50B1)</span>
                       <span class="bench-val bench-val--good mono">98–100%</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 99%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label bench-label--strong">Patched v2.0.0 · 2.4 GHz 40 MHz home AP (0 stalls)</span>
+                      <span class="bench-val bench-val--good mono">100%</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 100%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
@@ -194,7 +201,7 @@
                   </div>
                 </div>
               </div>
-              <figcaption class="mono">Measured 15 s A/B/A windows against a separate 600 s, 37,149-frame Wi-Fi-off baseline (65.1 kB/s).</figcaption>
+              <figcaption class="mono">Interleaved 15 s A/B/A runs against each run's own Wi-Fi-off windows (65.1 kB/s). Separate 600 s, 37,149-frame capture was Wi-Fi idle-ish (488 stalls / 74.0 s starved).</figcaption>
             </figure>
 
             <h2 id="symptom">1. The Symptom vs. Hardware Counters</h2>
@@ -223,9 +230,14 @@
                     <td><code>100%</code> (<code>65.1 kB/s</code>, <code>0</code> stalls &gt; 50 ms)</td>
                   </tr>
                   <tr>
+                    <td>2.4 GHz 40 MHz home AP (2026-12-07, <code>0006</code>+<code>0007</code>)</td>
+                    <td>Interleaved Wi-Fi-off baseline <code>65.1 kB/s</code></td>
+                    <td><code>100%</code> (<code>65.1 kB/s</code>, <code>0</code> stalls, <code>0</code> link events, <code>0%</code> ping loss, <code>3,351 kB/s</code> UDP)</td>
+                  </tr>
+                  <tr>
                     <td>2.4 GHz hotspot (PS-TDMA via runtime override)</td>
                     <td><code>27%</code> byte delivery</td>
-                    <td><code>98–100%</code> (<code>63.9–65.1 kB/s</code>, <code>0</code> stalls)</td>
+                    <td><code>98–99%</code> (<code>1–2</code> stalls on <code>TD20B1</code>); <code>100%</code> (<code>0</code> stalls on <code>TD50B1</code>/<code>TDW1B1</code>)</td>
                   </tr>
                 </tbody>
               </table>
@@ -250,7 +262,7 @@
               <div class="tlv-box tlv-box--good">
                 <strong>Patch 0005 Descriptor (v7 TLV · 11 B)</strong>
                 <div class="tlv-bytes mono">
-                  3-byte TLV header (<code>version 4</code>) matches FW <code>0.27.125.0</code> / <code>0.27.129.4</code> → <code>3/3 ret 0</code> acks. Firmware runs TDMA immediately.
+                  3-byte TLV header (<code>version 4</code>) matches FW <code>0.27.129.4</code> (<code>3/3 ret 0</code> sweeps) and <code>0.27.125.0</code> (<code>2/2 ret 0</code>, 5 GHz). Firmware runs TDMA immediately.
                 </div>
               </div>
             </div>
@@ -268,7 +280,10 @@
               On a strict 2.4 GHz campus AP, once TDMA started running during <strong>idle Wi-Fi + active A2DP</strong>, <code>_action_bt_a2dp()</code> selected <code>BTC_CXP_AUTO_TD20B1</code>—which switches slots without a null-frame power-save handshake (<code>rx_flow_ctrl: 0</code>). The campus AP treated frames sent during blind BT windows as unresponsive client behavior and deauthenticated the station with <strong>reason 7 every 8–9 seconds</strong> (3/4 windows deauthed; the 4th failed to re-associate).
             </p>
             <p>
-              Patch <code>0006</code> switches <code>BTC_WIDLE</code> to <code>BTC_CXP_PAUTO_TD50B1</code> (null-frame PS-TDMA), matching sibling handlers <code>_action_bt_a2dp_hid()</code> and <code>_action_bt_a2dp_pan()</code>.
+              Three additional debugging steps kept the root cause airtight: patch <code>0004</code> fixed a kernel use-after-free oops on module reload (28 oopses on Nov 21) from an unremoved <code>/sys/kernel/debug/rtw89</code> entry; patch <code>0003</code> exposed a C2H <code>MREG</code> length mismatch (<code>len-mismatch: 0x80</code>), leading me to <strong>explicitly retract</strong> an earlier September policy A/B once <code>ret 3</code> proved firmware never ran those policies; and a custom decoder-free HCI monitor recorder (<code>scripts/hci-acl-capture.py</code>) bypassed a BlueZ 5.72 <code>btmon</code> glibc fortify crash during A2DP capture.
+            </p>
+            <p>
+              The repository ships <strong>7 out-of-tree patches</strong> (<code>0001–0007</code>) plus <strong>1 standalone upstream RFC</strong> (<code>checkpatch.pl --strict --no-tree</code> clean, <code>0 errors, 0 warnings</code>), <strong>117 automated checks</strong>, and an optional sandboxed systemd <code>bt-afh-guard</code> helper.
             </p>
 
             <div class="article-callout">

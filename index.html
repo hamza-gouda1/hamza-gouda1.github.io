@@ -250,9 +250,9 @@
                     <strong class="deck-row-title">Espial v0.4.0</strong>
                     <span class="deck-row-metric mono">2.21 MiB · 0 unsafe</span>
                   </div>
-                  <p class="deck-row-sub">Multi-account AI quota monitor, zero-poll GNOME indicator &amp; stdio MCP</p>
+                  <p class="deck-row-sub">Multi-account AI quota monitor · 3 direct deps · read-only stdio MCP</p>
                   <div class="deck-row-meta mono">
-                    <span>53 crates · 8 providers</span>
+                    <span>No async · 8 providers (7+custom)</span>
                     <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
@@ -300,7 +300,7 @@
                     <strong class="deck-row-title mono">turso#14316 · Open</strong>
                     <span class="deck-row-metric mono">+122 / -4 ↗</span>
                   </div>
-                  <p class="deck-row-sub">Populate <code>pg_tables.hasindexes</code> · 257/257 CI checks green</p>
+                  <p class="deck-row-sub">Populate <code>pg_tables.hasindexes</code> · 271/271 CI checks green</p>
                 </button>
                 <div class="deck-foot mono">
                   <span>11 Merged · 10 Open across 9 Repos</span>
@@ -352,11 +352,11 @@
                 <button type="button" class="deck-row" data-deck-project="hippocrene">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Hippocrene v0.1.8</strong>
-                    <span class="deck-row-metric mono">0.19% i915 · Arabic RTL</span>
+                    <span class="deck-row-metric mono">0.19% i915 paused · RTL</span>
                   </div>
-                  <p class="deck-row-sub">GNOME top-bar media player with synced lyrics &amp; Rust PipeWire helper</p>
+                  <p class="deck-row-sub">Direct-stage GLSL player, Arabic RTL lyrics &amp; 287 KiB Rust helper</p>
                   <div class="deck-row-meta mono">
-                    <span>GLSL · PipeWire · 22/22 suites</span>
+                    <span>No FFT · 22 GJS · 10 Rust</span>
                     <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
@@ -426,18 +426,18 @@
                   <rect x="7" y="7" width="10" height="10" rx="1.5"/>
                   <path d="M9 3.5v3M15 3.5v3M9 17.5v3M15 17.5v3M3.5 9h3M3.5 15h3M17.5 9h3M17.5 15h3"/>
                 </svg>
-                <span>Asusius Daemon RSS</span>
+                <span>Asusius Private Heap</span>
               </span>
-              <span class="telemetry-delta">−98.2%</span>
+              <span class="telemetry-delta">−90.3%</span>
             </div>
             <div class="telemetry-nums mono">
-              <span class="telemetry-before">314 MiB</span>
+              <span class="telemetry-before">208.2 MiB</span>
               <span class="telemetry-arrow">→</span>
-              <span class="telemetry-after" data-count-from="314" data-count-to="5.55" data-count-decimals="2" data-count-suffix=" MiB">5.55 MiB</span>
+              <span class="telemetry-after" data-count-from="208.2" data-count-to="20.23" data-count-decimals="2" data-count-suffix=" MiB">20.23 MiB</span>
             </div>
-            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 96%;"></div></div>
+            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 90.3%;"></div></div>
             <div class="telemetry-foot mono">
-              <span>Background laptop RAM · GPU asleep</span>
+              <span>GUI Pss_Anon · 5.97 MiB daemon · 0 dGPU FDs</span>
               <span class="telemetry-hint">
                 <span>Explain</span>
                 <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -447,7 +447,7 @@
           <div id="explain-asusius" class="telemetry-note" hidden aria-labelledby="pop-asusius-title">
             <p class="eyebrow" id="pop-asusius-title">Summary · Asusius v1.7.0</p>
             <p class="pop-copy">
-              Laptop control tools run quietly in the background all day — heavy ones eat hundreds of megabytes of RAM and accidentally wake the discrete GPU, draining battery. Rewriting Asusius from Python into pure Rust cut background memory by 98.2% and leaves the RTX GPU completely asleep when idle.
+              Laptop control tools sit in memory all day and risk waking the discrete GPU, draining battery. Replacing the Python GUI (261.1 MiB RSS / 208.2 MiB private heap / 125.4 MiB swap) with pure Rust cut GUI private heap by 90.3% (20.23 MiB, 0 B swap, 73.79 MiB RSS), while the live daemon runs at 5.97 MiB RSS (v1.5.8 baseline) with zero /dev/nvidia* file descriptors.
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-note="explain-asusius">Inspect Project &darr;</button>
@@ -490,7 +490,7 @@
           <div id="explain-rtw89" class="telemetry-note" hidden aria-labelledby="pop-rtw89-title">
             <p class="eyebrow" id="pop-rtw89-title">Summary · Realtek rtw89 Kernel</p>
             <p class="pop-copy">
-              On Linux laptops with Realtek RTL8852CE cards, Bluetooth headphones drop out whenever Wi-Fi gets busy because the Wi-Fi firmware silently ignores coexistence rules. I traced 35 out of 35 rejected commands, fixed the Linux kernel packet header, and restored 100% glitch-free audio under 25 Mbit/s Wi-Fi load.
+              On Linux laptops with Realtek RTL8852CE cards, Bluetooth headphones drop out whenever Wi-Fi gets busy because the firmware silently refuses coexistence commands. I traced 35/35 rejected H2C commands, fixed the v7 TLV packet header, and restored 100% A2DP on both 5 GHz campus and 2.4 GHz 40 MHz home APs under 25 Mbit/s UDP load (hotspot 98–100%).
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="rtl8852ce-bt-coex" data-close-note="explain-rtw89">Inspect Project &darr;</button>
@@ -516,16 +516,16 @@
                 </svg>
                 <span>gaze-turbo Unlock p50</span>
               </span>
-              <span class="telemetry-delta">−40%</span>
+              <span class="telemetry-delta">−61%</span>
             </div>
             <div class="telemetry-nums mono">
-              <span class="telemetry-before">537.3 ms</span>
+              <span class="telemetry-before">~830 ms</span>
               <span class="telemetry-arrow">→</span>
-              <span class="telemetry-after" data-count-from="537.3" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
+              <span class="telemetry-after" data-count-from="830" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
             </div>
-            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 60%;"></div></div>
+            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 61%;"></div></div>
             <div class="telemetry-foot mono">
-              <span>Linux IR face unlock wait on sudo</span>
+              <span>Linux IR face unlock · 7 PRs upstream</span>
               <span class="telemetry-hint">
                 <span>Explain</span>
                 <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -535,7 +535,7 @@
           <div id="explain-gaze" class="telemetry-note" hidden aria-labelledby="pop-gaze-title">
             <p class="eyebrow" id="pop-gaze-title">Summary · gaze-turbo</p>
             <p class="pop-copy">
-              Linux infrared face unlock (like Windows Hello) used to freeze for over half a second on every login or sudo prompt. By reading raw infrared frames directly from the camera and keeping AI model sessions warm, I cut unlock time by 40% (near the ~296 ms physical camera floor) and merged 7 fixes upstream.
+              Stage 1 merged 5 upstream PRs into GunduLabs/gaze, cutting stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ) to v0.6.1 (537.3 ms PAM, 9 threads, 839.4 MiB VSZ). Stage 2's 4-file (+11 KiB) overlay adds active-IR strobe liveness to reach 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (269.7 MiB VSZ, near the ~296 ms camera floor).
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-note="explain-gaze">Inspect Project &darr;</button>
@@ -612,9 +612,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="asusius">Asusius</button></h3>
               <p class="card-summary">
-                Six-crate pure-Rust ASUS TUF/ROG control suite: direct /sys + USB HID Aura (asusd optional), 5.55 MiB live daemon with zero idle dGPU FDs, cardwire rebootless GPU switching, 21-page GTK4 UI, and approval-gated MCP server.
+                Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates forbid unsafe_code): direct /sys + USB HID Aura, cardwire GPU switching, 24-tool approval-gated MCP server, passive evdev 4/5-finger gestures, and SLSA-attested .deb releases.
               </p>
-              <p class="card-statline mono">5.55 MiB daemon · 2,689 Rust · 1,025 GJS · 105/105 Mutter</p>
+              <p class="card-statline mono">5.97 MiB daemon · 124.5× CLI startup · 2,689 Rust · 105/105 Mutter</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -646,9 +646,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="rtl8852ce-bt-coex">RTL8852CE BT Coexistence</button></h3>
               <p class="card-summary">
-                Isolated 35/35 stock SET_CX_POLICY firmware refusals in rtw89 (v3 vs v7 TLV header). Under 25 Mbit/s Wi-Fi load, patched builds lifted 5 GHz campus A2DP delivery from 0–7% to 100% and 2.4 GHz hotspot delivery (with TDMA override) from 27% to 98–100%; 2.4 GHz campus AP retest pending.
+                Isolated 35/35 stock SET_CX_POLICY firmware refusals (v3 vs v7 TLV header) and a reason-7 AP deauth bug. Under 25 Mbit/s UDP Wi-Fi load, patched builds restored 100% A2DP on 5 GHz campus and 2.4 GHz 40 MHz home APs (0 stalls) and 98–100% on hotspot, shipping a 1-line checkpatch-clean rtw-next RFC.
               </p>
-              <p class="card-statline mono">35/35 FW refusals · 5 GHz 0–7% → 100% · Hotspot 27% → 98–100%</p>
+              <p class="card-statline mono">35/35 FW refusals · 5 GHz &amp; home 2.4 GHz: 100% · 117 checks</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -680,9 +680,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="gaze-turbo">gaze-turbo</button></h3>
               <p class="card-summary">
-                Turned V4L2/ONNX IR unlock profiling into 7 merged upstream PRs in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Live FX608JHR v0.7.0 1-frame: 10/10 pass, p50 324.0 ms, 74.0 MB cgroup, 269.7 MiB VSZ.
+                Profiled Linux IR face unlock and merged 7 PRs into GunduLabs/gaze — cutting v0.5.3 baseline (~830 ms, 4.56 GiB VSZ, 65 threads) to 537 ms (839 MiB, 9 threads). A 4-file (+11 KiB) overlay adds active-IR strobe liveness for 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (269.7 MiB VSZ, 74.0 MB cgroup).
               </p>
-              <p class="card-statline mono">7 Merged PRs · v0.7.0 p50 324.0 ms · 74.0 MB cgroup</p>
+              <p class="card-statline mono">7 Merged PRs · ~830 → 324.0 ms (−61%) · 4.56 GiB → 270 MiB VSZ</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -714,9 +714,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="espial">Espial</button></h3>
               <p class="card-summary">
-                Multi-account AI quota monitor in a 2.21 MiB stripped Rust binary (0 unsafe, 53 locked crates) supporting 8 providers (Codex, Antigravity, Claude, Z.ai, OpenRouter, DeepSeek, Kimi, declarative custom HTTPS), a zero-polling GNOME Shell extension, and read-only stdio MCP tools.
+                Multi-account AI quota monitor in a 2.21 MiB stripped Rust binary (0 unsafe, 3 direct crates, no async runtime, no OpenSSL, no MCP SDK). Covers 8 providers (7 built-in + custom HTTPS) with 0700 isolated homes, a cache-first read-only stdio MCP server (60/min rate limit, token/JWT redaction), zero-polling GNOME Shell UI, and SLSA attestations.
               </p>
-              <p class="card-statline mono">2.21 MiB · 0 unsafe · 8 providers · 97 Rust tests</p>
+              <p class="card-statline mono">2.21 MiB · 3 direct crates · 0 unsafe · 97 Rust tests</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://crates.io/crates/espial" target="_blank" rel="noopener" class="text-link">crates.io</a>
@@ -741,9 +741,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="bordeaux-gnome">Bordeaux GNOME &amp; Studio</button></h3>
               <p class="card-summary">
-                GNOME 46–49 design system featured in fosslife/awesome-ricing (#97), pairing direct-stage zero-FBO GLSL shaders (0 fps idle, 114/114 frame-trace checks, autohide dock FBO &amp; DateMenu QA) with an 844 KiB Rust Studio, 399/399 WCAG 2.1 contrast checks, and 31/31 repo checks.
+                Desktop design system compiling one declarative sRGB TOML palette into 52 files across 15 dev apps, GNOME Shell, GTK3/4, and boot targets (399/399 WCAG 2.1 pairs). Pairs zero-FBO direct-stage GLSL shaders (0 fps idle, runtime OKLCH halo clamping) with an 844 KiB zero-daemon Rust Studio/CLI, Deb/RPM/Arch/Nix Flake packaging, and 114/114 Mutter frame-trace QA.
               </p>
-              <p class="card-statline mono">844 KiB Studio · 0 fps idle · 399/399 WCAG · 31/31 checks</p>
+              <p class="card-statline mono">15 apps · 844 KiB Studio · 0 fps idle · 399/399 WCAG</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/bordeaux-gnome" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -769,9 +769,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="hippocrene">Hippocrene</button></h3>
               <p class="card-summary">
-                Direct-stage GLSL top-bar media player tested on GNOME Shell 46 at 165 Hz: settles to 0 fps paused (0.19% i915 render occupancy / 1.87 ms/s; 1.30% whole-Shell CPU) with Arabic RTL Pango synced LRCLIB lyrics, bounded pipe cleanup (22/22 suites), and a 3.11 MiB stripped Rust PipeWire helper.
+                Direct-stage GLSL top-bar media player on GNOME Shell 46 at 165 Hz: eliminated a +179.86 MB GPU FBO cover-melt spike, settles to 0 fps paused (0.19% i915) / 0.02% fullscreen, and pairs Arabic RTL Pango lyrics + SSRF-hardened cover decoding with a 287 KiB zero-crate, zero-allocation Rust 3-band one-pole IIR audio helper (3.11–3.16 MB PSS).
               </p>
-              <p class="card-statline mono">0 fps paused · 0.19% i915 render · 3.11 MiB PipeWire · 22/22 suites</p>
+              <p class="card-statline mono">287 KiB helper · 0 fps paused · 22 GJS · 10 Rust · 25 QA scenes</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/hippocrene" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -1046,7 +1046,7 @@
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
-              From a 314 MiB Python UI to a 5.55 MiB daemon, zero <code>/dev/nvidia*</code> FDs, arena disk scanning (967 → 93 MiB), and Standalone <code>/sys</code> + USB HID Aura in <code>v1.7.0</code>.
+              From a 208.2 MiB Python GUI private heap to 20.23 MiB (0 B swap), a 5.97 MiB live daemon (v1.5.8) with zero <code>/dev/nvidia*</code> FDs, arena disk scanning (967.1 → 93.4 MiB), and Standalone <code>/sys</code> + USB HID Aura in <code>v1.7.0</code>.
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.7.0 · 2,689 tests</span>
@@ -1060,11 +1060,11 @@
 
           <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3><a href="writing/gaze-turbo-v4l2/" class="card-trigger">Cutting IR Face Unlock: 537&nbsp;ms → 324&nbsp;ms</a></h3>
+              <h3><a href="writing/gaze-turbo-v4l2/" class="card-trigger">Cutting IR Face Unlock: ~830&nbsp;ms → 324&nbsp;ms</a></h3>
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
-              Profiling V4L2 <code>mmap</code>, ONNX sessions, and D-Bus probes in <code>gaze-turbo</code> — yielding 7 merged upstream PRs and cutting daemon VSZ from 839 MiB to 269 MiB.
+              Two-stage optimization in <code>gaze-turbo</code>: 5 upstream PRs cut <code>v0.5.3</code> (4.56 GiB VSZ) to <code>v0.6.1</code> (839.4 MiB), then a 4-file (+11 KiB) overlay hit 324.0 ms warm CLI &amp; 269.7 MiB VSZ.
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 74.0 MB cgroup</span>
@@ -1212,7 +1212,7 @@
                 <a href="prs/?id=candle-4300" class="pr-chip pr-chip--open mono" data-pr-id="candle-4300">candle#4300</a>
                 <a href="prs/?id=reqwest-3164" class="pr-chip pr-chip--open mono" data-pr-id="reqwest-3164">reqwest#3164</a>
               </div>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey PRs (AOF/RDB EOF check, slot-import ACL/MULTI, forkless hash expiry), SQL VM &amp; pg_tables (257/257 CI green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey PRs (AOF/RDB EOF check, slot-import ACL/MULTI, forkless hash expiry), SQL VM (248/248) &amp; pg_tables (271/271 CI green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
             </div>
             <div class="ledger-row-end">
               <span class="badge mono">7 Open PRs</span>
@@ -1227,7 +1227,7 @@
                 <a href="prs/?id=coreutils-17553" class="pr-chip pr-chip--open mono" data-pr-id="coreutils-17553">coreutils#17553</a>
                 <a href="prs/?id=dash-to-dock-2818" class="pr-chip pr-chip--open mono" data-pr-id="dash-to-dock-2818">dash-to-dock#2818</a>
               </div>
-              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">WASIX fs flags (V8 CI green), rm -rf ENOENT (rebased by @sylvestre), overview scroll (2/2 CI green)</span>
+              <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">WASIX fs flags (V8 CI green), rm -rf ENOENT (rebased by @sylvestre, 102/102 CI green), overview scroll (2/2 CI green)</span>
             </div>
             <div class="ledger-row-end">
               <span class="badge mono">3 Open PRs</span>

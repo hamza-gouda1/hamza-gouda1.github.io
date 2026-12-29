@@ -16,20 +16,20 @@
       document.querySelector('meta[name="color-scheme"]').content = "dark";
     }
   </script>
-  <title>Cutting Linux IR Face Unlock from 537 ms to 324 ms — Hamza Gouda</title>
+  <title>Cutting Linux IR Face Unlock from ~830 ms to 324 ms — Hamza Gouda</title>
   <meta
     name="description"
-    content="Case study on profiling Linux V4L2/ONNX IR face unlock in gaze-turbo: 7 PRs merged upstream in GunduLabs/gaze, cutting daemon VSZ from 839.4 MiB to 269.7 MiB and warm unlock p50 to 324.0 ms."
+    content="Two-stage case study on Linux V4L2/ONNX IR face unlock in gaze-turbo: 5 upstream PRs cut v0.5.3 (~830 ms, 4.56 GiB VSZ) to v0.6.1 (537 ms, 839 MiB), then a 4-file (+11 KiB) overlay reached 324.0 ms warm CLI and 269.7 MiB VSZ."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/gaze-turbo-v4l2/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Cutting Linux IR Face Unlock from 537 ms to 324 ms">
+  <meta property="og:title" content="Cutting Linux IR Face Unlock from ~830 ms to 324 ms">
   <meta
     property="og:description"
-    content="Profiling V4L2 mmap, ONNX session pools, and D-Bus probes yielded 7 merged upstream PRs in GunduLabs/gaze and cut daemon VSZ by 68%."
+    content="Two-stage optimization yielding 7 merged upstream PRs in GunduLabs/gaze: ~830 → 324.0 ms (−61%), 4.56 GiB → 269.7 MiB VSZ (−94%), 65 → 9–10 threads."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/gaze-turbo-v4l2/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/art-gaze.jpg">
@@ -140,9 +140,9 @@
       <article>
         <header class="article-header">
           <p class="eyebrow">Engineering Case Study &middot; Rust, V4L2 &amp; ONNX &middot; 5 min read</p>
-          <h1>Cutting Linux IR Face Unlock from <code>537 ms</code> to <code>324 ms</code> (and Upstreaming 7 PRs)</h1>
+          <h1>Cutting Linux IR Face Unlock from <code>~830 ms</code> to <code>324 ms</code> (and Upstreaming 7 PRs)</h1>
           <p class="article-subtitle">
-            Removing cold ONNX session creation, redundant monochrome pixel copies, and serialized D-Bus probing from the PAM unlock path in <code>GunduLabs/gaze</code> — cutting daemon <code>VSZ</code> from <code>839.4 MiB</code> to <code>269.7 MiB</code> with <code>+11 KiB</code> binary delta over <code>v0.7.0</code>.
+            Stage 1 merged 5 upstream PRs into <code>GunduLabs/gaze</code>, cutting stock <code>v0.5.3</code> (<code>~830 ms</code>, <code>65</code> threads, <code>4.56 GiB</code> VSZ) to <code>v0.6.1</code> (<code>537.3 ms</code> PAM, <code>9</code> threads, <code>839.4 MiB</code>). Stage 2's 4-file (<code>+11 KiB</code>) overlay adds active-IR strobe liveness to hit <code>415.5 ms</code> default PAM, <code>325.0 ms</code> 1-frame PAM, and <code>324.0 ms</code> warm CLI (<code>269.7 MiB</code> VSZ).
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
@@ -157,30 +157,37 @@
               Every millisecond in a PAM authentication prompt feels twice as long because you're staring at a lock screen waiting for <code>sudo</code> to return. On my ASUS TUF Gaming F16 (<code>FX608JHR</code>, active-strobe IR camera <code>3277:0096</code> running <code>640×360 GREY @ 15.0 fps</code>), each frame is <code>66.7 ms</code> wide — yet stock <code>GunduLabs/gaze v0.6.1</code> spent <strong><code>537.3 ms</code></strong> on median PAM unlock while holding <strong><code>839.4 MiB</code></strong> virtual memory.
             </p>
 
-            <figure class="bench-figure" aria-label="gaze-turbo latency and daemon VSZ benchmarks">
+            <figure class="bench-figure" aria-label="gaze-turbo two-stage latency and daemon VSZ benchmarks">
               <div class="bench-group">
-                <p class="bench-kicker mono">Median unlock latency · ms (lower is better)</p>
+                <p class="bench-kicker mono">Median unlock latency · ms (lower is better; ~296 ms cam floor)</p>
                 <div class="bench-list">
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Stock v0.6.1 PAM (historical N=3)</span>
-                      <span class="bench-val bench-val--bad mono">537.3 ms</span>
+                      <span class="bench-label">Stock v0.5.3 (before Stage 1 upstream PRs · 65 threads)</span>
+                      <span class="bench-val bench-val--bad mono">~830 ms</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 100%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">gaze-turbo default 2-frame strobe (v0.6.1)</span>
-                      <span class="bench-val mono">415.5 ms</span>
+                      <span class="bench-label">Stock v0.6.1 PAM (after 5 upstream PRs · N=3; CLI 539.0 ms)</span>
+                      <span class="bench-val mono">537.3 ms</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 77.3%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 64.7%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">gaze-turbo v0.7.0 single-frame (live N=10)</span>
+                      <span class="bench-label">gaze-turbo default 2-frame strobe PAM (v0.6.1 · N=3)</span>
+                      <span class="bench-val mono">415.5 ms</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 50.1%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label bench-label--strong">gaze-turbo v0.7.0 1-frame warm CLI (N=10; v0.6.1 PAM 325.0 ms)</span>
                       <span class="bench-val bench-val--good mono">324.0 ms</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 60.3%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 39.0%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -190,26 +197,33 @@
                 <div class="bench-list">
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Stock v0.6.1</span>
-                      <span class="bench-val bench-val--bad mono">839.4 MiB</span>
+                      <span class="bench-label">Stock v0.5.3 (65 threads · 149 MB swap)</span>
+                      <span class="bench-val bench-val--bad mono">4,669 MiB</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 100%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">v0.7.0 overlay</span>
+                      <span class="bench-label">Stock v0.6.1 (9 threads · 0 B swap)</span>
+                      <span class="bench-val mono">839.4 MiB</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 18.0%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label bench-label--strong">v0.7.0 overlay (10 threads · 74.0 MB cgroup · 0 B swap)</span>
                       <span class="bench-val bench-val--good mono">269.7 MiB</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 32.1%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 5.8%;"></div></div>
                   </div>
                 </div>
               </div>
-              <figcaption class="mono">Separate scales per group · FX608JHR, USB 3277:0096 @ 15.0 fps (~296 ms is UVC boot + 1-frame strobe floor).</figcaption>
+              <figcaption class="mono">Separate scales per group · FX608JHR, USB 3277:0096 @ 15.0 fps. Warm CLI and Real PAM sudo runs labeled separately (v0.7.0 3-way PAM A/B pending).</figcaption>
             </figure>
 
-            <h2 id="baseline">1. Baseline &amp; Hardware Floor</h2>
+            <h2 id="baseline">1. Baseline &amp; Two-Stage Attribution</h2>
             <p>
-              Before touching any code, I separated software latency from camera physics. On <code>3277:0096</code> at <code>15.0 fps</code>, UVC stream startup plus capturing a single illuminated strobe frame sets a hard physical floor around <strong><code>~296 ms</code></strong>. Everything above that floor came from cold ONNX sessions, redundant pixel conversions, serialized D-Bus probing, and waiting for extra frames once the physical emitter had already proven modulation.
+              Before touching any code, I separated software latency from camera physics. On <code>3277:0096</code> at <code>15.0 fps</code>, UVC stream startup plus capturing a single illuminated strobe frame sets a hard physical floor around <strong><code>~296 ms</code></strong>. Stage 1 removed cold ONNX sessions, redundant monochrome copies, and serialized D-Bus probing via 5 upstream PRs (<code>v0.5.3 → v0.6.1</code>: <code>~830 → 537.3 ms</code> PAM, <code>65 → 9</code> threads, <code>4.56 GiB → 839.4 MiB</code> VSZ, <code>149 MB → 0 B</code> swap). Stage 2 added active-IR strobe liveness, a <code>1.5%</code> clip margin, parallel lid+seat preflight, and <code>MALLOC_ARENA_MAX=2</code> in a 4-file (<code>+11 KiB</code>) overlay (<code>537.3 → 415.5 / 325.0 ms</code> PAM, <code>324.0 ms</code> warm CLI, <code>269.7 MiB</code> VSZ).
             </p>
 
             <h2 id="upstream">2. Seven PRs Merged Upstream into <code>GunduLabs/gaze</code></h2>
