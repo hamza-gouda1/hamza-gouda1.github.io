@@ -188,7 +188,7 @@
             <h1 id="hero-heading">Systems, Rust &amp; AI infrastructure engineer.</h1>
 
             <p class="hero-lead">
-              I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.7.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>dash-to-dock</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
+              I fix tough Linux, performance, and reliability bugs, build fast Rust tools, and ship tested bilingual web apps for clients. Real results: stopped Bluetooth audio from cutting out under heavy Wi-Fi, cut Linux face-unlock time by more than half, built a laptop controller using 90% less memory without draining battery, shipped two paid web platforms (393 automated tests), and landed 11 fixes in upstream open-source projects.
             </p>
 
             <div class="cta-row">
@@ -200,6 +200,14 @@
                   <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
                 </svg>
                 <span>Selected Work</span>
+              </a>
+              <a href="#capabilities" class="btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="7" width="17" height="13" rx="2"/>
+                  <path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2"/>
+                  <path d="M3.5 12h17"/>
+                </svg>
+                <span>Work Together</span>
               </a>
               <a href="#writing" class="btn-secondary">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -428,7 +436,7 @@
                   <rect x="7" y="7" width="10" height="10" rx="1.5"/>
                   <path d="M9 3.5v3M15 3.5v3M9 17.5v3M15 17.5v3M3.5 9h3M3.5 15h3M17.5 9h3M17.5 15h3"/>
                 </svg>
-                <span>Asusius Private Heap</span>
+                <span>Laptop Control Memory</span>
               </span>
               <span class="telemetry-delta">−90.3%</span>
             </div>
@@ -439,7 +447,7 @@
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 90.3%;"></div></div>
             <div class="telemetry-foot mono">
-              <span>GUI Pss_Anon · 5.97 MiB daemon · 0 dGPU FDs</span>
+              <span>Pure-Rust app · GPU stays asleep</span>
               <span class="telemetry-hint">
                 <span>Explain</span>
                 <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -471,9 +479,9 @@
                   <path d="M8.5 16.05a6 6 0 0 1 7 0"/>
                   <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
                 </svg>
-                <span>rtw89 5 GHz A2DP</span>
+                <span>Bluetooth Audio Under Wi-Fi</span>
               </span>
-              <span class="telemetry-delta">0 stalls</span>
+              <span class="telemetry-delta">0 dropouts</span>
             </div>
             <div class="telemetry-nums mono">
               <span class="telemetry-before">0–7%</span>
@@ -482,7 +490,7 @@
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
             <div class="telemetry-foot mono">
-              <span>Bluetooth audio under heavy Wi-Fi</span>
+              <span>Audio stopped cutting out (rtw89)</span>
               <span class="telemetry-hint">
                 <span>Explain</span>
                 <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -516,9 +524,9 @@
                   <path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
                   <circle cx="12" cy="12" r="3"/>
                 </svg>
-                <span>gaze-turbo Unlock p50</span>
+                <span>Linux Face Unlock Speed</span>
               </span>
-              <span class="telemetry-delta">−61%</span>
+              <span class="telemetry-delta">2.5× faster</span>
             </div>
             <div class="telemetry-nums mono">
               <span class="telemetry-before">~830 ms</span>
@@ -527,7 +535,7 @@
             </div>
             <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 61%;"></div></div>
             <div class="telemetry-foot mono">
-              <span>Linux IR face unlock · 7 PRs upstream</span>
+              <span>Infrared login · 7 fixes merged upstream</span>
               <span class="telemetry-hint">
                 <span>Explain</span>
                 <svg class="telemetry-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
@@ -886,6 +894,78 @@
       </div>
     </section>
 
+    <section id="capabilities" class="section deferred-section" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Services &amp; Scoped Sprints</p>
+            <h2 id="cap-heading">How We Can Work Together</h2>
+            <p class="section-copy">
+              Focused 5–14 day engagements starting with a clear baseline, interface contract, or working staging build — available via direct invoice or Upwork.
+            </p>
+          </div>
+        </div>
+
+        <div class="ledger-grid">
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-engagement="perf-sprint">Rust &amp; Linux Performance Sprint</button></h3>
+              <span class="badge mono">1 Week</span>
+            </div>
+            <p class="card-summary">
+              Flamegraph profiling, V4L2/PipeWire/D-Bus bottleneck isolation, and memory footprint reduction with reproducible benchmarks.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-engagement="gtk4-wayland">Native GTK4 / GNOME Wayland UI</button></h3>
+              <span class="badge mono">1 Week</span>
+            </div>
+            <p class="card-summary">
+              Rust GTK4/Libadwaita UI cleanly separated from polkit helpers and D3cold hardware telemetry with automated headless Mutter QA.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-engagement="mcp-eval">Hardened MCP Server &amp; Eval Harnesses</button></h3>
+              <span class="badge mono">1–2 Weeks</span>
+            </div>
+            <p class="card-summary">
+              Read-only or policy-gated stdio MCP servers, hybrid retrieval, deterministic citation checks, and regression eval harnesses.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-engagement="bilingual-web">Bilingual EN/AR B2B Catalog or SaaS</button></h3>
+              <span class="badge mono">5–7 Days</span>
+            </div>
+            <p class="card-summary">
+              Fast-delivery Next.js or Node/SQLite web apps with RTL support, WhatsApp order routing, Admin CRUD, and Playwright E2E tests.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="research" class="section deferred-section" aria-labelledby="research-heading">
       <div class="container">
         <div class="section-head">
@@ -1234,78 +1314,6 @@
             </div>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <section id="capabilities" class="section deferred-section" aria-labelledby="cap-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Bounded Phase-1 Milestones</p>
-            <h2 id="cap-heading">How We Can Work Together</h2>
-            <p class="section-copy">
-              Focused 5–14 day technical engagements starting with a baseline trace, interface contract, or working staging milestone. Fixed-scope Phase-1 milestones or scoped remote contracts via direct invoice or Upwork.
-            </p>
-          </div>
-        </div>
-
-        <div class="ledger-grid">
-          <article class="ledger-card ledger-card--interactive">
-            <div class="ledger-head">
-              <h3><button type="button" class="card-trigger" data-engagement="perf-sprint">Rust &amp; Linux Performance Sprint</button></h3>
-              <span class="badge mono">1 Week</span>
-            </div>
-            <p class="card-summary">
-              Flamegraph profiling, V4L2/PipeWire/D-Bus bottleneck isolation, and memory footprint reduction with reproducible benchmarks.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
-              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
-            </div>
-          </article>
-
-          <article class="ledger-card ledger-card--interactive">
-            <div class="ledger-head">
-              <h3><button type="button" class="card-trigger" data-engagement="gtk4-wayland">Native GTK4 / GNOME Wayland UI</button></h3>
-              <span class="badge mono">1 Week</span>
-            </div>
-            <p class="card-summary">
-              Rust GTK4/Libadwaita UI cleanly separated from polkit helpers and D3cold hardware telemetry with automated headless Mutter QA.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
-              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
-            </div>
-          </article>
-
-          <article class="ledger-card ledger-card--interactive">
-            <div class="ledger-head">
-              <h3><button type="button" class="card-trigger" data-engagement="mcp-eval">Hardened MCP Server &amp; Eval Harnesses</button></h3>
-              <span class="badge mono">1–2 Weeks</span>
-            </div>
-            <p class="card-summary">
-              Read-only or policy-gated stdio MCP servers, hybrid retrieval, deterministic citation checks, and regression eval harnesses.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
-              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
-            </div>
-          </article>
-
-          <article class="ledger-card ledger-card--interactive">
-            <div class="ledger-head">
-              <h3><button type="button" class="card-trigger" data-engagement="bilingual-web">Bilingual EN/AR B2B Catalog or SaaS</button></h3>
-              <span class="badge mono">5–7 Days</span>
-            </div>
-            <p class="card-summary">
-              Fast-delivery Next.js or Node/SQLite web apps with RTL support, WhatsApp order routing, Admin CRUD, and Playwright E2E tests.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
-              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
