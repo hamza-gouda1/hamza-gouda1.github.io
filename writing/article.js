@@ -1,4 +1,4 @@
-import { initThemeToggle, initSwipeNavigation, initNavRail } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail, initSoundToggle } from "../ui-core.js";
 
 function initActiveToc() {
   const links = Array.from(document.querySelectorAll(".article-toc a[href^='#']"));
@@ -48,4 +48,5 @@ initThemeToggle({
 });
 initSwipeNavigation();
 initNavRail();
+initSoundToggle();
 initActiveToc();

@@ -49,7 +49,12 @@ function applyThemeDom(next) {
 
 function persistThemeSideEffects(next) {
   try {
-    localStorage.setItem("color-scheme", next);
+    const sys = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    if (next === sys) {
+      localStorage.removeItem("color-scheme");
+    } else {
+      localStorage.setItem("color-scheme", next);
+    }
   } catch {
     // Ignore storage denial in restricted privacy contexts
   }
@@ -60,6 +65,7 @@ export function toggleThemeWithTransition() {
   const next = getEffectiveTheme() === "dark" ? "light" : "dark";
   applyThemeDom(next);
   persistThemeSideEffects(next);
+  playFeltHarmonic(next === "light" ? "theme-light" : "theme-dark");
 }
 
 export function initThemeToggle({ faviconDark, faviconLight } = {}) {
@@ -77,7 +83,10 @@ export function initThemeToggle({ faviconDark, faviconLight } = {}) {
 
   window.addEventListener("storage", (event) => {
     if (event.key === "color-scheme") {
-      const scheme = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "dark";
+      const scheme =
+        event.newValue === "light" || event.newValue === "dark"
+          ? event.newValue
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       applyThemeDom(scheme);
       syncFavicon(scheme);
     }
@@ -532,4 +541,183 @@ export function runFilterViewTransition(apply) {
 
 export function scrollBehavior() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+const SOUND_STORAGE_KEY = "portfolio-sound";
+const SVG_NS = "http://www.w3.org/2000/svg";
+let audioCtx = null;
+
+export function isSoundEnabled() {
+  try {
+    return localStorage.getItem(SOUND_STORAGE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+function getAudioContext() {
+  if (audioCtx) return audioCtx;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  audioCtx = new Ctx();
+  return audioCtx;
+}
+
+function strikeFeltNote(ctx, freq, delaySec, gainPeak, durationSec) {
+  const start = ctx.currentTime + delaySec;
+  const end = start + durationSec;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(1450, start);
+  filter.Q.setValueAtTime(0.7, start);
+
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, start);
+  env.gain.linearRampToValueAtTime(gainPeak, start + 0.012);
+  env.gain.exponentialRampToValueAtTime(0.0001, end);
+
+  const fundamental = ctx.createOscillator();
+  fundamental.type = "triangle";
+  fundamental.frequency.setValueAtTime(freq, start);
+
+  const harmonic = ctx.createOscillator();
+  harmonic.type = "sine";
+  harmonic.frequency.setValueAtTime(freq * 2, start);
+
+  const harmonicGain = ctx.createGain();
+  harmonicGain.gain.setValueAtTime(0.22, start);
+
+  fundamental.connect(filter);
+  harmonic.connect(harmonicGain);
+  harmonicGain.connect(filter);
+  filter.connect(env);
+  env.connect(ctx.destination);
+
+  fundamental.start(start);
+  harmonic.start(start);
+  fundamental.stop(end + 0.02);
+  harmonic.stop(end + 0.02);
+}
+
+export function playFeltHarmonic(kind = "copy", force = false) {
+  if (!force && !isSoundEnabled()) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === "suspended") {
+      ctx.resume().catch(() => {});
+    }
+    if (kind === "enable") {
+      strikeFeltNote(ctx, 523.25, 0, 0.028, 0.38);
+      strikeFeltNote(ctx, 783.99, 0.045, 0.022, 0.42);
+    } else if (kind === "theme-light") {
+      strikeFeltNote(ctx, 587.33, 0, 0.026, 0.38);
+      strikeFeltNote(ctx, 880.0, 0.04, 0.02, 0.42);
+    } else if (kind === "theme-dark") {
+      strikeFeltNote(ctx, 440.0, 0, 0.026, 0.4);
+      strikeFeltNote(ctx, 293.66, 0.04, 0.022, 0.44);
+    } else {
+      strikeFeltNote(ctx, 659.25, 0, 0.024, 0.32);
+      strikeFeltNote(ctx, 987.77, 0.035, 0.018, 0.36);
+    }
+  } catch {
+    // Ignore audio errors in restricted environments
+  }
+}
+
+function createSoundIcon() {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "sound-icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.7");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const cone = document.createElementNS(SVG_NS, "path");
+  cone.setAttribute("d", "M11 5 6.5 9H3.5v6h3L11 19Z");
+  svg.appendChild(cone);
+
+  const waves = document.createElementNS(SVG_NS, "g");
+  waves.setAttribute("class", "sound-waves");
+  const w1 = document.createElementNS(SVG_NS, "path");
+  w1.setAttribute("d", "M15 9.2a4.5 4.5 0 0 1 0 5.6");
+  const w2 = document.createElementNS(SVG_NS, "path");
+  w2.setAttribute("d", "M17.8 6.5a8.4 8.4 0 0 1 0 11");
+  waves.appendChild(w1);
+  waves.appendChild(w2);
+  svg.appendChild(waves);
+
+  const slash = document.createElementNS(SVG_NS, "line");
+  slash.setAttribute("class", "sound-slash");
+  slash.setAttribute("x1", "15");
+  slash.setAttribute("y1", "9");
+  slash.setAttribute("x2", "20.5");
+  slash.setAttribute("y2", "15");
+  svg.appendChild(slash);
+
+  return svg;
+}
+
+export function initSoundToggle() {
+  const footerInner = document.querySelector(".site-footer .footer-inner");
+  if (!footerInner || document.getElementById("sound-toggle")) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "sound-toggle";
+  btn.className = "sound-toggle mono";
+  btn.setAttribute("aria-label", "Subtle UI sound");
+  btn.setAttribute("title", "Subtle felt-piano sound on theme switch & copy (muted by default)");
+
+  const label = document.createElement("span");
+  label.textContent = "Sound";
+  btn.appendChild(createSoundIcon());
+  btn.appendChild(label);
+
+  const syncState = (enabled) => {
+    btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+    btn.dataset.sound = enabled ? "on" : "muted";
+  };
+  syncState(isSoundEnabled());
+
+  btn.addEventListener("click", () => {
+    const next = !isSoundEnabled();
+    try {
+      if (next) {
+        localStorage.setItem(SOUND_STORAGE_KEY, "on");
+      } else {
+        localStorage.removeItem(SOUND_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage denial
+    }
+    syncState(next);
+    if (next) {
+      playFeltHarmonic("enable", true);
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === SOUND_STORAGE_KEY) {
+      syncState(event.newValue === "on");
+    }
+  });
+
+  const children = Array.from(footerInner.children);
+  if (children.length >= 2) {
+    const rightGroup = document.createElement("div");
+    rightGroup.className = "footer-right";
+    const last = children[children.length - 1];
+    rightGroup.appendChild(last);
+    rightGroup.appendChild(btn);
+    footerInner.appendChild(rightGroup);
+  } else {
+    footerInner.appendChild(btn);
+  }
 }

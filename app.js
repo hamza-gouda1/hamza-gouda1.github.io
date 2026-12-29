@@ -10,6 +10,8 @@ import {
   toggleThemeWithTransition,
   initSwipeNavigation,
   initNavRail,
+  initSoundToggle,
+  playFeltHarmonic,
   setFormattedText,
   runFilterViewTransition,
   scrollBehavior
@@ -711,6 +713,7 @@ function openEngagementDialog(slug) {
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
+      playFeltHarmonic("copy");
       setCopyState("copied");
       setTimeout(() => setCopyState("idle"), 1600);
     } catch {
@@ -942,6 +945,7 @@ function openProjectDialog(slug) {
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(proj.tryCmd);
+        playFeltHarmonic("copy");
         setCopyState("copied");
         setTimeout(() => setCopyState("idle"), 1600);
       } catch {
@@ -1402,7 +1406,7 @@ function initCommandPalette() {
       sub: "Copy direct inquiry address to clipboard",
       meta: "Contact",
       keywords: "email contact mail hire contract",
-      run: () => navigator.clipboard?.writeText(PROFILE.email)?.catch(() => {})
+      run: () => navigator.clipboard?.writeText(PROFILE.email)?.then(() => playFeltHarmonic("copy")).catch(() => {})
     }
   ];
 
@@ -1600,6 +1604,7 @@ function initContact() {
   copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
+      playFeltHarmonic("copy");
       copyBtn.replaceChildren(svgIcon("check", "btn-icon", 15), el("span", "", "Email Copied"));
       setTimeout(() => {
         copyBtn.replaceChildren(svgIcon("copy", "btn-icon", 15), el("span", "", "Copy Email"));
@@ -1617,6 +1622,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initNavRail();
   initSwipeNavigation();
+  initSoundToggle();
   initContact();
   initHeroDeck();
   initFilters();

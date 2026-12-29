@@ -1,5 +1,5 @@
 import { UPSTREAM_PRS } from "../data/prs.js";
-import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText, runFilterViewTransition, scrollBehavior } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail, initSoundToggle, playFeltHarmonic, setFormattedText, runFilterViewTransition, scrollBehavior } from "../ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let activeTraceCleanup = null;
@@ -422,6 +422,7 @@ function initPrPage() {
   });
   initNavRail();
   initSwipeNavigation();
+  initSoundToggle();
   populateMobilePicker();
 
   for (const btn of document.querySelectorAll(".pr-mode-btn[data-pr-mode]")) {
@@ -434,6 +435,7 @@ function initPrPage() {
   copyBtn?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
+      playFeltHarmonic("copy");
       copyBtn.replaceChildren(svgIcon("check", 14), el("span", "", "Link Copied"));
       setTimeout(() => {
         copyBtn.replaceChildren(svgIcon("copy", 14), el("span", "", "Copy Link"));
