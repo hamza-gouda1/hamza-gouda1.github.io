@@ -1616,10 +1616,10 @@ function initContact() {
 }
 
 function initTelemetryWaveObserver() {
-  const waves = document.querySelectorAll(".telemetry-coex");
-  if (!waves.length) return;
+  const animTargets = document.querySelectorAll(".telemetry-coex, .telemetry-latency");
+  if (!animTargets.length) return;
   if (typeof IntersectionObserver !== "function") {
-    for (const w of waves) w.classList.add("is-in-view");
+    for (const el of animTargets) el.classList.add("is-in-view");
     return;
   }
   const observer = new IntersectionObserver(
@@ -1630,7 +1630,7 @@ function initTelemetryWaveObserver() {
     },
     { threshold: 0.05 }
   );
-  for (const w of waves) observer.observe(w);
+  for (const el of animTargets) observer.observe(el);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

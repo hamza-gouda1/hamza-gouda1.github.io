@@ -521,7 +521,7 @@
                   <path d="M 0 17 Q 10 4, 20 17 T 40 17 T 60 17 T 80 17 T 100 17 T 120 17 T 140 17 T 160 17 T 180 17 T 200 17 T 220 17 T 240 17" vector-effect="non-scaling-stroke"/>
                 </svg>
                 <svg class="coex-wave coex-wave--bt-clash" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path d="M 0 17 Q 15 30, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17" vector-effect="non-scaling-stroke"/>
+                  <path d="M 0 17 Q 15 30, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17" pathLength="240" vector-effect="non-scaling-stroke"/>
                 </svg>
               </span>
               <span class="coex-gate"><span class="coex-gate-dot"></span></span>
@@ -577,12 +577,18 @@
               <span class="telemetry-after" data-count-from="830" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
             </div>
             <span class="telemetry-viz telemetry-latency" aria-hidden="true">
+              <span class="lat-ticks"></span>
               <span class="lat-floor-line" style="--pos: 35.7%;"></span>
               <span class="lat-row lat-row--before">
-                <span class="lat-bar lat-bar--before" style="--w: 100%;"></span>
+                <span class="lat-bar lat-bar--before" style="--w: 100%;">
+                  <span class="lat-sweep lat-sweep--before"></span>
+                </span>
               </span>
               <span class="lat-row lat-row--after">
-                <span class="lat-bar lat-bar--after" style="--w: 39%;"></span>
+                <span class="lat-bar lat-bar--after" style="--w: 39%;">
+                  <span class="lat-sweep lat-sweep--after"></span>
+                  <span class="lat-lock-ring"></span>
+                </span>
                 <span class="lat-floor-tag mono">~296 ms floor</span>
               </span>
             </span>
