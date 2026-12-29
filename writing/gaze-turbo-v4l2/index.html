@@ -12,8 +12,10 @@
           ? saved
           : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.querySelector('meta[name="color-scheme"]').content = scheme;
+      document.documentElement.dataset.theme = scheme;
     } catch {
       document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.documentElement.dataset.theme = "dark";
     }
   </script>
   <title>Cutting Linux IR Face Unlock from ~830 ms to 324 ms — Hamza Gouda</title>

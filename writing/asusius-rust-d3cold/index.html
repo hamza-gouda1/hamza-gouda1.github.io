@@ -12,8 +12,10 @@
           ? saved
           : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.querySelector('meta[name="color-scheme"]').content = scheme;
+      document.documentElement.dataset.theme = scheme;
     } catch {
       document.querySelector('meta[name="color-scheme"]').content = "dark";
+      document.documentElement.dataset.theme = "dark";
     }
   </script>
   <title>Rewriting Asusius in Pure Rust Without Waking D3cold — Hamza Gouda</title>

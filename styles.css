@@ -52,7 +52,7 @@
   --muted: light-dark(#6C6058, #9A8F85);
   --accent: light-dark(#7A1F2B, #D66B79);
   --accent-strong: light-dark(#631722, #9E2A47);
-  --accent-tint: light-dark(rgba(122, 31, 43, 0.08), rgba(184, 74, 88, 0.14));
+  --accent-tint: light-dark(rgba(122, 31, 43, 0.08), rgba(214, 107, 121, 0.14));
   --brass: light-dark(#73531D, #C6A15B);
   --rule: light-dark(rgba(26, 21, 19, 0.13), rgba(242, 236, 228, 0.11));
   --bar-bg: light-dark(rgba(246, 242, 234, 0.96), rgba(21, 17, 16, 0.96));
@@ -60,20 +60,20 @@
   --radius: 10px;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root[data-theme="dark"] {
   color-scheme: dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark,
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-label-light {
+:root[data-theme="dark"] .theme-label-dark,
+:root[data-theme="light"] .theme-label-light {
   display: none;
 }
 
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-dark {
+:root:not([data-theme="light"]) .theme-label-dark {
   display: none;
 }
 
@@ -565,14 +565,14 @@ img {
     0 2px 6px light-dark(rgba(26, 21, 19, 0.16), rgba(0, 0, 0, 0.6));
   color: var(--brass);
   transform: translate3d(0, 0, 0);
-  transition: transform 460ms linear(0, 0.45 18%, 1.07 48%, 0.98 78%, 1), background 280ms ease, border-color 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, border-color 180ms ease;
 }
 
 .theme-icon {
   flex-shrink: 0;
   color: var(--brass);
   overflow: visible;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .theme-sun-core,
@@ -595,44 +595,44 @@ img {
 }
 
 /* Night (Dark Mode, default): Orb LEFT showing Crescent Moon + twinkling stars */
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-orb {
+:root:not([data-theme="light"]) .celestial-orb {
   transform: translate3d(0, 0, 0);
 }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-sun-core {
+:root:not([data-theme="light"]) .theme-sun-core {
   transform: scale(1.32);
 }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-moon-bite {
+:root:not([data-theme="light"]) .theme-moon-bite {
   transform: translate(0, 0);
 }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-sun-rays {
+:root:not([data-theme="light"]) .theme-sun-rays {
   opacity: 0;
   transform: rotate(-45deg) scale(0.25);
 }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-stars {
+:root:not([data-theme="light"]) .celestial-stars {
   opacity: 1;
 }
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-etched--day {
+:root:not([data-theme="light"]) .celestial-etched--day {
   opacity: 0.22;
 }
 
 /* Morning (Light Mode): Orb RIGHT showing radiant 8-ray Sun */
-:root:has(> head > meta[name="color-scheme"][content="light"]) .celestial-orb {
+:root[data-theme="light"] .celestial-orb {
   transform: translate3d(28px, 0, 0);
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-sun-core {
+:root[data-theme="light"] .theme-sun-core {
   transform: scale(0.95);
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-moon-bite {
+:root[data-theme="light"] .theme-moon-bite {
   transform: translate(11px, -11px);
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-sun-rays {
+:root[data-theme="light"] .theme-sun-rays {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .celestial-stars {
+:root[data-theme="light"] .celestial-stars {
   opacity: 0;
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .celestial-etched--night {
+:root[data-theme="light"] .celestial-etched--night {
   opacity: 0.36;
 }
 
@@ -641,19 +641,19 @@ img {
     0%, 100% { transform: scale(1); opacity: 0.55; }
     50% { transform: scale(1.55); opacity: 1; }
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-toggle:hover .theme-icon {
+  :root:not([data-theme="light"]) .celestial-toggle:hover .theme-icon {
     transform: rotate(-16deg) scale(1.06);
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-toggle:hover .c-star--1 {
+  :root:not([data-theme="light"]) .celestial-toggle:hover .c-star--1 {
     animation: star-twinkle 700ms ease-in-out 0ms 1;
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-toggle:hover .c-star--2 {
+  :root:not([data-theme="light"]) .celestial-toggle:hover .c-star--2 {
     animation: star-twinkle 700ms ease-in-out 130ms 1;
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .celestial-toggle:hover .c-star--3 {
+  :root:not([data-theme="light"]) .celestial-toggle:hover .c-star--3 {
     animation: star-twinkle 700ms ease-in-out 260ms 1;
   }
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .celestial-toggle:hover .theme-sun-rays {
+  :root[data-theme="light"] .celestial-toggle:hover .theme-sun-rays {
     transform: rotate(32deg) scale(1.1);
   }
 }
@@ -3038,7 +3038,16 @@ mark.cmd-hl {
   }
 }
 
-@media (max-width: 1160px) {
+@media (max-width: 1340px) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1120px) {
   .cmd-trigger {
     min-width: auto;
     padding: 6px 9px;
@@ -3065,6 +3074,9 @@ mark.cmd-hl {
   .main-nav .nav-icon {
     width: 13px;
     height: 13px;
+  }
+  .cmd-trigger .cmd-keycap {
+    display: none;
   }
   .header-actions {
     gap: 6px;
@@ -3277,31 +3289,6 @@ mark.cmd-hl {
 
 :root.is-filtering {
   view-transition-name: none;
-}
-
-/* Circular Radial Ink-Bloom Theme Transition */
-:root.is-theme-switching::view-transition-old(root),
-:root.is-theme-switching::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-:root.is-theme-switching::view-transition-new(root) {
-  z-index: 2;
-}
-
-:root.is-theme-switching,
-:root.is-theme-switching *:not(.celestial-toggle):not(.celestial-toggle *),
-:root.is-theme-switching *:not(.celestial-toggle):not(.celestial-toggle *)::before,
-:root.is-theme-switching *:not(.celestial-toggle):not(.celestial-toggle *)::after {
-  transition: none !important;
-}
-
-:root.is-theme-switching .work-card,
-:root.is-theme-switching .filter-thumb,
-:root.is-theme-switching .upstream-filter-thumb,
-:root.is-theme-switching .pr-mode-thumb {
-  view-transition-name: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

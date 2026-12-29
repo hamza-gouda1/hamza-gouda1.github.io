@@ -1394,7 +1394,7 @@ function initCommandPalette() {
       group: "Quick Actions",
       kind: "theme",
       label: "Switch Morning / Night Theme",
-      sub: "Toggle circular radial color theme transition",
+      sub: "Toggle instant Morning / Night color theme",
       meta: "Theme",
       keywords: "theme dark light espresso parchment morning night color switch",
       run: () => toggleThemeWithTransition(document.getElementById("theme-toggle"))

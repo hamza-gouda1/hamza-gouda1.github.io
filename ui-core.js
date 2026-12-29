@@ -1,8 +1,7 @@
-// Shared zero-lag radial theme switch and two-finger horizontal swipe navigation.
+// Shared instant theme switch and two-finger horizontal swipe navigation.
 
 let faviconDarkPath = "assets/favicon.svg";
 let faviconLightPath = "assets/favicon-light.svg";
-let themeTransitioning = false;
 
 function getSchemeMeta() {
   return document.querySelector('meta[name="color-scheme"]');
@@ -44,6 +43,7 @@ function applyThemeDom(next) {
   if (meta) {
     meta.content = next;
   }
+  document.documentElement.dataset.theme = next;
   syncThemeButtonA11y(next);
 }
 
@@ -56,72 +56,10 @@ function persistThemeSideEffects(next) {
   syncFavicon(next);
 }
 
-export function toggleThemeWithTransition(originEl, clickEvent) {
-  if (themeTransitioning) return;
+export function toggleThemeWithTransition() {
   const next = getEffectiveTheme() === "dark" ? "light" : "dark";
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (typeof document.startViewTransition !== "function" || reduced) {
-    applyThemeDom(next);
-    persistThemeSideEffects(next);
-    return;
-  }
-
-  let x = window.innerWidth - 64;
-  let y = 32;
-  if (clickEvent && clickEvent.clientX > 0 && clickEvent.clientY > 0) {
-    x = clickEvent.clientX;
-    y = clickEvent.clientY;
-  } else if (originEl) {
-    const rect = originEl.getBoundingClientRect();
-    x = rect.left + rect.width / 2;
-    y = rect.top + rect.height / 2;
-  }
-
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  themeTransitioning = true;
-  document.documentElement.classList.add("is-theme-switching");
-
-  let vt;
-  try {
-    vt = document.startViewTransition(() => applyThemeDom(next));
-  } catch {
-    applyThemeDom(next);
-    persistThemeSideEffects(next);
-    document.documentElement.classList.remove("is-theme-switching");
-    themeTransitioning = false;
-    return;
-  }
-
-  vt.updateCallbackDone?.catch(() => {});
-  vt.ready
-    .then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`]
-        },
-        {
-          duration: 380,
-          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-          fill: "forwards",
-          pseudoElement: "::view-transition-new(root)"
-        }
-      );
-    })
-    .catch(() => {});
-
-  vt.finished
-    .catch(() => {})
-    .finally(() => {
-    persistThemeSideEffects(next);
-    requestAnimationFrame(() => {
-      document.documentElement.classList.remove("is-theme-switching");
-      themeTransitioning = false;
-    });
-  });
+  applyThemeDom(next);
+  persistThemeSideEffects(next);
 }
 
 export function initThemeToggle({ faviconDark, faviconLight } = {}) {
@@ -129,12 +67,13 @@ export function initThemeToggle({ faviconDark, faviconLight } = {}) {
   if (faviconLight) faviconLightPath = faviconLight;
 
   const initialScheme = getEffectiveTheme();
+  document.documentElement.dataset.theme = initialScheme;
   syncFavicon(initialScheme);
   syncThemeButtonA11y(initialScheme);
 
   const toggleBtn = document.getElementById("theme-toggle");
-  toggleBtn?.addEventListener("click", (event) => {
-    toggleThemeWithTransition(toggleBtn, event);
+  toggleBtn?.addEventListener("click", () => {
+    toggleThemeWithTransition();
   });
 
   window.addEventListener("storage", (event) => {
