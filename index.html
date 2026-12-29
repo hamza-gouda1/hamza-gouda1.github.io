@@ -786,8 +786,12 @@
 
           <article id="fabrika" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
-              <span class="spec-big mono">91 + 2 Tests · 06:00 WAL</span>
-              <span class="spec-sub mono">Arabic RTL B2B Wholesale · Paid Client Delivery</span>
+              <div class="card-meta mono">
+                <span>Commercial Web · Private Repo</span>
+                <span class="card-version">v2.0</span>
+              </div>
+              <h3 class="spec-title"><button type="button" class="card-trigger" data-slug="fabrika">Fabrika</button></h3>
+              <p class="spec-desc">Arabic RTL wholesale ordering catalog and admin portal built for a paid B2B client delivery.</p>
               <div class="spec-chips mono">
                 <span class="spec-chip">Node 22</span>
                 <span class="spec-chip">Express 5</span>
@@ -797,14 +801,10 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-meta mono">
-                <span>Commercial Web · Private Repo</span>
-                <span class="card-version">v2.0</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="fabrika">Fabrika — B2B Wholesale Catalog</button></h3>
               <p class="card-summary">
-                Arabic RTL wholesale ordering catalog and admin CRUD portal built on just 3 production dependencies with magic-byte upload sandboxing, 3-channel WhatsApp routing, scrypt + dual CSRF auth, CSV formula-injection neutralization, and Egyptian PDPL automated anonymization/erasure.
+                Built on just 3 production dependencies with magic-byte upload sandboxing, 3-channel WhatsApp order routing, scrypt + dual CSRF auth, CSV formula-injection neutralization, daily 06:00 SQLite WAL backups, and Egyptian PDPL automated anonymization/erasure.
               </p>
+              <p class="card-statline mono">91 integration + 2 Playwright E2E tests · Daily 06:00 WAL backups</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=B2B%20Catalog%20or%20Dashboard%20Sprint" class="text-link">Scope B2B Build</a>
@@ -816,8 +816,12 @@
 
           <article id="stage-hub" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
-              <span class="spec-big mono">300 Tests · 34 Suites</span>
-              <span class="spec-sub mono">Multi-Department Operations SaaS · 6 Departments</span>
+              <div class="card-meta mono">
+                <span>Commercial Web · Private Repo</span>
+                <span class="card-version">Vercel</span>
+              </div>
+              <h3 class="spec-title"><button type="button" class="card-trigger" data-slug="stage-hub">Stage Hub</button></h3>
+              <p class="spec-desc">Multi-department school operations SaaS serving 25+ staff across 6 departments.</p>
               <div class="spec-chips mono">
                 <span class="spec-chip">Next.js 16</span>
                 <span class="spec-chip">React 19</span>
@@ -827,14 +831,10 @@
               </div>
             </div>
             <div class="card-body">
-              <div class="card-meta mono">
-                <span>Commercial Web · Private Repo</span>
-                <span class="card-version">Vercel</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="stage-hub">Stage Hub — School Operations SaaS</button></h3>
               <p class="card-summary">
-                Operations dashboard serving 25+ staff across 6 departments: fail-closed AI verification, Merit Sovereignty Guard, DB-enforced reminder idempotency, time-injected Cairo quiet hours, and Copy-for-ChatGPT reminder handoff behind an abstracted MailProvider interface.
+                Tracks deadlines and follow-ups with fail-closed AI verification, Merit Sovereignty Guard, DB-enforced reminder idempotency, time-injected Cairo quiet hours, and Copy-for-ChatGPT reminder handoff behind an abstracted MailProvider interface.
               </p>
+              <p class="card-statline mono">300 Vitest tests across 34 suites · 25+ staff · 6 departments</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" class="text-link">Scope SaaS Build</a>
@@ -846,26 +846,24 @@
 
           <article id="k2501-carlauncher" class="work-card work-card--ledger work-card--wide" data-cats="systems">
             <div class="card-spec-band">
-              <span class="spec-big mono">307 MB mmap · 17.5k LOC</span>
-              <span class="spec-sub mono">Zero-Dep Android 10 Infotainment · Offline Map &amp; BT Relay</span>
-              <div class="spec-chips mono">
-                <span class="spec-chip">Java 100% Zero-Dep</span>
-                <span class="spec-chip">Offline .osm.pbf</span>
-                <span class="spec-chip">HMAC-SHA256 SPP</span>
-                <span class="spec-chip">29.3 MiB Emu PSS</span>
-                <span class="spec-chip">69 Py Tests · 18 Java Suites</span>
-              </div>
-            </div>
-            <div class="card-body">
               <div class="card-meta mono">
                 <span>Embedded Android · Private Repo</span>
                 <span class="card-version">v2.9.0 · Physical Bench Pending</span>
               </div>
-              <h3><button type="button" class="card-trigger" data-slug="k2501-carlauncher">K2501 Embedded Cockpit &amp; Offline Map Engine</button></h3>
+              <h3 class="spec-title"><button type="button" class="card-trigger" data-slug="k2501-carlauncher">K2501 Embedded Cockpit</button></h3>
+              <p class="spec-desc">Zero-dependency native Android 10 infotainment launcher with an all-Egypt offline map and Bluetooth cover-art relay.</p>
+              <div class="spec-chips mono">
+                <span class="spec-chip">Java (Zero-Dep)</span>
+                <span class="spec-chip">Offline .osm.pbf</span>
+                <span class="spec-chip">HMAC-SHA256 SPP</span>
+                <span class="spec-chip">SQLite WAL</span>
+              </div>
+            </div>
+            <div class="card-body">
               <p class="card-summary">
-                Zero-third-party-library native Android 10 launcher for a 2 GB RAM / 1024×600 automotive head unit. Built a pure-Java OpenStreetMap compiler producing a 307 MB memory-mapped all-Egypt map, bilingual Arabic/English search, and road-graph router; reverse-engineered the vendor Bluetooth daemon to isolate AVRCP Cover Art limits (offsets 0x51186/0x53ab8); and engineered an HMAC-SHA256 progressive RFCOMM artwork relay with anti-replay checks.
+                Engineered for a 2 GB RAM / 1024×600 automotive head unit (17.5k LOC across 69 Java files). Built a pure-Java OpenStreetMap compiler producing a 307 MB memory-mapped all-Egypt map with bilingual Arabic/English search and road-graph routing; reverse-engineered the vendor Bluetooth daemon to isolate AVRCP Cover Art limits (offsets 0x51186/0x53ab8); and shipped an HMAC-SHA256 progressive RFCOMM artwork relay with anti-replay checks.
               </p>
-              <p class="card-statline mono">Emulator: 29.3 MiB median PSS · 22-finding GO/NO-GO audit (NO-GO pending physical bench)</p>
+              <p class="card-statline mono">Emulator: 29.3 MiB median PSS · 69 Python tests &amp; 18 Java suites · 22-finding audit (NO-GO pending physical bench)</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=K2501%20Embedded%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
