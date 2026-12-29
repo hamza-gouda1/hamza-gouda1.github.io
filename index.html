@@ -154,81 +154,258 @@
 
   <main id="content">
     <section class="section hero" aria-labelledby="hero-heading">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div>
-          <a href="#contact" class="status-pill mono">
-            <span class="status-beacon" aria-hidden="true"></span>
-            <span class="status-badge">Available</span>
-            <span class="status-sep" aria-hidden="true"></span>
-            <span class="status-text">Remote Systems, Rust &amp; Full-Stack</span>
-            <span class="status-sep" aria-hidden="true"></span>
-            <span class="status-tz">Cairo · UTC+2</span>
-          </a>
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <a href="#contact" class="status-pill mono">
+              <span class="status-beacon" aria-hidden="true"></span>
+              <span class="status-badge">Available</span>
+              <span class="status-sep" aria-hidden="true"></span>
+              <span class="status-text">Remote Systems, Rust &amp; Full-Stack</span>
+              <span class="status-sep" aria-hidden="true"></span>
+              <span class="status-tz">Cairo · UTC+2</span>
+            </a>
 
-          <h1 id="hero-heading">Systems, Rust &amp; AI infrastructure engineer.</h1>
+            <h1 id="hero-heading">Systems, Rust &amp; AI infrastructure engineer.</h1>
 
-          <p class="hero-lead">
-            I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.7.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
-          </p>
+            <p class="hero-lead">
+              I debug Linux kernel, database, and inference boundaries, build low-footprint pure-Rust daemons and GTK4 Wayland tooling (<code>Asusius v1.7.0</code>, <code>Espial v0.4.0</code>), land upstream fixes (11 merged, 10 active across <code>gaze</code>, <code>dreamshift</code>, <code>gtk-rs</code>, <code>valkey</code>, <code>turso</code>, <code>candle</code>, <code>reqwest</code>, <code>coreutils</code>, <code>edgejs</code>), and ship tested full-stack web software.
+            </p>
 
-          <div class="cta-row">
-            <a href="#work" class="btn-primary">
-              <svg class="btn-icon btn-icon--grid" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
-                <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
-                <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
-                <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
-              </svg>
-              <span>Selected Work</span>
-            </a>
-            <a href="#writing" class="btn-secondary">
-              <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
-                <polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/>
-              </svg>
-              <span>Case Studies</span>
-            </a>
-            <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">
-              <svg class="btn-icon btn-icon--download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
-                <path d="M14 3.5v5h5"/>
-                <g class="dl-arrow">
-                  <path d="M12 11.5v5"/>
-                  <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
-                </g>
-              </svg>
-              <span>Download CV (PDF)</span>
-            </a>
-            <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">
-              <svg class="btn-icon btn-icon--github" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
-              </svg>
-              <span>GitHub</span>
-            </a>
+            <div class="cta-row">
+              <a href="#work" class="btn-primary">
+                <svg class="btn-icon btn-icon--grid" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+                  <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+                  <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+                  <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>Selected Work</span>
+              </a>
+              <a href="#writing" class="btn-secondary">
+                <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
+                  <polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/>
+                </svg>
+                <span>Case Studies</span>
+              </a>
+              <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">
+                <svg class="btn-icon btn-icon--download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
+                  <path d="M14 3.5v5h5"/>
+                  <g class="dl-arrow">
+                    <path d="M12 11.5v5"/>
+                    <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
+                  </g>
+                </svg>
+                <span>Download CV (PDF)</span>
+              </a>
+              <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">
+                <svg class="btn-icon btn-icon--github" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
 
-          <div class="hero-metrics" aria-label="Track record summary">
-            <button type="button" class="hero-metric" data-metric-action="upstream-merged">
-              <span class="hero-metric-val mono">11 Merged PRs</span>
-              <span class="hero-metric-lbl">gaze · dreamshift · gtk-rs · Dock</span>
-              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="hero-metric" data-metric-action="upstream-open">
-              <span class="hero-metric-val mono">10 Open PRs</span>
-              <span class="hero-metric-lbl">valkey · turso · candle · edgejs</span>
-              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="hero-metric" data-metric-action="inspect-asusius">
-              <span class="hero-metric-val mono">3,819 QA Checks</span>
-              <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.7)</span>
-              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
-            </button>
-            <button type="button" class="hero-metric" data-metric-action="filter-commercial">
-              <span class="hero-metric-val mono">391 Web Tests</span>
-              <span class="hero-metric-lbl">2 shipped commercial platforms</span>
-              <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
-            </button>
-          </div>
+          <aside class="hero-deck" aria-label="Interactive engineering proof switcher">
+            <div class="deck-chrome mono">
+              <span class="deck-kicker">
+                <span class="deck-dot" aria-hidden="true"></span>
+                <span>Atelier Proof Index</span>
+              </span>
+              <span class="deck-index" id="deck-index">01 / 04</span>
+            </div>
+
+            <div class="deck-tabs" role="tablist" aria-label="Engineering tracks">
+              <button type="button" class="deck-tab mono" id="deck-tab-kernel" role="tab" aria-selected="true" aria-controls="deck-panel-kernel" data-deck-tab="kernel" tabindex="0">Kernel &amp; Rust</button>
+              <button type="button" class="deck-tab mono" id="deck-tab-upstream" role="tab" aria-selected="false" aria-controls="deck-panel-upstream" data-deck-tab="upstream" tabindex="-1">Upstream OSS</button>
+              <button type="button" class="deck-tab mono" id="deck-tab-ai" role="tab" aria-selected="false" aria-controls="deck-panel-ai" data-deck-tab="ai" tabindex="-1">AI &amp; Vision</button>
+              <button type="button" class="deck-tab mono" id="deck-tab-desktop" role="tab" aria-selected="false" aria-controls="deck-panel-desktop" data-deck-tab="desktop" tabindex="-1">Desktop &amp; Web</button>
+            </div>
+
+            <div class="deck-panels">
+              <div class="deck-panel" id="deck-panel-kernel" role="tabpanel" aria-labelledby="deck-tab-kernel" data-deck-panel="kernel">
+                <button type="button" class="deck-row" data-deck-project="asusius" style="--bar-w: 98%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Asusius v1.7.0</strong>
+                    <span class="deck-row-metric mono">314 → 5.55 MiB</span>
+                  </div>
+                  <p class="deck-row-sub">Pure-Rust daemon &amp; GTK4 UI · zero <code>/dev/nvidia*</code> FDs · 2,689 tests</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="rtl8852ce-bt-coex" style="--bar-w: 100%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">RTL8852CE Coex</strong>
+                    <span class="deck-row-metric mono">35/35 → 0 refusals</span>
+                  </div>
+                  <p class="deck-row-sub">Realtek <code>rtw89</code> v3→v7 TLV fix · 5 GHz A2DP 0–7% → 100%</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="espial" style="--bar-w: 88%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Espial v0.4.0</strong>
+                    <span class="deck-row-metric mono">2.21 MiB · 0 unsafe</span>
+                  </div>
+                  <p class="deck-row-sub">Multi-account quota monitor, zero-poll GNOME indicator &amp; stdio MCP</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <div class="deck-foot mono">
+                  <span>ASUS TUF F16 · Ubuntu 24.04 Wayland</span>
+                  <a href="writing/asusius-rust-d3cold/" class="deck-foot-link">D3cold Case Study →</a>
+                </div>
+              </div>
+
+              <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" hidden>
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="gaze-1102" style="--bar-w: 94%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title mono">gaze#1102 · Merged</strong>
+                    <span class="deck-row-metric mono">+1297 / -116</span>
+                  </div>
+                  <p class="deck-row-sub">Direct Linux V4L2 <code>mmap</code> GREY capture (~267 ms → ~1.6–2.0 ms open)</p>
+                </button>
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="valkey-6117" style="--bar-w: 82%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title mono">valkey#6117 · Open</strong>
+                    <span class="deck-row-metric mono">+118 / -24</span>
+                  </div>
+                  <p class="deck-row-sub">Reject synced RDB with trailing bytes as AOF base (C / replication)</p>
+                </button>
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="candle-4300" style="--bar-w: 90%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title mono">candle#4300 · Open</strong>
+                    <span class="deck-row-metric mono">+301 / -5</span>
+                  </div>
+                  <p class="deck-row-sub">x86 repacked <code>TileQ5K</code> matmul · 3.5–6.8× AVX2 / AVX-VNNI speedup</p>
+                </button>
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="turso-14316" style="--bar-w: 96%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title mono">turso#14316 · Open</strong>
+                    <span class="deck-row-metric mono">+122 / -4</span>
+                  </div>
+                  <p class="deck-row-sub">Populate <code>pg_tables.hasindexes</code> · 257/257 CI checks green</p>
+                </button>
+                <div class="deck-foot mono">
+                  <span>11 Merged · 10 Open across 9 Repos</span>
+                  <a href="#upstream" class="deck-foot-link">Browse All 22 PRs →</a>
+                </div>
+              </div>
+
+              <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" hidden>
+                <button type="button" class="deck-row" data-deck-project="gaze-turbo" style="--bar-w: 86%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">gaze-turbo</strong>
+                    <span class="deck-row-metric mono">537.3 → 324.0 ms p50</span>
+                  </div>
+                  <p class="deck-row-sub">7 merged PRs · V4L2 <code>mmap</code> + shared ONNX pool · 74.0 MB cgroup</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-pr="candle-4300" style="--bar-w: 92%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Candle x86 TileQ5K</strong>
+                    <span class="deck-row-metric mono">3.5–6.8× prefill</span>
+                  </div>
+                  <p class="deck-row-sub">AVX-512-VNNI, AVX-VNNI &amp; AVX2 quantized matmul tile kernels</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="birdseye" style="--bar-w: 78%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">BirdSeye Research</strong>
+                    <span class="deck-row-metric mono">225-essay benchmark</span>
+                  </div>
+                  <p class="deck-row-sub">Qwen3-4B SFT/KTO LoRA · versioned rubric &amp; prompt hash provenance</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <div class="deck-foot mono">
+                  <span>V4L2 · ONNX · x86 SIMD · Reproducible Eval</span>
+                  <a href="writing/gaze-turbo-v4l2/" class="deck-foot-link">V4L2 Case Study →</a>
+                </div>
+              </div>
+
+              <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" hidden>
+                <button type="button" class="deck-row" data-deck-project="bordeaux-gnome" style="--bar-w: 100%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Bordeaux GNOME v0.4.8</strong>
+                    <span class="deck-row-metric mono">399/399 WCAG 2.1</span>
+                  </div>
+                  <p class="deck-row-sub">3-variant desktop system · Rust GTK4 Studio · listed in awesome-ricing</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="hippocrene" style="--bar-w: 84%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Hippocrene v0.1.8</strong>
+                    <span class="deck-row-metric mono">22/22 · Arabic RTL</span>
+                  </div>
+                  <p class="deck-row-sub">GNOME top-bar media player with synced lyrics &amp; bidirectional queue</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-filter="commercial" style="--bar-w: 94%;">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Commercial Web Platforms</strong>
+                    <span class="deck-row-metric mono">391 automated tests</span>
+                  </div>
+                  <p class="deck-row-sub">2 shipped bilingual B2B &amp; operations SaaS builds on Next.js &amp; SQLite/PG</p>
+                  <div class="deck-bar-row">
+                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
+                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <div class="deck-foot mono">
+                  <span>GNOME 46–49 · Next.js · Playwright</span>
+                  <button type="button" class="deck-foot-link" data-deck-filter="commercial">Filter Commercial Web →</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-metrics" aria-label="Track record summary">
+          <button type="button" class="hero-metric" data-metric-action="upstream-merged">
+            <span class="hero-metric-val mono">11 Merged PRs</span>
+            <span class="hero-metric-lbl">gaze · dreamshift · gtk-rs · Dock</span>
+            <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="hero-metric" data-metric-action="upstream-open">
+            <span class="hero-metric-val mono">10 Open PRs</span>
+            <span class="hero-metric-lbl">valkey · turso · candle · edgejs</span>
+            <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="hero-metric" data-metric-action="inspect-asusius">
+            <span class="hero-metric-val mono">3,819 QA Checks</span>
+            <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.7)</span>
+            <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="hero-metric" data-metric-action="filter-commercial">
+            <span class="hero-metric-val mono">391 Web Tests</span>
+            <span class="hero-metric-lbl">2 shipped commercial platforms</span>
+            <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
+          </button>
         </div>
       </div>
     </section>
@@ -844,9 +1021,9 @@
         </div>
 
         <ul class="ledger-list">
-          <li class="ledger-row" data-upstream-cat="merged">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="merged">
             <div>
-              <strong>GunduLabs/gaze</strong>
+              <button type="button" class="ledger-row-trigger" data-upstream-group="gaze">GunduLabs/gaze</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=gaze-1099" class="pr-chip pr-chip--merged mono" data-pr-id="gaze-1099">#1099</a>
                 <a href="prs/?id=gaze-1100" class="pr-chip pr-chip--merged mono" data-pr-id="gaze-1100">#1100</a>
@@ -858,51 +1035,66 @@
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Rust V4L2 mmap GREY capture, lazy ONNX session pool, parallel D-Bus probes, wake pre-warm, zero-alloc dim IR skip, Rust 1.101 clippy</span>
             </div>
-            <span class="badge mono">7 Merged Upstream</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">7 Merged Upstream</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="merged">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="merged">
             <div>
-              <strong>dreamshiftdev/dreamshift</strong>
+              <button type="button" class="ledger-row-trigger" data-pr-id="dreamshift-8238">dreamshiftdev/dreamshift</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=dreamshift-8238" class="pr-chip pr-chip--merged mono" data-pr-id="dreamshift-8238">#8238</a>
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @janik-sauerbier: fetch unfolded events before blocking fork undo under folded chat turns (TS/React)</span>
             </div>
-            <span class="badge mono">Merged Upstream</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">Merged Upstream</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="merged">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="merged">
             <div>
-              <strong>gtk-rs/gtk4-rs</strong>
+              <button type="button" class="ledger-row-trigger" data-pr-id="gtk4-rs-2413">gtk-rs/gtk4-rs</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=gtk4-rs-2413" class="pr-chip pr-chip--merged mono" data-pr-id="gtk4-rs-2413">#2413</a>
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @sdroege: fix Wayland gdk::Surface::destroy use-after-unref assertion by preserving GObject refcount</span>
             </div>
-            <span class="badge mono">Merged Upstream</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">Merged Upstream</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="merged">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="merged">
             <div>
-              <strong>gtk-rs/gtk-rs-core</strong>
+              <button type="button" class="ledger-row-trigger" data-pr-id="gtk-rs-core-2135">gtk-rs/gtk-rs-core</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=gtk-rs-core-2135" class="pr-chip pr-chip--merged mono" data-pr-id="gtk-rs-core-2135">#2135</a>
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @sdroege: validate D-Bus registration and subscription preconditions in gio</span>
             </div>
-            <span class="badge mono">Merged Upstream</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">Merged Upstream</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="merged">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="merged">
             <div>
-              <strong>ubuntu/dash-to-dock</strong>
+              <button type="button" class="ledger-row-trigger" data-pr-id="dash-to-dock-2817">ubuntu/dash-to-dock</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=dash-to-dock-2817" class="pr-chip pr-chip--merged mono" data-pr-id="dash-to-dock-2817">#2817</a>
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Merged by @3v1n0 (Ubuntu Dock): align horizontal dock-scroll workspace switching with GNOME Shell RTL text direction</span>
             </div>
-            <span class="badge mono">Merged Upstream</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">Merged Upstream</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="open">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="open">
             <div>
-              <strong>Databases, AI Inference &amp; Networking</strong>
+              <button type="button" class="ledger-row-trigger" data-upstream-group="db-ai-net">Databases, AI Inference &amp; Networking</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=valkey-6117" class="pr-chip pr-chip--open mono" data-pr-id="valkey-6117">valkey#6117</a>
                 <a href="prs/?id=valkey-6118" class="pr-chip pr-chip--open mono" data-pr-id="valkey-6118">valkey#6118</a>
@@ -914,11 +1106,14 @@
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">3 C Valkey PRs (AOF/RDB EOF check, slot-import ACL/MULTI, forkless hash expiry), SQL VM &amp; pg_tables (257/257 CI green), x86 Q5K SIMD matmul (LGTM), HTTP/3 0-RTT</span>
             </div>
-            <span class="badge mono">7 Open PRs</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">7 Open PRs</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="open">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="open">
             <div>
-              <strong>Rust Systems &amp; GNOME</strong>
+              <button type="button" class="ledger-row-trigger" data-upstream-group="rust-gnome">Rust Systems &amp; GNOME</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=edgejs-201" class="pr-chip pr-chip--open mono" data-pr-id="edgejs-201">edgejs#201</a>
                 <a href="prs/?id=coreutils-17553" class="pr-chip pr-chip--open mono" data-pr-id="coreutils-17553">coreutils#17553</a>
@@ -926,17 +1121,23 @@
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">WASIX fs flags (V8 CI green), rm -rf ENOENT (rebased by @sylvestre), overview scroll (2/2 CI green)</span>
             </div>
-            <span class="badge mono">3 Open PRs</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">3 Open PRs</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
-          <li class="ledger-row" data-upstream-cat="listing">
+          <li class="ledger-row ledger-row--interactive" data-upstream-cat="listing">
             <div>
-              <strong>fosslife/awesome-ricing</strong>
+              <button type="button" class="ledger-row-trigger" data-pr-id="awesome-ricing-97">fosslife/awesome-ricing</button>
               <div class="pr-chip-row">
                 <a href="prs/?id=awesome-ricing-97" class="pr-chip pr-chip--merged mono" data-pr-id="awesome-ricing-97">#97</a>
               </div>
               <span class="mono" style="display:block;font-size:12.5px;color:var(--muted);">Curated directory listing for Bordeaux GNOME v0.4.8 colorscheme &amp; Atelier Studio</span>
             </div>
-            <span class="badge mono">Directory Listing</span>
+            <div class="ledger-row-end">
+              <span class="badge mono">Directory Listing</span>
+              <span class="row-cue mono" aria-hidden="true">→</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -955,45 +1156,61 @@
         </div>
 
         <div class="ledger-grid">
-          <div class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Rust &amp; Linux Performance Sprint</h3>
+              <h3><button type="button" class="card-trigger" data-engagement="perf-sprint">Rust &amp; Linux Performance Sprint</button></h3>
               <span class="badge mono">1 Week</span>
             </div>
             <p class="card-summary">
               Flamegraph profiling, V4L2/PipeWire/D-Bus bottleneck isolation, and memory footprint reduction with reproducible benchmarks.
             </p>
-          </div>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
 
-          <div class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Native GTK4 / GNOME Wayland UI</h3>
+              <h3><button type="button" class="card-trigger" data-engagement="gtk4-wayland">Native GTK4 / GNOME Wayland UI</button></h3>
               <span class="badge mono">1 Week</span>
             </div>
             <p class="card-summary">
               Rust GTK4/Libadwaita UI cleanly separated from polkit helpers and D3cold hardware telemetry with automated headless Mutter QA.
             </p>
-          </div>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
 
-          <div class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Hardened MCP Server &amp; Eval Harnesses</h3>
+              <h3><button type="button" class="card-trigger" data-engagement="mcp-eval">Hardened MCP Server &amp; Eval Harnesses</button></h3>
               <span class="badge mono">1–2 Weeks</span>
             </div>
             <p class="card-summary">
               Read-only or policy-gated stdio MCP servers, hybrid retrieval, deterministic citation checks, and regression eval harnesses.
             </p>
-          </div>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
 
-          <div class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Bilingual EN/AR B2B Catalog or SaaS</h3>
+              <h3><button type="button" class="card-trigger" data-engagement="bilingual-web">Bilingual EN/AR B2B Catalog or SaaS</button></h3>
               <span class="badge mono">5–7 Days</span>
             </div>
             <p class="card-summary">
               Fast-delivery Next.js or Node/SQLite web apps with RTL support, WhatsApp order routing, Admin CRUD, and Playwright E2E tests.
             </p>
-          </div>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Phase-1 scope &amp; proof</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect scope →</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

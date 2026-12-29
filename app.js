@@ -404,7 +404,128 @@ function buildInteractivePipeline(steps, headingText = "System Pipeline") {
   return frag;
 }
 
-function openPrDialog(prId) {
+const UPSTREAM_GROUPS = {
+  gaze: {
+    title: "GunduLabs/gaze",
+    eyebrow: "7 Merged Upstream Code PRs · Rust",
+    summary:
+      "Seven merged performance and toolchain PRs turning Linux IR face unlock profiling into direct V4L2 GREY mmap capture, shared bounded ONNX thread pools, parallel D-Bus probes, and wake pre-warming.",
+    prIds: ["gaze-1099", "gaze-1100", "gaze-1101", "gaze-1102", "gaze-1119", "gaze-1317", "gaze-1318"],
+    relatedProjectSlug: "gaze-turbo"
+  },
+  "db-ai-net": {
+    title: "Databases, AI Inference & Networking",
+    eyebrow: "7 Active Open Engineering PRs · C & Rust",
+    summary:
+      "Active upstream fixes across Valkey (C replication/AOF & cluster ACL boundaries), Turso (SQL VM & PostgreSQL catalog), HuggingFace Candle (x86 TileQ5K SIMD matmul), and Reqwest (HTTP/3 0-RTT).",
+    prIds: ["valkey-6117", "valkey-6118", "valkey-6119", "turso-14110", "turso-14316", "candle-4300", "reqwest-3164"]
+  },
+  "rust-gnome": {
+    title: "Rust Systems & GNOME",
+    eyebrow: "3 Active Open Engineering PRs · Rust & GJS",
+    summary:
+      "Active upstream fixes across Wasmer EdgeJS (WASIX numeric fs flags), uutils/coreutils (concurrent rm -rf ENOENT safety), and Ubuntu Dash-to-Dock (Overview window-picker scroll).",
+    prIds: ["edgejs-201", "coreutils-17553", "dash-to-dock-2818"]
+  }
+};
+
+function sumDiffStats(prs) {
+  let added = 0;
+  let removed = 0;
+  for (const pr of prs) {
+    const m = /\+(\d+)\s*\/\s*-(\d+)/.exec(pr.diffStat || "");
+    if (m) {
+      added += Number(m[1]);
+      removed += Number(m[2]);
+    }
+  }
+  return `+${added} / -${removed}`;
+}
+
+function openUpstreamGroupDialog(groupId) {
+  const group = UPSTREAM_GROUPS[groupId];
+  const dialog = document.getElementById("detail-dialog");
+  const title = document.getElementById("dialog-title");
+  const eyebrow = document.getElementById("dialog-eyebrow");
+  const body = document.getElementById("dialog-body");
+  if (!group || !dialog || !title || !eyebrow || !body) return;
+
+  const prs = group.prIds
+    .map((id) => UPSTREAM_PRS.find((item) => item.id === id))
+    .filter(Boolean);
+  if (!prs.length) return;
+
+  runDialogCleanups();
+  eyebrow.textContent = group.eyebrow;
+  title.textContent = group.title;
+
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el("p", "drawer-summary", group.summary));
+
+  const metricGrid = el("div", "dialog-metrics");
+  const totalFiles = prs.reduce((acc, p) => acc + (p.changedFiles || 0), 0);
+  const stats = [
+    { value: `${prs.length}`, label: "Pull Requests" },
+    { value: `${totalFiles}`, label: "Files Touched" },
+    { value: sumDiffStats(prs), label: "Combined Diff" }
+  ];
+  for (const s of stats) {
+    const cell = el("div", "dialog-metric");
+    cell.appendChild(el("span", "hero-metric-val mono", s.value));
+    cell.appendChild(el("span", "hero-metric-lbl", s.label));
+    metricGrid.appendChild(cell);
+  }
+  frag.appendChild(metricGrid);
+
+  if (group.relatedProjectSlug) {
+    const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === group.relatedProjectSlug);
+    if (proj?.fieldNoteUrl) {
+      const banner = el("a", "drawer-note-banner");
+      banner.href = proj.fieldNoteUrl;
+      const left = el("div", "");
+      left.appendChild(el("span", "drawer-note-kicker mono", `Related Case Study · ${proj.fieldNoteReadTime || "5 min"}`));
+      left.appendChild(el("strong", "drawer-note-title", proj.fieldNoteTitle || proj.title));
+      banner.appendChild(left);
+      const arrow = el("span", "drawer-note-arrow mono");
+      arrow.appendChild(svgIcon("trace", "btn-icon btn-icon--trace", 13));
+      arrow.appendChild(document.createTextNode(" Read →"));
+      banner.appendChild(arrow);
+      frag.appendChild(banner);
+    }
+  }
+
+  frag.appendChild(el("h2", "drawer-h2", "Select a Pull Request"));
+  const list = el("div", "group-pr-list");
+  for (const pr of prs) {
+    const card = el("button", "group-pr-card");
+    card.type = "button";
+
+    const top = el("div", "group-pr-top");
+    const leftTop = el("div", "group-pr-id-wrap");
+    leftTop.appendChild(el("span", "group-pr-id mono", pr.shortLabel));
+    leftTop.appendChild(el("span", pr.category === "merged" ? "badge mono pr-badge--merged" : "badge mono", pr.statusBadge));
+    top.appendChild(leftTop);
+    top.appendChild(el("span", "group-pr-diff mono", pr.diffStat));
+    card.appendChild(top);
+
+    card.appendChild(el("strong", "group-pr-title", pr.title));
+    card.appendChild(formattedEl("p", "group-pr-brief", pr.brief));
+    card.appendChild(el("span", "group-pr-cue mono", "Open Brief & Mechanism Trace →"));
+
+    card.addEventListener("click", () => {
+      openPrDialog(pr.id, { backGroupId: groupId });
+    });
+    list.appendChild(card);
+  }
+  frag.appendChild(list);
+
+  body.replaceChildren(frag);
+  dialog.removeAttribute("data-closing");
+  if (!dialog.open) dialog.showModal();
+  body.scrollTop = 0;
+}
+
+function openPrDialog(prId, { backGroupId } = {}) {
   const pr = UPSTREAM_PRS.find((item) => item.id === prId);
   const dialog = document.getElementById("detail-dialog");
   const title = document.getElementById("dialog-title");
@@ -417,6 +538,14 @@ function openPrDialog(prId) {
   title.textContent = pr.title;
 
   const frag = document.createDocumentFragment();
+
+  const backGroup = backGroupId ? UPSTREAM_GROUPS[backGroupId] : null;
+  if (backGroup) {
+    const backBtn = el("button", "drawer-back-btn mono", `← Back to ${backGroup.title} (${backGroup.prIds.length} PRs)`);
+    backBtn.type = "button";
+    backBtn.addEventListener("click", () => openUpstreamGroupDialog(backGroupId));
+    frag.appendChild(backBtn);
+  }
 
   const deepUrl = `prs/?id=${encodeURIComponent(pr.id)}&mode=deep`;
   const banner = el("a", "drawer-note-banner");
@@ -473,7 +602,7 @@ function openPrDialog(prId) {
 
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   body.scrollTop = 0;
 }
 
@@ -487,6 +616,200 @@ function initUpstreamPrBriefs() {
       if (!id) return;
       event.preventDefault();
       openPrDialog(id);
+    });
+  }
+
+  for (const trigger of document.querySelectorAll(".ledger-row-trigger[data-upstream-group]")) {
+    trigger.addEventListener("click", () => {
+      const groupId = trigger.dataset.upstreamGroup;
+      if (groupId) openUpstreamGroupDialog(groupId);
+    });
+  }
+
+  for (const trigger of document.querySelectorAll(".ledger-row-trigger[data-pr-id]")) {
+    trigger.addEventListener("click", () => {
+      const prId = trigger.dataset.prId;
+      if (prId) openPrDialog(prId);
+    });
+  }
+}
+
+function openEngagementDialog(slug) {
+  const eng = ENGAGEMENTS.find((item) => item.slug === slug);
+  const dialog = document.getElementById("detail-dialog");
+  const title = document.getElementById("dialog-title");
+  const eyebrow = document.getElementById("dialog-eyebrow");
+  const body = document.getElementById("dialog-body");
+  if (!eng || !dialog || !title || !eyebrow || !body) return;
+
+  runDialogCleanups();
+  eyebrow.textContent = `Bounded Engagement · ${eng.window}`;
+  title.textContent = eng.title;
+
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el("p", "drawer-summary", eng.detail));
+
+  if (Array.isArray(eng.deliverables) && eng.deliverables.length) {
+    frag.appendChild(el("h2", "drawer-h2", "Phase-1 Deliverables"));
+    const ul = el("ul", "dialog-list");
+    for (const item of eng.deliverables) {
+      ul.appendChild(el("li", "", item));
+    }
+    frag.appendChild(ul);
+  }
+
+  if (Array.isArray(eng.proofProjects) && eng.proofProjects.length) {
+    frag.appendChild(el("h2", "drawer-h2", "Verified Proof & Related Systems"));
+    const proofRow = el("div", "eng-proof-row");
+    for (const p of eng.proofProjects) {
+      const btn = el("button", "pill-btn eng-proof-chip");
+      btn.type = "button";
+      btn.appendChild(svgIcon(p.prId ? "pr" : "grid", "btn-icon", 13));
+      btn.appendChild(el("span", "", p.label));
+      btn.appendChild(el("span", "mono eng-proof-arrow", "↗"));
+      btn.addEventListener("click", () => {
+        if (p.prId) {
+          openPrDialog(p.prId);
+        } else if (p.projectSlug) {
+          openProjectDialog(p.projectSlug);
+        }
+      });
+      proofRow.appendChild(btn);
+    }
+    frag.appendChild(proofRow);
+  }
+
+  const linksRow = el("div", "cta-row drawer-links pr-dialog-ctas");
+  const mailBtn = el("a", "btn-primary");
+  mailBtn.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(eng.mailSubject || eng.title)}`;
+  mailBtn.appendChild(svgIcon("mail", "btn-icon btn-icon--mail", 14));
+  mailBtn.appendChild(el("span", "", "Inquire About This Sprint"));
+  linksRow.appendChild(mailBtn);
+
+  const copyBtn = el("button", "btn-secondary");
+  copyBtn.type = "button";
+  const setCopyState = (mode) => {
+    if (mode === "copied") {
+      copyBtn.replaceChildren(svgIcon("check", "btn-icon", 14), el("span", "", "Email Copied"));
+    } else {
+      copyBtn.replaceChildren(svgIcon("copy", "btn-icon", 14), el("span", "", "Copy Email"));
+    }
+  };
+  setCopyState("idle");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopyState("copied");
+      setTimeout(() => setCopyState("idle"), 1600);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
+  });
+  linksRow.appendChild(copyBtn);
+
+  const upworkBtn = el("a", "btn-secondary");
+  upworkBtn.href = "https://www.upwork.com/freelancers/~012b3a81e8673146b8";
+  upworkBtn.target = "_blank";
+  upworkBtn.rel = "noopener";
+  upworkBtn.appendChild(svgIcon("external", "btn-icon btn-icon--external", 14));
+  upworkBtn.appendChild(el("span", "", "Upwork"));
+  linksRow.appendChild(upworkBtn);
+
+  frag.appendChild(linksRow);
+
+  body.replaceChildren(frag);
+  dialog.removeAttribute("data-closing");
+  if (!dialog.open) dialog.showModal();
+  body.scrollTop = 0;
+}
+
+function initEngagementCards() {
+  for (const trigger of document.querySelectorAll(".card-trigger[data-engagement]")) {
+    trigger.addEventListener("click", () => {
+      const slug = trigger.dataset.engagement;
+      if (slug) openEngagementDialog(slug);
+    });
+  }
+}
+
+function initHeroDeck() {
+  const deck = document.querySelector(".hero-deck");
+  if (!deck) return;
+  const tabs = Array.from(deck.querySelectorAll(".deck-tab[data-deck-tab]"));
+  const panels = Array.from(deck.querySelectorAll(".deck-panel[data-deck-panel]"));
+  const indexEl = document.getElementById("deck-index");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const activateTab = (nextTab, focusTab = false) => {
+    const key = nextTab.dataset.deckTab;
+    const idx = tabs.indexOf(nextTab);
+    const apply = () => {
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.deckPanel !== key;
+      });
+      if (indexEl && idx >= 0) {
+        indexEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
+      }
+      if (focusTab) nextTab.focus();
+    };
+
+    if (typeof document.startViewTransition === "function" && !reduced.matches) {
+      document.documentElement.classList.add("is-filtering");
+      const vt = document.startViewTransition(apply);
+      vt.finished.finally(() => {
+        document.documentElement.classList.remove("is-filtering");
+      });
+    } else {
+      apply();
+    }
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      activateTab(tab, false);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let targetIdx = -1;
+      if (event.key === "ArrowRight") targetIdx = (idx + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") targetIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") targetIdx = 0;
+      else if (event.key === "End") targetIdx = tabs.length - 1;
+      if (targetIdx >= 0) {
+        event.preventDefault();
+        activateTab(tabs[targetIdx], true);
+      }
+    });
+  });
+
+  for (const row of deck.querySelectorAll("[data-deck-project]")) {
+    row.addEventListener("click", () => {
+      const slug = row.dataset.deckProject;
+      const card = slug ? document.getElementById(slug) : null;
+      if (card) resetFilterIfHidden(card);
+      if (slug) openProjectDialog(slug);
+    });
+  }
+
+  for (const row of deck.querySelectorAll("[data-deck-pr]")) {
+    row.addEventListener("click", () => {
+      const prId = row.dataset.deckPr;
+      if (prId) openPrDialog(prId);
+    });
+  }
+
+  for (const btn of deck.querySelectorAll("[data-deck-filter]")) {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.deckFilter;
+      if (cat) {
+        document.querySelector(`.filter-btn[data-filter="${cat}"]`)?.click();
+        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   }
 }
@@ -617,7 +940,7 @@ function openProjectDialog(slug) {
 
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   body.scrollTop = 0;
 
   // Run one smooth Before -> After sweep right after the drawer enters
@@ -891,7 +1214,7 @@ function initCursorSheen() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
     return;
   }
-  const surfaces = document.querySelectorAll(".work-card, .ledger-card, .telemetry-card");
+  const surfaces = document.querySelectorAll(".work-card, .ledger-card, .telemetry-card, .hero-deck");
   for (const node of surfaces) {
     let raf = 0;
     let lastEvent = null;
@@ -1247,7 +1570,6 @@ function initContact() {
   });
 
   void UPSTREAM_CONTRIBUTIONS;
-  void ENGAGEMENTS;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1258,9 +1580,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavRail();
   initSwipeNavigation();
   initContact();
+  initHeroDeck();
   initFilters();
   initUpstreamFilters();
   initUpstreamPrBriefs();
+  initEngagementCards();
   initHeroMetrics();
   initTelemetryCounterAnim();
   initHashReveal();

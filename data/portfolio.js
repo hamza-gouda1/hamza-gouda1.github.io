@@ -637,23 +637,70 @@ export const UPSTREAM_CONTRIBUTIONS = [
 
 export const ENGAGEMENTS = [
   {
+    slug: "perf-sprint",
     title: "Rust & Linux Systems Performance Sprint",
     window: "1 Week · Bounded Phase 1",
-    detail: "Profile startup, IPC, V4L2, or daemon memory hotspots in Linux production environments and ship isolated PR fixes with reproducible benchmarks."
+    detail: "Profile startup, IPC, V4L2, or daemon memory hotspots in Linux production environments and ship isolated PR fixes with reproducible benchmarks.",
+    deliverables: [
+      "Flamegraph, syscall, V4L2/PipeWire, and RSS/VSZ baseline report on target hardware or staging workload.",
+      "Isolated, reviewable pull requests fixing the highest-leverage bottleneck without altering unrelated paths.",
+      "Reproducible before/after benchmark harness verifying latency, memory, and zero regression."
+    ],
+    proofProjects: [
+      { label: "Asusius v1.7.0", projectSlug: "asusius" },
+      { label: "gaze-turbo", projectSlug: "gaze-turbo" },
+      { label: "RTL8852CE Coex", projectSlug: "rtl8852ce-bt-coex" }
+    ],
+    mailSubject: "Rust & Linux Performance Sprint"
   },
   {
-    title: "GTK4 / Libadwaita & GNOME Shell Engineering",
+    slug: "gtk4-wayland",
+    title: "Native GTK4 / GNOME Wayland UI",
     window: "1 Week · Bounded Phase 1",
-    detail: "Separate Wayland GTK4 reactive UI from polkit privilege helpers and D3cold-safe telemetry with headless Mutter QA and zero idle polling."
+    detail: "Separate Wayland GTK4 reactive UI from polkit privilege helpers and D3cold-safe telemetry with headless Mutter QA and zero idle polling.",
+    deliverables: [
+      "Privilege-separated GTK4/Libadwaita architecture keeping polkit or root actions behind a tiny audited helper.",
+      "Zero-polling D-Bus, udev, or /sys state wiring so laptops stay in deep idle and dGPUs stay asleep.",
+      "Automated headless Mutter UI QA checks covering light/dark contrast, layout, and resize regressions."
+    ],
+    proofProjects: [
+      { label: "Asusius v1.7.0", projectSlug: "asusius" },
+      { label: "Bordeaux GNOME v0.4.8", projectSlug: "bordeaux-gnome" },
+      { label: "Hippocrene v0.1.8", projectSlug: "hippocrene" }
+    ],
+    mailSubject: "GTK4 / GNOME Wayland UI Sprint"
   },
   {
-    title: "Hardened MCP Server & Evaluation Harnesses",
+    slug: "mcp-eval",
+    title: "Hardened MCP Server & Eval Harnesses",
     window: "1–2 Weeks · Bounded Phase 1",
-    detail: "Design least-privilege stdio/HTTP MCP tool boundaries, structured citation checks, and deterministic regression harnesses."
+    detail: "Design least-privilege stdio/HTTP MCP tool boundaries, structured citation checks, and deterministic regression harnesses.",
+    deliverables: [
+      "Read-only or policy-gated stdio MCP server boundary with strict input validation, timeouts, and secret redaction.",
+      "Hybrid retrieval and indexed citation verification checks that reject unsupported or drifted outputs.",
+      "Deterministic offline regression eval harness wired for repeatable before/after model or prompt comparisons."
+    ],
+    proofProjects: [
+      { label: "Espial v0.4.0", projectSlug: "espial" },
+      { label: "BirdSeye", projectSlug: "birdseye" },
+      { label: "Lex Suprema", projectSlug: "lex-suprema" }
+    ],
+    mailSubject: "Hardened MCP Server & Eval Harness"
   },
   {
-    title: "Bilingual EN/AR B2B Catalog or Operations Dashboard",
+    slug: "bilingual-web",
+    title: "Bilingual EN/AR B2B Catalog or SaaS",
     window: "5–7 Days · Fixed Milestone",
-    detail: "Deliver fast-turnaround Next.js or Node/SQLite web products with RTL support, WhatsApp routing, admin CRUD, and Playwright E2E tests."
+    detail: "Deliver fast-turnaround Next.js or Node/SQLite web products with RTL support, WhatsApp routing, admin CRUD, and Playwright E2E tests.",
+    deliverables: [
+      "Responsive EN/AR (LTR + RTL) Next.js or Node/SQLite staging app ready for real device review.",
+      "WhatsApp or email workflow integration, admin CRUD console, and clean production data schema.",
+      "Automated Playwright E2E and unit test suite protecting core checkout, workflow, and RTL routes."
+    ],
+    proofProjects: [
+      { label: "Fabrika", projectSlug: "fabrika" },
+      { label: "Stage Hub", projectSlug: "stage-hub" }
+    ],
+    mailSubject: "Bilingual EN/AR Web Build"
   }
 ];
