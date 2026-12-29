@@ -462,17 +462,17 @@ export function initNavRail() {
     return;
   }
 
-  // Scroll-spy for in-page section links on the main landing page
-  const sectionMap = new Map();
-  const sections = [];
+  // Scroll-spy for all main sections so unlinked sections (e.g. #capabilities) clear the glider
+  const linkById = new Map();
   for (const a of links) {
     const href = a.getAttribute("href") || "";
     if (!href.startsWith("#") || href.length < 2) continue;
-    const target = document.getElementById(href.slice(1));
-    if (target) {
-      sectionMap.set(target, a);
-      sections.push(target);
-    }
+    linkById.set(href.slice(1), a);
+  }
+  const sectionMap = new Map();
+  const sections = Array.from(document.querySelectorAll("main > section[id]"));
+  for (const target of sections) {
+    sectionMap.set(target, linkById.get(target.id) || null);
   }
 
   if (sections.length && typeof IntersectionObserver === "function") {
@@ -495,8 +495,7 @@ export function initNavRail() {
         }
         const ordered = sections.filter((s) => visibleSet.has(s));
         ordered.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top));
-        const link = sectionMap.get(ordered[0]);
-        if (link) setActive(link);
+        setActive(sectionMap.get(ordered[0]) || null);
       },
       { rootMargin: "-22% 0px -55% 0px", threshold: 0 }
     );

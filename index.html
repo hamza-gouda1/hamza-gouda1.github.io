@@ -197,17 +197,6 @@
                 </svg>
                 <span>Case Studies</span>
               </a>
-              <a href="assets/Hamza_Gouda_CV.pdf" class="btn-secondary" target="_blank" rel="noopener">
-                <svg class="btn-icon btn-icon--download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
-                  <path d="M14 3.5v5h5"/>
-                  <g class="dl-arrow">
-                    <path d="M12 11.5v5"/>
-                    <path d="m9.5 14.5 2.5 2.5 2.5-2.5"/>
-                  </g>
-                </svg>
-                <span>Download CV (PDF)</span>
-              </a>
               <a href="https://github.com/hamza-gouda1" class="btn-secondary" target="_blank" rel="noopener">
                 <svg class="btn-icon btn-icon--github" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
                   <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
@@ -227,45 +216,45 @@
             </div>
 
             <div class="deck-tabs" role="tablist" aria-label="Engineering tracks">
-              <button type="button" class="deck-tab mono" id="deck-tab-kernel" role="tab" aria-selected="true" aria-controls="deck-panel-kernel" data-deck-tab="kernel" tabindex="0">Kernel &amp; Rust</button>
+              <button type="button" class="deck-tab mono" id="deck-tab-kernel" role="tab" aria-selected="true" aria-controls="deck-panel-kernel" data-deck-tab="kernel" tabindex="0">Core Systems</button>
               <button type="button" class="deck-tab mono" id="deck-tab-upstream" role="tab" aria-selected="false" aria-controls="deck-panel-upstream" data-deck-tab="upstream" tabindex="-1">Upstream OSS</button>
-              <button type="button" class="deck-tab mono" id="deck-tab-ai" role="tab" aria-selected="false" aria-controls="deck-panel-ai" data-deck-tab="ai" tabindex="-1">AI &amp; Vision</button>
+              <button type="button" class="deck-tab mono" id="deck-tab-ai" role="tab" aria-selected="false" aria-controls="deck-panel-ai" data-deck-tab="ai" tabindex="-1">Kernel &amp; Vision</button>
               <button type="button" class="deck-tab mono" id="deck-tab-desktop" role="tab" aria-selected="false" aria-controls="deck-panel-desktop" data-deck-tab="desktop" tabindex="-1">Desktop &amp; Web</button>
             </div>
 
             <div class="deck-panels">
               <div class="deck-panel" id="deck-panel-kernel" role="tabpanel" aria-labelledby="deck-tab-kernel" data-deck-panel="kernel">
-                <button type="button" class="deck-row" data-deck-project="asusius" style="--bar-w: 98%;">
+                <button type="button" class="deck-row" data-deck-project="asusius">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Asusius v1.7.0</strong>
-                    <span class="deck-row-metric mono">314 → 5.55 MiB</span>
+                    <span class="deck-row-metric mono">2,689 Rust · 105 Mutter</span>
                   </div>
-                  <p class="deck-row-sub">Pure-Rust daemon &amp; GTK4 UI · zero <code>/dev/nvidia*</code> FDs · 2,689 tests</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
-                  </div>
-                </button>
-                <button type="button" class="deck-row" data-deck-project="rtl8852ce-bt-coex" style="--bar-w: 100%;">
-                  <div class="deck-row-top">
-                    <strong class="deck-row-title">RTL8852CE Coex</strong>
-                    <span class="deck-row-metric mono">35/35 → 0 refusals</span>
-                  </div>
-                  <p class="deck-row-sub">Realtek <code>rtw89</code> v3→v7 TLV fix · 5 GHz A2DP 0–7% → 100%</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">Pure-Rust daemon &amp; 21-page GTK4 UI · direct <code>/sys</code> + USB HID Aura</p>
+                  <div class="deck-row-meta mono">
+                    <span>Pure Rust · GTK4 · polkit</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
-                <button type="button" class="deck-row" data-deck-project="espial" style="--bar-w: 88%;">
+                <button type="button" class="deck-row" data-deck-project="espial">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Espial v0.4.0</strong>
                     <span class="deck-row-metric mono">2.21 MiB · 0 unsafe</span>
                   </div>
-                  <p class="deck-row-sub">Multi-account quota monitor, zero-poll GNOME indicator &amp; stdio MCP</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">Multi-account AI quota monitor, zero-poll GNOME indicator &amp; stdio MCP</p>
+                  <div class="deck-row-meta mono">
+                    <span>53 crates · 8 providers</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="bordeaux-gnome">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Bordeaux GNOME v0.4.8</strong>
+                    <span class="deck-row-metric mono">399/399 WCAG 2.1</span>
+                  </div>
+                  <p class="deck-row-sub">3-variant desktop system · direct-stage GLSL (<code>0 fps</code> idle) &amp; Rust Studio</p>
+                  <div class="deck-row-meta mono">
+                    <span>GNOME 46–49 · awesome-ricing</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
                 <div class="deck-foot mono">
@@ -275,31 +264,31 @@
               </div>
 
               <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" hidden>
-                <button type="button" class="deck-row deck-row--compact" data-deck-pr="gaze-1102" style="--bar-w: 94%;">
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="gaze-1102">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">gaze#1102 · Merged</strong>
-                    <span class="deck-row-metric mono">+1297 / -116</span>
+                    <span class="deck-row-metric mono">+1297 / -116 ↗</span>
                   </div>
                   <p class="deck-row-sub">Direct Linux V4L2 <code>mmap</code> GREY capture (~267 ms → ~1.6–2.0 ms open)</p>
                 </button>
-                <button type="button" class="deck-row deck-row--compact" data-deck-pr="valkey-6117" style="--bar-w: 82%;">
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="valkey-6117">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">valkey#6117 · Open</strong>
-                    <span class="deck-row-metric mono">+118 / -24</span>
+                    <span class="deck-row-metric mono">+118 / -24 ↗</span>
                   </div>
                   <p class="deck-row-sub">Reject synced RDB with trailing bytes as AOF base (C / replication)</p>
                 </button>
-                <button type="button" class="deck-row deck-row--compact" data-deck-pr="candle-4300" style="--bar-w: 90%;">
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="candle-4300">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">candle#4300 · Open</strong>
-                    <span class="deck-row-metric mono">+301 / -5</span>
+                    <span class="deck-row-metric mono">+301 / -5 ↗</span>
                   </div>
                   <p class="deck-row-sub">x86 repacked <code>TileQ5K</code> matmul · 3.5–6.8× AVX2 / AVX-VNNI speedup</p>
                 </button>
-                <button type="button" class="deck-row deck-row--compact" data-deck-pr="turso-14316" style="--bar-w: 96%;">
+                <button type="button" class="deck-row deck-row--compact" data-deck-pr="turso-14316">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">turso#14316 · Open</strong>
-                    <span class="deck-row-metric mono">+122 / -4</span>
+                    <span class="deck-row-metric mono">+122 / -4 ↗</span>
                   </div>
                   <p class="deck-row-sub">Populate <code>pg_tables.hasindexes</code> · 257/257 CI checks green</p>
                 </button>
@@ -310,81 +299,81 @@
               </div>
 
               <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" hidden>
-                <button type="button" class="deck-row" data-deck-project="gaze-turbo" style="--bar-w: 86%;">
+                <button type="button" class="deck-row" data-deck-project="rtl8852ce-bt-coex">
                   <div class="deck-row-top">
-                    <strong class="deck-row-title">gaze-turbo</strong>
-                    <span class="deck-row-metric mono">537.3 → 324.0 ms p50</span>
+                    <strong class="deck-row-title">RTL8852CE Coex</strong>
+                    <span class="deck-row-metric mono">35/35 → 0 FW refusals</span>
                   </div>
-                  <p class="deck-row-sub">7 merged PRs · V4L2 <code>mmap</code> + shared ONNX pool · 74.0 MB cgroup</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">Realtek <code>rtw89</code> v3→v7 TLV fix &amp; PS-TDMA RFC patch (<code>checkpatch --strict</code>)</p>
+                  <div class="deck-row-meta mono">
+                    <span>Linux Kernel C · DKMS v2.0</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
-                <button type="button" class="deck-row" data-deck-pr="candle-4300" style="--bar-w: 92%;">
+                <button type="button" class="deck-row" data-deck-project="gaze-turbo">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">gaze-turbo</strong>
+                    <span class="deck-row-metric mono">7 PRs · 74.0 MB cgroup</span>
+                  </div>
+                  <p class="deck-row-sub">V4L2 <code>mmap</code> GREY capture + shared ONNX pool (<code>269.7 MiB</code> VSZ)</p>
+                  <div class="deck-row-meta mono">
+                    <span>Rust · V4L2 · ONNX</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-pr="candle-4300">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Candle x86 TileQ5K</strong>
                     <span class="deck-row-metric mono">3.5–6.8× prefill</span>
                   </div>
-                  <p class="deck-row-sub">AVX-512-VNNI, AVX-VNNI &amp; AVX2 quantized matmul tile kernels</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
-                  </div>
-                </button>
-                <button type="button" class="deck-row" data-deck-project="birdseye" style="--bar-w: 78%;">
-                  <div class="deck-row-top">
-                    <strong class="deck-row-title">BirdSeye Research</strong>
-                    <span class="deck-row-metric mono">225-essay benchmark</span>
-                  </div>
-                  <p class="deck-row-sub">Qwen3-4B SFT/KTO LoRA · versioned rubric &amp; prompt hash provenance</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">AVX-512-VNNI, AVX-VNNI &amp; AVX2 repacked Q5K matmul tile kernels</p>
+                  <div class="deck-row-meta mono">
+                    <span>Rust · x86 SIMD · LGTM</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
                 <div class="deck-foot mono">
-                  <span>V4L2 · ONNX · x86 SIMD · Reproducible Eval</span>
+                  <span>Kernel · V4L2 · ONNX · x86 SIMD</span>
                   <a href="writing/gaze-turbo-v4l2/" class="deck-foot-link">V4L2 Case Study →</a>
                 </div>
               </div>
 
               <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" hidden>
-                <button type="button" class="deck-row" data-deck-project="bordeaux-gnome" style="--bar-w: 100%;">
-                  <div class="deck-row-top">
-                    <strong class="deck-row-title">Bordeaux GNOME v0.4.8</strong>
-                    <span class="deck-row-metric mono">399/399 WCAG 2.1</span>
-                  </div>
-                  <p class="deck-row-sub">3-variant desktop system · Rust GTK4 Studio · listed in awesome-ricing</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
-                  </div>
-                </button>
-                <button type="button" class="deck-row" data-deck-project="hippocrene" style="--bar-w: 84%;">
+                <button type="button" class="deck-row" data-deck-project="hippocrene">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Hippocrene v0.1.8</strong>
-                    <span class="deck-row-metric mono">22/22 · Arabic RTL</span>
+                    <span class="deck-row-metric mono">0.19% i915 · Arabic RTL</span>
                   </div>
-                  <p class="deck-row-sub">GNOME top-bar media player with synced lyrics &amp; bidirectional queue</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">GNOME top-bar media player with synced lyrics &amp; Rust PipeWire helper</p>
+                  <div class="deck-row-meta mono">
+                    <span>GLSL · PipeWire · 22/22 suites</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
-                <button type="button" class="deck-row" data-deck-filter="commercial" style="--bar-w: 94%;">
+                <button type="button" class="deck-row" data-deck-filter="commercial">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Commercial Web Platforms</strong>
                     <span class="deck-row-metric mono">391 automated tests</span>
                   </div>
-                  <p class="deck-row-sub">2 shipped bilingual B2B &amp; operations SaaS builds on Next.js &amp; SQLite/PG</p>
-                  <div class="deck-bar-row">
-                    <span class="deck-bar-track" aria-hidden="true"><span class="deck-bar-fill"></span></span>
-                    <span class="deck-row-arrow mono" aria-hidden="true">↗</span>
+                  <p class="deck-row-sub">2 shipped bilingual B2B &amp; operations SaaS platforms (Next.js, SQLite/PG)</p>
+                  <div class="deck-row-meta mono">
+                    <span>EN/AR RTL · Playwright E2E</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
+                  </div>
+                </button>
+                <button type="button" class="deck-row" data-deck-project="birdseye">
+                  <div class="deck-row-top">
+                    <strong class="deck-row-title">Private AI Research</strong>
+                    <span class="deck-row-metric mono">Qwen3-4B · Neo4j Graph</span>
+                  </div>
+                  <p class="deck-row-sub">Essay scoring (225-essay benchmark) &amp; Arabic statutory retrieval</p>
+                  <div class="deck-row-meta mono">
+                    <span>LoRA SFT/KTO · Hybrid BM25</span>
+                    <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
                 <div class="deck-foot mono">
-                  <span>GNOME 46–49 · Next.js · Playwright</span>
+                  <span>GNOME 46–49 · Next.js · Private Research</span>
                   <button type="button" class="deck-foot-link" data-deck-filter="commercial">Filter Commercial Web →</button>
                 </div>
               </div>
@@ -1024,6 +1013,12 @@
               <polyline points="14.5 3.5 12 6 14.5 8.5"/>
             </svg>
             <span>Open PRs (10)</span>
+          </button>
+          <button type="button" class="upstream-filter-btn" data-upstream-filter="listing" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 4.5h14v15l-7-4.5-7 4.5z"/>
+            </svg>
+            <span>Listing (1)</span>
           </button>
         </div>
 

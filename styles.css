@@ -50,7 +50,7 @@
   --ink: light-dark(#1A1513, #F2ECE4);
   --body: light-dark(#352D29, #D2C9BF);
   --muted: light-dark(#6C6058, #9A8F85);
-  --accent: light-dark(#7A1F2B, #B84A58);
+  --accent: light-dark(#7A1F2B, #D66B79);
   --accent-strong: light-dark(#631722, #9E2A47);
   --accent-tint: light-dark(rgba(122, 31, 43, 0.08), rgba(184, 74, 88, 0.14));
   --brass: light-dark(#73531D, #C6A15B);
@@ -998,27 +998,14 @@ h3 {
   color: var(--ink);
 }
 
-.deck-bar-row {
+.deck-row-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.deck-bar-track {
-  flex: 1;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.deck-bar-fill {
-  display: block;
-  height: 100%;
-  width: var(--bar-w, 85%);
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--brass));
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .deck-row-arrow {
