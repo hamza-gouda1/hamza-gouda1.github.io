@@ -1,5 +1,5 @@
 import { UPSTREAM_PRS } from "../data/prs.js";
-import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText, runFilterViewTransition } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText, runFilterViewTransition, scrollBehavior } from "../ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let activeTraceCleanup = null;
@@ -170,17 +170,6 @@ function buildMechanismTrace(steps, headingText = "Mechanism Trace") {
   return wrap;
 }
 
-function buildFilesCard(pr) {
-  const card = el("section", "pr-section-card");
-  card.appendChild(el("h2", "drawer-h2", `Touched Files (${pr.changedFiles})`));
-  const list = el("div", "pr-files-list");
-  for (const file of pr.files) {
-    list.appendChild(el("code", "pr-file-chip mono", file));
-  }
-  card.appendChild(list);
-  return card;
-}
-
 function renderModeThumb(activeBtn) {
   const buttons = Array.from(document.querySelectorAll(".pr-mode-btn[data-pr-mode]"));
   for (const b of buttons) {
@@ -223,13 +212,19 @@ function renderSidebar(currentId, currentMode) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         renderPage(pr.id, currentMode, true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
       });
       section.appendChild(link);
     }
     frag.appendChild(section);
   }
   sidebar.replaceChildren(frag);
+  if (window.innerWidth > 980) {
+    const activeItem = sidebar.querySelector('[aria-current="page"]');
+    if (activeItem) {
+      sidebar.scrollTop = Math.max(0, activeItem.offsetTop - sidebar.clientHeight / 2 + activeItem.offsetHeight / 2);
+    }
+  }
 }
 
 function renderPage(prId, mode, pushHistory = false) {
@@ -344,6 +339,11 @@ function renderPage(prId, mode, pushHistory = false) {
 
   renderSidebar(pr.id, resolvedMode);
 
+  const mobileSelect = document.getElementById("pr-mobile-select");
+  if (mobileSelect instanceof HTMLSelectElement) {
+    mobileSelect.value = pr.id;
+  }
+
   if (nav) {
     const idx = UPSTREAM_PRS.findIndex((item) => item.id === pr.id);
     const prev = idx > 0 ? UPSTREAM_PRS[idx - 1] : null;
@@ -356,7 +356,7 @@ function renderPage(prId, mode, pushHistory = false) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         renderPage(prev.id, resolvedMode, true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
       });
       frag.appendChild(a);
     } else {
@@ -369,7 +369,7 @@ function renderPage(prId, mode, pushHistory = false) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         renderPage(next.id, resolvedMode, true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
       });
       frag.appendChild(a);
     }
@@ -383,6 +383,36 @@ function switchMode(nextMode) {
   runFilterViewTransition(() => renderPage(pr.id, nextMode, true));
 }
 
+function populateMobilePicker() {
+  const select = document.getElementById("pr-mobile-select");
+  if (!(select instanceof HTMLSelectElement)) return;
+  const groups = [
+    { key: "merged", label: "Merged Upstream (11)" },
+    { key: "open", label: "Open Engineering PRs (10)" },
+    { key: "listing", label: "Directory Listing (1)" }
+  ];
+  const frag = document.createDocumentFragment();
+  for (const grp of groups) {
+    const items = UPSTREAM_PRS.filter((p) => p.category === grp.key);
+    if (!items.length) continue;
+    const optgroup = document.createElement("optgroup");
+    optgroup.label = grp.label;
+    for (const pr of items) {
+      const opt = document.createElement("option");
+      opt.value = pr.id;
+      opt.textContent = `${pr.shortLabel} — ${pr.title}`;
+      optgroup.appendChild(opt);
+    }
+    frag.appendChild(optgroup);
+  }
+  select.replaceChildren(frag);
+  select.addEventListener("change", () => {
+    const { mode } = readParams();
+    renderPage(select.value, mode, true);
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  });
+}
+
 function initPrPage() {
   initThemeToggle({
     faviconDark: "../assets/favicon.svg",
@@ -390,6 +420,7 @@ function initPrPage() {
   });
   initNavRail();
   initSwipeNavigation();
+  populateMobilePicker();
 
   for (const btn of document.querySelectorAll(".pr-mode-btn[data-pr-mode]")) {
     btn.addEventListener("click", () => {

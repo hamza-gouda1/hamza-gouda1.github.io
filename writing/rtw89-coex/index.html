@@ -156,39 +156,40 @@
               Here is how I traced that on an ASUS TUF Gaming F16 (<code>FX608JHR</code>) running kernel <code>7.0.13-3-liquorix-amd64</code> with RTL8852CE firmware <code>0.27.125.0</code> and <code>0.27.129.4</code>.
             </p>
 
-            <figure class="svg-figure">
-              <svg viewBox="0 0 680 238" width="680" height="238" role="img" aria-labelledby="rtw-svg-title">
-                <title id="rtw-svg-title">RTL8852CE A2DP Byte Delivery Under 25 Mbit/s UDP Wi-Fi Load</title>
-                <text x="0" y="18" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.2">A2DP DELIVERY UNDER 25 MBIT/S UDP WI-FI LOAD</text>
-
-                <g class="svg-bar-row" tabindex="0">
-                  <text x="0" y="54" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock rtw89 · 5 GHz campus (35/35 FW refusals)</text>
-                  <rect x="0" y="64" width="560" height="20" rx="5" fill="var(--surface-2)"/>
-                  <rect class="svg-bar-anim" x="0" y="64" width="39" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
-                  <text x="574" y="79" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">0–7%</text>
-                </g>
-
-                <g class="svg-bar-row" tabindex="0">
-                  <text x="0" y="108" fill="var(--muted)" font-family="Geist, sans-serif" font-size="13">Stock rtw89 · 2.4 GHz hotspot</text>
-                  <rect x="0" y="118" width="560" height="20" rx="5" fill="var(--surface-2)"/>
-                  <rect class="svg-bar-anim" x="0" y="118" width="151" height="20" rx="5" fill="var(--accent)" style="transform-origin:0 50%;"/>
-                  <text x="574" y="133" fill="var(--accent)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">27%</text>
-                </g>
-
-                <g class="svg-bar-row" tabindex="0">
-                  <text x="0" y="162" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Patched v2.0.0 · 2.4 GHz hotspot (PS-TDMA override)</text>
-                  <rect x="0" y="172" width="560" height="20" rx="5" fill="var(--surface-2)"/>
-                  <rect class="svg-bar-anim" x="0" y="172" width="552" height="20" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
-                  <text x="574" y="187" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">98–100%</text>
-                </g>
-
-                <g class="svg-bar-row" tabindex="0">
-                  <text x="0" y="216" fill="var(--ink)" font-family="Geist, sans-serif" font-size="13" font-weight="500">Patched v2.0.0 · 5 GHz campus (0 stalls &gt; 50 ms)</text>
-                  <rect x="0" y="224" width="560" height="14" rx="5" fill="var(--surface-2)"/>
-                  <rect class="svg-bar-anim" x="0" y="224" width="560" height="14" rx="5" fill="var(--brass)" style="transform-origin:0 50%;"/>
-                  <text x="574" y="236" fill="var(--brass)" font-family="Geist Mono, monospace" font-size="13" font-weight="500">100%</text>
-                </g>
-              </svg>
+            <figure class="bench-figure" aria-label="RTL8852CE A2DP byte delivery under 25 Mbit/s UDP Wi-Fi load">
+              <div class="bench-group">
+                <p class="bench-kicker mono">A2DP byte delivery under 25 Mbit/s UDP Wi-Fi load (higher is better)</p>
+                <div class="bench-list">
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label">Stock rtw89 · 5 GHz campus (35/35 FW refusals)</span>
+                      <span class="bench-val bench-val--bad mono">0–7%</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 7%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label">Stock rtw89 · 2.4 GHz hotspot</span>
+                      <span class="bench-val bench-val--bad mono">27%</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 27%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label bench-label--strong">Patched v2.0.0 · 2.4 GHz hotspot (PS-TDMA override)</span>
+                      <span class="bench-val bench-val--good mono">98–100%</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 99%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <div class="bench-row-head">
+                      <span class="bench-label bench-label--strong">Patched v2.0.0 · 5 GHz campus (0 stalls &gt; 50 ms)</span>
+                      <span class="bench-val bench-val--good mono">100%</span>
+                    </div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 100%;"></div></div>
+                  </div>
+                </div>
+              </div>
               <figcaption class="mono">Measured 15 s A/B/A windows against a separate 600 s, 37,149-frame Wi-Fi-off baseline (65.1 kB/s).</figcaption>
             </figure>
 

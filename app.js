@@ -13,7 +13,8 @@ import {
   initSwipeNavigation,
   initNavRail,
   setFormattedText,
-  runFilterViewTransition
+  runFilterViewTransition,
+  scrollBehavior
 } from "./ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -815,7 +816,7 @@ function initHeroDeck() {
       const cat = btn.dataset.deckFilter;
       if (cat) {
         document.querySelector(`.filter-btn[data-filter="${cat}"]`)?.click();
-        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("work")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       }
     });
   }
@@ -1097,18 +1098,18 @@ function initHeroMetrics() {
       const action = btn.dataset.metricAction;
       if (action === "upstream-merged") {
         document.querySelector('.upstream-filter-btn[data-upstream-filter="merged"]')?.click();
-        document.getElementById("upstream")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("upstream")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       } else if (action === "upstream-open") {
         document.querySelector('.upstream-filter-btn[data-upstream-filter="open"]')?.click();
-        document.getElementById("upstream")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("upstream")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       } else if (action === "inspect-asusius") {
         const card = document.getElementById("asusius");
         resetFilterIfHidden(card);
-        card?.scrollIntoView({ behavior: "smooth", block: "center" });
+        card?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
         openProjectDialog("asusius");
       } else if (action === "filter-commercial") {
         document.querySelector('.filter-btn[data-filter="commercial"]')?.click();
-        document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("work")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       }
     });
   }
@@ -1259,7 +1260,7 @@ function initTelemetryNotes() {
       const card = slug ? document.getElementById(slug) : null;
       if (!card) return;
       resetFilterIfHidden(card);
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       openProjectDialog(slug);
     });
   }
@@ -1313,7 +1314,7 @@ function initCommandPalette() {
       run: () => {
         const card = document.getElementById(p.slug);
         resetFilterIfHidden(card);
-        card?.scrollIntoView({ behavior: "smooth", block: "center" });
+        card?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
         openProjectDialog(p.slug);
       }
     })),
@@ -1345,7 +1346,7 @@ function initCommandPalette() {
       meta: c.version,
       keywords: `${c.title} ${c.stack}`.toLowerCase(),
       run: () => {
-        document.getElementById(c.slug)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById(c.slug)?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       }
     })),
     {
