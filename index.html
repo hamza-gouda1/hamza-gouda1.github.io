@@ -634,7 +634,7 @@
               <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
               <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
             </svg>
-            <span>All Work (9)</span>
+            <span>All Work (11)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">
             <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -650,6 +650,14 @@
               <line x1="12" y1="17" x2="12" y2="20.5"/>
             </svg>
             <span>GNOME Desktop (4)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            </svg>
+            <span>AI &amp; Verification (2)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">
             <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -846,6 +854,58 @@
             </div>
           </article>
 
+          <article id="birdseye" class="work-card" data-cats="research">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-birdseye.webp" type="image/webp">
+                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Pre-Publication · Research Architecture</span>
+                <span class="card-version">4,129 Tests</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
+              <p class="card-summary">
+                Local 8 GiB consumer-GPU essay-scoring architecture evolving from Qwen3-4B SFT/DPO/KTO LoRA exploration to frozen hidden-state linear probing (4B + 9B NF4). Enforces code-locked pre-registration, GPG AES-256 sealed holdouts, automated k-anonymity + complementary cell suppression, 22 SHA-pinned SQLite migrations, 7 mutation-tested invariants with an external <code>O_APPEND</code> audit anchor, and an anti-automation-bias FastAPI/Jinja review desk.
+              </p>
+              <p class="card-statline mono">4,129 passing tests · 7 mutation-tested invariants · GPG AES-256 sealed holdouts</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="lex-suprema" class="work-card" data-cats="research">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
+                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Private Architecture · Local-First</span>
+                <span class="card-version">1,312 Py Tests</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
+              <p class="card-summary">
+                Phase 3 local-first Arabic legal grounding and case-analysis workbench uniting single-PostgreSQL bitemporal evidence bundles with SQLite WAL matter workspaces. Drives a 9-stage observable SSE orchestrator (up to 250k-char Arabic RTL, <code>Last-Event-ID</code> replay), 7-tuple Layer-A deterministic + Layer-B semantic validation, a 7-gate publication policy with Ed25519 signed counsel rules, immutable <code>FactVersion</code> edit-preserving rebase, and Bubblewrap-sandboxed offline CI.
+              </p>
+              <p class="card-statline mono">1,312 Python + E2E tests · 9-stage SSE · 7-tuple + Ed25519 gates</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+
           <article id="fabrika" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
               <div class="card-meta mono">
@@ -1032,69 +1092,35 @@
           </div>
         </div>
 
-        <div class="research-grid">
-          <article id="birdseye" class="work-card">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-birdseye.webp" type="image/webp">
-                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Pre-Publication · Research Architecture</span>
-                <span class="card-version">4,129 Tests</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
-              <p class="card-summary">
-                Local 8 GiB consumer-GPU essay-scoring architecture evolving from Qwen3-4B SFT/DPO/KTO LoRA exploration to frozen hidden-state linear probing (4B + 9B NF4). Enforces code-locked pre-registration, GPG AES-256 sealed holdouts, automated k-anonymity + complementary cell suppression, 22 SHA-pinned SQLite migrations, 7 mutation-tested invariants with an external <code>O_APPEND</code> audit anchor, and an anti-automation-bias FastAPI/Jinja review desk.
-              </p>
-              <div class="research-pills mono">
-                <span>4,129 passing tests</span>
-                <span>7 mutation-tested invariants</span>
-                <span>GPG AES-256 sealed holdouts</span>
-              </div>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-
-          <article id="lex-suprema" class="work-card">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
-                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Private Architecture · Local-First</span>
-                <span class="card-version">1,312 Py Tests</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
-              <p class="card-summary">
-                Phase 3 local-first Arabic legal grounding and case-analysis workbench uniting single-PostgreSQL bitemporal evidence bundles with SQLite WAL matter workspaces. Drives a 9-stage observable SSE orchestrator (up to 250k-char Arabic RTL, <code>Last-Event-ID</code> replay), 7-tuple Layer-A deterministic + Layer-B semantic validation, a 7-gate publication policy with Ed25519 signed counsel rules, immutable <code>FactVersion</code> edit-preserving rebase, and Bubblewrap-sandboxed offline CI.
-              </p>
-              <div class="research-pills mono">
-                <span>1,312 Python + E2E tests</span>
-                <span>9-stage SSE orchestrator</span>
-                <span>7-tuple + Ed25519 gates</span>
-              </div>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
         <div class="research-methods-grid">
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye Pre-Registration &amp; Provenance</button></h3>
+              <span class="badge mono">Pre-Publication</span>
+            </div>
+            <p class="card-summary">
+              Code-locked SHA-256 pre-registration, GPG AES-256 sealed holdouts, automated k-anonymity + complementary cell suppression, frozen 4B/9B linear probing vs LoRA, 7 mutation-tested invariants with an external <code>O_APPEND</code> anchor, and an anti-automation-bias review desk.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">4,129 tests · 7 invariants</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect dossier →</span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema Verification Protocol</button></h3>
+              <span class="badge mono">Local-First</span>
+            </div>
+            <p class="card-summary">
+              Single-PostgreSQL bitemporal evidence bundles paired with SQLite WAL workspaces, 7-tuple Layer-A deterministic + Layer-B semantic validation, 7-gate Ed25519 signed counsel rules, immutable <code>FactVersion</code> edit-preserving rebase, and Bubblewrap-sandboxed offline CI.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">1,312 tests · Ed25519 gates</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect dossier →</span>
+            </div>
+          </article>
+
           <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
               <h3><a href="writing/rtw89-coex/" class="card-trigger"><code>rtw89</code> Coexistence Protocol</a></h3>
@@ -1109,20 +1135,6 @@
                 <span>Case Study</span>
                 <span class="btn-arrow">&rarr;</span>
               </span>
-            </div>
-          </article>
-
-          <article class="ledger-card ledger-card--interactive">
-            <div class="ledger-head">
-              <h3><button type="button" class="card-trigger" data-slug="k2501-carlauncher">K2501 Embedded Audit</button></h3>
-              <span class="badge mono">GO / NO-GO</span>
-            </div>
-            <p class="card-summary">
-              22-finding empirical cockpit audit backed by 125 before/after captures, matched-process Android 10 emulator profiling (29.3 MiB median PSS), mock-ADB rollback suites, and an honest NO-GO gate pending physical bench verification.
-            </p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">125 captures · 69 Py tests</span>
-              <span class="card-cue mono" aria-hidden="true">Inspect dossier →</span>
             </div>
           </article>
         </div>

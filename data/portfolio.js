@@ -14,9 +14,10 @@ export const PROFILE = {
 };
 
 export const FILTER_CATEGORIES = [
-  { id: "all", label: "All Work (9)" },
+  { id: "all", label: "All Work (11)" },
   { id: "systems", label: "Systems & Embedded (7)" },
   { id: "desktop", label: "GNOME Desktop (4)" },
+  { id: "research", label: "AI & Verification (2)" },
   { id: "commercial", label: "Commercial Web (2)" }
 ];
 

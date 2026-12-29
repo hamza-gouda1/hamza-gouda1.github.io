@@ -2231,34 +2231,10 @@ h3 {
 }
 
 /* Dedicated Research Section */
-.research-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.research-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 2px;
-  margin-bottom: 14px;
-}
-
-.research-pills span {
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  color: var(--brass);
-}
-
 .research-methods-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .work-card:hover {
@@ -3386,7 +3362,6 @@ mark.cmd-hl {
   }
   .hero-grid,
   .work-grid,
-  .research-grid,
   .research-methods-grid,
   .ledger-grid,
   .field-notes-grid,
