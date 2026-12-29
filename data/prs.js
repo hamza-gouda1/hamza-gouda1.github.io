@@ -147,9 +147,7 @@ export const UPSTREAM_PRS = [
       "crates/gaze-vision/src/camera/v4l2.rs",
       "crates/gaze-vision/src/face.rs",
       "crates/gazed/src/daemon/mod.rs",
-      "crates/gazed/src/daemon/verify.rs",
-      "crates/gazed/src/main.rs",
-      "docs/src/guide/configuration.md"
+      "crates/gazed/src/daemon/verify.rs"
     ],
     brief:
       "Added a direct Linux V4L2 `mmap` backend for monochrome `GREY` IR cameras, dropping camera open latency from ~267 ms (GStreamer pipeline) to ~1.6–2.0 ms and skipping ~691 KB BGR allocations on dark frames.",

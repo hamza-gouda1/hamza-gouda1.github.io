@@ -3349,7 +3349,9 @@ mark.cmd-hl {
   .pr-chip:hover,
   .ledger-card--interactive:hover .card-cue,
   .pipeline-chip:hover,
-  .ledger-row--interactive:hover .row-cue {
+  .ledger-row--interactive:hover .row-cue,
+  .drawer-back-btn:hover,
+  .group-pr-card:hover {
     translate: none !important;
   }
   .deck-panel[data-deck-pos="before"],
