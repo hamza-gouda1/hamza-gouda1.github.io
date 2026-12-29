@@ -464,6 +464,7 @@ export function initNavRail() {
   }
 
   // Scroll-spy for all main sections so unlinked sections (e.g. #capabilities) clear the glider
+  // and scrolling to the bottom of the page reliably highlights #contact.
   const linkById = new Map();
   for (const a of links) {
     const href = a.getAttribute("href") || "";
@@ -472,35 +473,43 @@ export function initNavRail() {
   }
   const sectionMap = new Map();
   const sections = Array.from(document.querySelectorAll("main > section[id]"));
+  let lastLinkedLink = null;
   for (const target of sections) {
-    sectionMap.set(target, linkById.get(target.id) || null);
+    const matched = linkById.get(target.id) || null;
+    sectionMap.set(target, matched);
+    if (matched) lastLinkedLink = matched;
   }
 
-  if (sections.length && typeof IntersectionObserver === "function") {
-    const visibleSet = new Set();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleSet.add(entry.target);
-          } else {
-            visibleSet.delete(entry.target);
+  if (sections.length) {
+    let spyRaf = 0;
+    const updateActiveSection = () => {
+      spyRaf = 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      let nextLink = null;
+      if (lastLinkedLink && maxScroll > 40 && maxScroll - window.scrollY <= 64) {
+        nextLink = lastLinkedLink;
+      } else {
+        const triggerY = Math.min(window.innerHeight * 0.30, 260);
+        let current = null;
+        for (const s of sections) {
+          const rect = s.getBoundingClientRect();
+          if (rect.top <= triggerY && rect.bottom > 0) {
+            current = s;
           }
         }
-        if (!visibleSet.size) {
-          const hero = document.querySelector(".hero");
-          if (hero && hero.getBoundingClientRect().bottom > 120) {
-            setActive(null);
-          }
-          return;
-        }
-        const ordered = sections.filter((s) => visibleSet.has(s));
-        ordered.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top));
-        setActive(sectionMap.get(ordered[0]) || null);
-      },
-      { rootMargin: "-22% 0px -55% 0px", threshold: 0 }
-    );
-    for (const s of sections) observer.observe(s);
+        nextLink = current ? (sectionMap.get(current) || null) : null;
+      }
+      if (nextLink !== activeLink || (nextLink && !hoveredLink && !nav.classList.contains("has-glider"))) {
+        setActive(nextLink);
+      }
+    };
+    const scheduleUpdate = () => {
+      if (!spyRaf) spyRaf = requestAnimationFrame(updateActiveSection);
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleUpdate);
+    requestAnimationFrame(updateActiveSection);
   }
 }
 
