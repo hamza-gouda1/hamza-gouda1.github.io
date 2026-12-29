@@ -12,7 +12,8 @@ import {
   toggleThemeWithTransition,
   initSwipeNavigation,
   initNavRail,
-  setFormattedText
+  setFormattedText,
+  runFilterViewTransition
 } from "./ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -127,11 +128,12 @@ function runDialogCleanups() {
   dialogCleanupFns = [];
 }
 
-function animateNumber(node, from, to, decimals, unit, duration, registerCancel) {
+function animateNumber(node, from, to, decimals, unit, duration, registerCancel, finalText) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const format = (val) => `${val.toFixed(decimals)}${unit}`;
+  const endLabel = finalText !== undefined ? finalText : format(to);
   if (reduced || !Number.isFinite(from) || !Number.isFinite(to) || from === to) {
-    node.textContent = format(to);
+    node.textContent = endLabel;
     return;
   }
 
@@ -150,7 +152,7 @@ function animateNumber(node, from, to, decimals, unit, duration, registerCancel)
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
     const value = from + (to - from) * eased;
-    node.textContent = format(t >= 1 ? to : value);
+    node.textContent = t >= 1 ? endLabel : format(value);
     if (t < 1) {
       rafId = requestAnimationFrame(step);
     }
@@ -279,9 +281,18 @@ function buildInteractiveDeltaCard(d) {
     if (hasNumeric && animateFromOther) {
       const fromVal = prevMode === "before" ? d.beforeNum : d.afterNum;
       const toVal = mode === "before" ? d.beforeNum : d.afterNum;
-      animateNumber(liveNum, fromVal, toVal, d.decimals ?? 0, d.unit || "", 460, (c) => {
-        cancelAnim = c;
-      });
+      animateNumber(
+        liveNum,
+        fromVal,
+        toVal,
+        d.decimals ?? 0,
+        d.unit || "",
+        460,
+        (c) => {
+          cancelAnim = c;
+        },
+        mode === "before" ? d.before : d.after
+      );
     } else {
       liveNum.textContent = mode === "before" ? d.before : d.after;
     }
@@ -519,9 +530,14 @@ function openUpstreamGroupDialog(groupId) {
   }
   frag.appendChild(list);
 
+  const wasOpen = dialog.open;
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  if (!dialog.open) dialog.showModal();
+  if (wasOpen) {
+    document.getElementById("dialog-close-btn")?.focus();
+  } else {
+    dialog.showModal();
+  }
   body.scrollTop = 0;
 }
 
@@ -600,9 +616,14 @@ function openPrDialog(prId, { backGroupId } = {}) {
   linksRow.appendChild(ghBtn);
   frag.appendChild(linksRow);
 
+  const wasOpen = dialog.open;
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  if (!dialog.open) dialog.showModal();
+  if (wasOpen) {
+    document.getElementById("dialog-close-btn")?.focus();
+  } else {
+    dialog.showModal();
+  }
   body.scrollTop = 0;
 }
 
@@ -717,9 +738,14 @@ function openEngagementDialog(slug) {
 
   frag.appendChild(linksRow);
 
+  const wasOpen = dialog.open;
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  if (!dialog.open) dialog.showModal();
+  if (wasOpen) {
+    document.getElementById("dialog-close-btn")?.focus();
+  } else {
+    dialog.showModal();
+  }
   body.scrollTop = 0;
 }
 
@@ -738,9 +764,6 @@ function initHeroDeck() {
   const tabs = Array.from(deck.querySelectorAll(".deck-tab[data-deck-tab]"));
   const panels = Array.from(deck.querySelectorAll(".deck-panel[data-deck-panel]"));
   const indexEl = document.getElementById("deck-index");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  let deckTransition = null;
 
   const activateTab = (nextTab, focusTab = false) => {
     const key = nextTab.dataset.deckTab;
@@ -760,26 +783,7 @@ function initHeroDeck() {
       if (focusTab) nextTab.focus();
     };
 
-    if (typeof document.startViewTransition === "function" && !reduced.matches) {
-      if (deckTransition) {
-        deckTransition.skipTransition?.();
-        deckTransition = null;
-      }
-      document.documentElement.classList.add("is-filtering");
-      const vt = document.startViewTransition(apply);
-      deckTransition = vt;
-      vt.ready.catch(() => {});
-      vt.finished
-        .catch(() => {})
-        .finally(() => {
-          if (deckTransition === vt) {
-            deckTransition = null;
-            document.documentElement.classList.remove("is-filtering");
-          }
-        });
-    } else {
-      apply();
-    }
+    runFilterViewTransition(apply);
   };
 
   tabs.forEach((tab, idx) => {
@@ -951,9 +955,14 @@ function openProjectDialog(slug) {
   }
   frag.appendChild(linksRow);
 
+  const wasOpen = dialog.open;
   body.replaceChildren(frag);
   dialog.removeAttribute("data-closing");
-  if (!dialog.open) dialog.showModal();
+  if (wasOpen) {
+    document.getElementById("dialog-close-btn")?.focus();
+  } else {
+    dialog.showModal();
+  }
   body.scrollTop = 0;
 
   // Run one smooth Before -> After sweep right after the drawer enters
@@ -1030,7 +1039,6 @@ async function closeTopLayer(dialog) {
 function initFilters() {
   const buttons = Array.from(document.querySelectorAll(".filter-btn[data-filter]"));
   const cards = Array.from(document.querySelectorAll("#work-grid .work-card[data-cats]"));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const moveThumb = (activeBtn) => {
     for (const b of buttons) {
@@ -1049,23 +1057,13 @@ function initFilters() {
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const target = btn.dataset.filter || "all";
-      const applyFilter = () => {
+      runFilterViewTransition(() => {
         moveThumb(btn);
         for (const card of cards) {
           const cats = (card.dataset.cats || "").split(/\s+/);
           card.hidden = target !== "all" && !cats.includes(target);
         }
-      };
-
-      if (typeof document.startViewTransition === "function" && !reducedMotion.matches) {
-        document.documentElement.classList.add("is-filtering");
-        const vt = document.startViewTransition(applyFilter);
-        vt.finished.finally(() => {
-          document.documentElement.classList.remove("is-filtering");
-        });
-      } else {
-        applyFilter();
-      }
+      });
     });
   }
 }
@@ -1074,7 +1072,6 @@ function initUpstreamFilters() {
   const buttons = Array.from(document.querySelectorAll(".upstream-filter-btn[data-upstream-filter]"));
   const rows = Array.from(document.querySelectorAll("#upstream .ledger-row[data-upstream-cat]"));
   if (!buttons.length || !rows.length) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const moveThumb = (activeBtn) => {
     for (const b of buttons) {
@@ -1093,23 +1090,13 @@ function initUpstreamFilters() {
   for (const btn of buttons) {
     btn.addEventListener("click", () => {
       const target = btn.dataset.upstreamFilter || "all";
-      const applyFilter = () => {
+      runFilterViewTransition(() => {
         moveThumb(btn);
         for (const row of rows) {
           const cat = row.dataset.upstreamCat || "";
           row.hidden = target !== "all" && cat !== target;
         }
-      };
-
-      if (typeof document.startViewTransition === "function" && !reducedMotion.matches) {
-        document.documentElement.classList.add("is-filtering");
-        const vt = document.startViewTransition(applyFilter);
-        vt.finished.finally(() => {
-          document.documentElement.classList.remove("is-filtering");
-        });
-      } else {
-        applyFilter();
-      }
+      });
     });
   }
 }
@@ -1383,7 +1370,7 @@ function initCommandPalette() {
       sub: "Copy direct inquiry address to clipboard",
       meta: "Contact",
       keywords: "email contact mail hire contract",
-      run: () => navigator.clipboard?.writeText(PROFILE.email)
+      run: () => navigator.clipboard?.writeText(PROFILE.email)?.catch(() => {})
     }
   ];
 
@@ -1539,8 +1526,16 @@ function initCommandPalette() {
   document.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
+      const openDialog = document.querySelector("dialog[open]");
+      if (openDialog) openDialog.close();
       togglePopover(pop);
-      input.focus();
+      let isOpen = false;
+      try {
+        isOpen = pop.matches(":popover-open");
+      } catch {
+        isOpen = pop.classList.contains(":popover-open");
+      }
+      if (isOpen) input.focus();
       return;
     }
 

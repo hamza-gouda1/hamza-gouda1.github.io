@@ -112,7 +112,9 @@ export function toggleThemeWithTransition(originEl, clickEvent) {
     })
     .catch(() => {});
 
-  vt.finished.finally(() => {
+  vt.finished
+    .catch(() => {})
+    .finally(() => {
     persistThemeSideEffects(next);
     requestAnimationFrame(() => {
       document.documentElement.classList.remove("is-theme-switching");
@@ -500,4 +502,37 @@ export function setFormattedText(node, text) {
   appendFormattedText(frag, text);
   node.replaceChildren(frag);
   return node;
+}
+
+let activeFilterTransition = null;
+
+export function runFilterViewTransition(apply) {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition !== "function" || reduced) {
+    apply();
+    return;
+  }
+  if (activeFilterTransition) {
+    activeFilterTransition.skipTransition?.();
+    activeFilterTransition = null;
+  }
+  document.documentElement.classList.add("is-filtering");
+  let vt;
+  try {
+    vt = document.startViewTransition(apply);
+  } catch {
+    document.documentElement.classList.remove("is-filtering");
+    apply();
+    return;
+  }
+  activeFilterTransition = vt;
+  vt.ready.catch(() => {});
+  vt.finished
+    .catch(() => {})
+    .finally(() => {
+      if (activeFilterTransition === vt) {
+        activeFilterTransition = null;
+        document.documentElement.classList.remove("is-filtering");
+      }
+    });
 }

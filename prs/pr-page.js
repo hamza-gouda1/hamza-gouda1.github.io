@@ -1,5 +1,5 @@
 import { UPSTREAM_PRS } from "../data/prs.js";
-import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText } from "../ui-core.js";
+import { initThemeToggle, initSwipeNavigation, initNavRail, setFormattedText, runFilterViewTransition } from "../ui-core.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 let activeTraceCleanup = null;
@@ -380,17 +380,7 @@ function renderPage(prId, mode, pushHistory = false) {
 function switchMode(nextMode) {
   const { pr, mode } = readParams();
   if (mode === nextMode) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const apply = () => renderPage(pr.id, nextMode, true);
-  if (typeof document.startViewTransition === "function" && !reduced) {
-    document.documentElement.classList.add("is-filtering");
-    const vt = document.startViewTransition(apply);
-    vt.finished.finally(() => {
-      document.documentElement.classList.remove("is-filtering");
-    });
-  } else {
-    apply();
-  }
+  runFilterViewTransition(() => renderPage(pr.id, nextMode, true));
 }
 
 function initPrPage() {
