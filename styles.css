@@ -2976,15 +2976,6 @@ mark.cmd-hl {
   }
 }
 
-@media (max-width: 440px) {
-  .brand {
-    font-size: 16.5px;
-  }
-  .cv-pill {
-    padding: 6px 9px;
-  }
-}
-
 @media (max-width: 600px) {
   .container {
     width: calc(100vw - 28px);
@@ -3021,6 +3012,27 @@ mark.cmd-hl {
   }
   .cmd-footer-brand {
     display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 15.5px;
+    letter-spacing: -0.02em;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .cmd-trigger {
+    padding: 6px 8px;
+  }
+  .cv-pill {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 4px;
   }
 }
 
@@ -3953,6 +3965,10 @@ mark.cmd-hl {
 
 .ledger-card--interactive:hover .note-btn {
   background: light-dark(rgba(115, 83, 29, 0.15), rgba(198, 161, 91, 0.2));
+}
+
+.ledger-card--interactive span.note-btn {
+  pointer-events: none;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

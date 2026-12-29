@@ -96,6 +96,7 @@ export function toggleThemeWithTransition(originEl, clickEvent) {
     return;
   }
 
+  vt.updateCallbackDone?.catch(() => {});
   vt.ready
     .then(() => {
       document.documentElement.animate(
@@ -560,6 +561,7 @@ export function runFilterViewTransition(apply) {
     return;
   }
   activeFilterTransition = vt;
+  vt.updateCallbackDone?.catch(() => {});
   vt.ready.catch(() => {});
   vt.finished
     .catch(() => {})
