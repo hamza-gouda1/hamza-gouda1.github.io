@@ -740,6 +740,8 @@ function initHeroDeck() {
   const indexEl = document.getElementById("deck-index");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  let deckTransition = null;
+
   const activateTab = (nextTab, focusTab = false) => {
     const key = nextTab.dataset.deckTab;
     const idx = tabs.indexOf(nextTab);
@@ -759,11 +761,22 @@ function initHeroDeck() {
     };
 
     if (typeof document.startViewTransition === "function" && !reduced.matches) {
+      if (deckTransition) {
+        deckTransition.skipTransition?.();
+        deckTransition = null;
+      }
       document.documentElement.classList.add("is-filtering");
       const vt = document.startViewTransition(apply);
-      vt.finished.finally(() => {
-        document.documentElement.classList.remove("is-filtering");
-      });
+      deckTransition = vt;
+      vt.ready.catch(() => {});
+      vt.finished
+        .catch(() => {})
+        .finally(() => {
+          if (deckTransition === vt) {
+            deckTransition = null;
+            document.documentElement.classList.remove("is-filtering");
+          }
+        });
     } else {
       apply();
     }
