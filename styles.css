@@ -371,7 +371,7 @@ img {
   gap: 8px;
 }
 
-.nav-menu-btn {
+.pill-btn.nav-menu-btn {
   display: none;
 }
 
@@ -3083,7 +3083,7 @@ mark.cmd-hl {
   }
 }
 
-@media (max-width: 740px) {
+@media (max-width: 800px) {
   .header-inner {
     display: flex;
     justify-content: space-between;
@@ -3092,7 +3092,7 @@ mark.cmd-hl {
     padding: 6px 0;
     gap: 8px;
   }
-  .nav-menu-btn {
+  .pill-btn.nav-menu-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -303,7 +303,7 @@ export function initNavRail() {
       }
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 740 && header.classList.contains("is-nav-open")) {
+      if (window.innerWidth > 800 && header.classList.contains("is-nav-open")) {
         setMenuOpen(false);
       }
     });
