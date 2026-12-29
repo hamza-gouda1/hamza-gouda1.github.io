@@ -445,7 +445,19 @@
               <span class="telemetry-arrow">→</span>
               <span class="telemetry-after" data-count-from="208.2" data-count-to="20.23" data-count-decimals="2" data-count-suffix=" MiB">20.23 MiB</span>
             </div>
-            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 90.3%;"></div></div>
+            <svg class="telemetry-spark" viewBox="0 0 220 34" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="spark-asusius" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line class="spark-base" x1="4" y1="31" x2="216" y2="31"/>
+              <path class="spark-area" fill="url(#spark-asusius)" d="M 4 7 C 46 7, 74 8, 108 18 C 138 26, 168 27, 214 27 L 214 31 L 4 31 Z"/>
+              <path class="spark-line" d="M 4 7 C 46 7, 74 8, 108 18 C 138 26, 168 27, 214 27"/>
+              <circle class="spark-dot-start" cx="4" cy="7" r="2.5"/>
+              <circle class="spark-dot-end" cx="214" cy="27" r="3"/>
+            </svg>
             <div class="telemetry-foot mono">
               <span>Pure-Rust app · GPU stays asleep</span>
               <span class="telemetry-hint">
@@ -488,7 +500,19 @@
               <span class="telemetry-arrow">→</span>
               <span class="telemetry-after" data-count-from="7" data-count-to="100" data-count-decimals="0" data-count-suffix="%">100%</span>
             </div>
-            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 100%;"></div></div>
+            <svg class="telemetry-spark" viewBox="0 0 220 34" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="spark-rtw89" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line class="spark-base" x1="4" y1="31" x2="216" y2="31"/>
+              <path class="spark-area" fill="url(#spark-rtw89)" d="M 4 28 C 44 28, 72 27, 104 17 C 134 8, 164 6, 214 6 L 214 31 L 4 31 Z"/>
+              <path class="spark-line" d="M 4 28 C 44 28, 72 27, 104 17 C 134 8, 164 6, 214 6"/>
+              <circle class="spark-dot-start" cx="4" cy="28" r="2.5"/>
+              <circle class="spark-dot-end" cx="214" cy="6" r="3"/>
+            </svg>
             <div class="telemetry-foot mono">
               <span>Audio stopped cutting out (rtw89)</span>
               <span class="telemetry-hint">
@@ -533,7 +557,20 @@
               <span class="telemetry-arrow">→</span>
               <span class="telemetry-after" data-count-from="830" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
             </div>
-            <div class="telemetry-track"><div class="telemetry-fill" style="--fill: 61%;"></div></div>
+            <svg class="telemetry-spark" viewBox="0 0 220 34" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="spark-gaze" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line class="spark-base" x1="4" y1="31" x2="216" y2="31"/>
+              <line class="spark-floor" x1="4" y1="26" x2="216" y2="26"/>
+              <path class="spark-area" fill="url(#spark-gaze)" d="M 4 6 C 42 6, 66 14, 108 16 C 148 18, 174 23, 214 23 L 214 31 L 4 31 Z"/>
+              <path class="spark-line" d="M 4 6 C 42 6, 66 14, 108 16 C 148 18, 174 23, 214 23"/>
+              <circle class="spark-dot-start" cx="4" cy="6" r="2.5"/>
+              <circle class="spark-dot-end" cx="214" cy="23" r="3"/>
+            </svg>
             <div class="telemetry-foot mono">
               <span>Infrared login · 7 fixes merged upstream</span>
               <span class="telemetry-hint">
