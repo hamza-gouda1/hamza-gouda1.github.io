@@ -355,8 +355,15 @@ export function initNavRail() {
       nav.classList.remove("has-glider");
       return;
     }
-    nav.style.setProperty("--nx", `${target.offsetLeft}px`);
-    nav.style.setProperty("--nw", `${target.offsetWidth}px`);
+    const navRect = nav.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const cs = getComputedStyle(nav);
+    const bl = parseFloat(cs.borderLeftWidth) || 0;
+    const bt = parseFloat(cs.borderTopWidth) || 0;
+    nav.style.setProperty("--nx", `${(targetRect.left - navRect.left - bl).toFixed(2)}px`);
+    nav.style.setProperty("--ny", `${(targetRect.top - navRect.top - bt).toFixed(2)}px`);
+    nav.style.setProperty("--nw", `${targetRect.width.toFixed(2)}px`);
+    nav.style.setProperty("--nh", `${targetRect.height.toFixed(2)}px`);
     nav.classList.add("has-glider");
   };
 
@@ -408,6 +415,10 @@ export function initNavRail() {
       positionGlider(hoveredLink || activeLink);
     });
   });
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => positionGlider(hoveredLink || activeLink));
+  }
 
   if (activeLink) {
     requestAnimationFrame(() => positionGlider(activeLink));
