@@ -334,6 +334,41 @@ export function initNavRail() {
   const links = Array.from(nav.querySelectorAll("a"));
   if (!links.length) return;
 
+  const header = nav.closest(".site-header");
+  const menuBtn = document.getElementById("nav-menu-btn");
+  const setMenuOpen = (open) => {
+    if (!header || !menuBtn) return;
+    header.classList.toggle("is-nav-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  if (header && menuBtn) {
+    header.classList.add("has-mobile-menu");
+    menuBtn.addEventListener("click", () => {
+      setMenuOpen(!header.classList.contains("is-nav-open"));
+    });
+    for (const a of links) {
+      a.addEventListener("click", () => setMenuOpen(false));
+    }
+    document.addEventListener("click", (e) => {
+      if (!header.classList.contains("is-nav-open")) return;
+      if (e.target instanceof Node && !header.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("is-nav-open")) {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 740 && header.classList.contains("is-nav-open")) {
+        setMenuOpen(false);
+      }
+    });
+  }
+
   let glider = nav.querySelector(".nav-glider");
   if (!glider) {
     glider = document.createElement("span");

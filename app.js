@@ -101,7 +101,6 @@ function svgIcon(kind, className = "btn-icon", size = 14) {
   return svg;
 }
 
-let lastInspectedSlug = null;
 let dialogCleanupFns = [];
 
 function el(tag, className, text) {
@@ -173,20 +172,11 @@ function resetFilterIfHidden(targetEl) {
 }
 
 function setInspectedCard(slug) {
-  lastInspectedSlug = slug;
   for (const card of document.querySelectorAll("#work-grid .work-card")) {
-    const isMatch = Boolean(slug) && card.id === slug;
-    const cue = card.querySelector(".card-cue");
-    if (isMatch) {
+    if (Boolean(slug) && card.id === slug) {
       card.setAttribute("data-inspected", "true");
-      if (cue && cue.dataset.noteCue) {
-        cue.textContent = cue.dataset.noteCue;
-      }
     } else {
       card.removeAttribute("data-inspected");
-      if (cue && cue.dataset.defaultCue) {
-        cue.textContent = cue.dataset.defaultCue;
-      }
     }
   }
 }
@@ -1177,14 +1167,7 @@ function initDialog() {
   for (const trigger of document.querySelectorAll(".card-trigger[data-slug]")) {
     trigger.addEventListener("click", () => {
       const slug = trigger.dataset.slug;
-      const proj = FLAGSHIP_PROJECTS.find((p) => p.slug === slug);
-      if (!proj) return;
-      // Second press on an already-inspected card jumps straight to its Case Study
-      if (lastInspectedSlug === slug && proj.fieldNoteUrl) {
-        window.location.href = proj.fieldNoteUrl;
-        return;
-      }
-      openProjectDialog(slug);
+      if (slug) openProjectDialog(slug);
     });
   }
 
@@ -1232,26 +1215,46 @@ function initCursorSheen() {
   }
 }
 
-function initTelemetryPopovers() {
-  const triggers = Array.from(document.querySelectorAll(".telemetry-card[popovertarget]"));
-  for (const btn of triggers) {
-    const popId = btn.getAttribute("popovertarget");
-    const pop = popId ? document.getElementById(popId) : null;
-    if (!pop) continue;
+function initTelemetryNotes() {
+  const triggers = Array.from(document.querySelectorAll(".telemetry-card[data-telemetry-target]"));
+  const pairs = triggers
+    .map((btn) => {
+      const id = btn.dataset.telemetryTarget;
+      const note = id ? document.getElementById(id) : null;
+      return note ? { btn, note } : null;
+    })
+    .filter(Boolean);
+  if (!pairs.length) return;
 
-    pop.addEventListener("toggle", (e) => {
-      btn.setAttribute("aria-expanded", e.newState === "open" ? "true" : "false");
-    });
-
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      btn.addEventListener("click", () => togglePopover(pop));
+  const setOpen = (activePair, open) => {
+    for (const pair of pairs) {
+      const isOpen = open && pair === activePair;
+      pair.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      pair.note.hidden = !isOpen;
     }
+  };
+
+  for (const pair of pairs) {
+    pair.btn.addEventListener("click", () => {
+      const currentlyOpen = pair.btn.getAttribute("aria-expanded") === "true";
+      setOpen(pair, !currentlyOpen);
+    });
   }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openPair = pairs.find((p) => p.btn.getAttribute("aria-expanded") === "true");
+    if (!openPair) return;
+    const focusInside = openPair.note.contains(document.activeElement);
+    setOpen(openPair, false);
+    if (focusInside) openPair.btn.focus();
+  });
 
   for (const jump of document.querySelectorAll(".telemetry-jump[data-jump-project]")) {
     jump.addEventListener("click", () => {
-      const popId = jump.dataset.closePop;
-      if (popId) closePopover(document.getElementById(popId));
+      const noteId = jump.dataset.closeNote;
+      const owner = noteId ? pairs.find((p) => p.note.id === noteId) : null;
+      if (owner) setOpen(owner, false);
       const slug = jump.dataset.jumpProject;
       const card = slug ? document.getElementById(slug) : null;
       if (!card) return;
@@ -1597,7 +1600,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTelemetryCounterAnim();
   initHashReveal();
   initDialog();
-  initTelemetryPopovers();
+  initTelemetryNotes();
   initCursorSheen();
   initCommandPalette();
 });

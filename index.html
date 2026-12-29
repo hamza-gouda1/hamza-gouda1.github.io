@@ -51,7 +51,7 @@
         <span>Hamza Gouda</span><span class="brand-dot">.</span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary navigation">
+      <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="#work">
           <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
@@ -146,6 +146,13 @@
               </svg>
             </span>
           </span>
+        </button>
+        <button type="button" class="pill-btn nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg class="nav-menu-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line class="nm-line nm-line--1" x1="4" y1="7" x2="20" y2="7"/>
+            <line class="nm-line nm-line--2" x1="4" y1="12" x2="20" y2="12"/>
+            <line class="nm-line nm-line--3" x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
         </button>
       </div>
     </div>
@@ -413,7 +420,7 @@
     <section class="telemetry-strip" aria-label="Verified before and after benchmarks">
       <div class="container telemetry-grid">
         <div class="telemetry-slot">
-          <button type="button" class="telemetry-card" popovertarget="pop-asusius" aria-expanded="false">
+          <button type="button" class="telemetry-card" data-telemetry-target="explain-asusius" aria-controls="explain-asusius" aria-expanded="false">
             <div class="telemetry-head mono">
               <span class="telemetry-title-group">
                 <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -438,13 +445,13 @@
               </span>
             </div>
           </button>
-          <div id="pop-asusius" popover="auto" class="telemetry-popover" aria-labelledby="pop-asusius-title">
+          <div id="explain-asusius" class="telemetry-note" hidden aria-labelledby="pop-asusius-title">
             <p class="eyebrow" id="pop-asusius-title">Plain English · Asusius v1.7.0</p>
             <p class="pop-copy">
               Laptop control tools run quietly in the background all day — heavy ones eat hundreds of megabytes of RAM and accidentally wake the discrete GPU, draining battery. Rewriting Asusius from Python into pure Rust cut background memory by 98.2% and leaves the RTX GPU completely asleep when idle.
             </p>
             <div class="pop-actions">
-              <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-pop="pop-asusius">Inspect Project &darr;</button>
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-note="explain-asusius">Inspect Project &darr;</button>
               <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
@@ -455,7 +462,7 @@
         </div>
 
         <div class="telemetry-slot">
-          <button type="button" class="telemetry-card" popovertarget="pop-rtw89" aria-expanded="false">
+          <button type="button" class="telemetry-card" data-telemetry-target="explain-rtw89" aria-controls="explain-rtw89" aria-expanded="false">
             <div class="telemetry-head mono">
               <span class="telemetry-title-group">
                 <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -481,13 +488,13 @@
               </span>
             </div>
           </button>
-          <div id="pop-rtw89" popover="auto" class="telemetry-popover" aria-labelledby="pop-rtw89-title">
+          <div id="explain-rtw89" class="telemetry-note" hidden aria-labelledby="pop-rtw89-title">
             <p class="eyebrow" id="pop-rtw89-title">Plain English · Realtek rtw89 Kernel</p>
             <p class="pop-copy">
               On Linux laptops with Realtek RTL8852CE cards, Bluetooth headphones drop out whenever Wi-Fi gets busy because the Wi-Fi firmware silently ignores coexistence rules. I traced 35 out of 35 rejected commands, fixed the Linux kernel packet header, and restored 100% glitch-free audio under 25 Mbit/s Wi-Fi load.
             </p>
             <div class="pop-actions">
-              <button type="button" class="btn-primary telemetry-jump" data-jump-project="rtl8852ce-bt-coex" data-close-pop="pop-rtw89">Inspect Project &darr;</button>
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="rtl8852ce-bt-coex" data-close-note="explain-rtw89">Inspect Project &darr;</button>
               <a href="writing/rtw89-coex/" class="note-btn mono">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
@@ -498,7 +505,7 @@
         </div>
 
         <div class="telemetry-slot">
-          <button type="button" class="telemetry-card" popovertarget="pop-gaze" aria-expanded="false">
+          <button type="button" class="telemetry-card" data-telemetry-target="explain-gaze" aria-controls="explain-gaze" aria-expanded="false">
             <div class="telemetry-head mono">
               <span class="telemetry-title-group">
                 <svg class="telemetry-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -526,13 +533,13 @@
               </span>
             </div>
           </button>
-          <div id="pop-gaze" popover="auto" class="telemetry-popover" aria-labelledby="pop-gaze-title">
+          <div id="explain-gaze" class="telemetry-note" hidden aria-labelledby="pop-gaze-title">
             <p class="eyebrow" id="pop-gaze-title">Plain English · gaze-turbo</p>
             <p class="pop-copy">
               Linux infrared face unlock (like Windows Hello) used to freeze for over half a second on every login or sudo prompt. By reading raw infrared frames directly from the camera and keeping AI model sessions warm, I cut unlock time by 40% (near the ~296 ms physical camera floor) and merged 7 fixes upstream.
             </p>
             <div class="pop-actions">
-              <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-pop="pop-gaze">Inspect Project &darr;</button>
+              <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-note="explain-gaze">Inspect Project &darr;</button>
               <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
@@ -622,7 +629,7 @@
                   <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">v1.7.0</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <span class="card-cue mono">Inspect ↗</span>
                   <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
                     <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                     <span>Case Study</span>
@@ -656,7 +663,7 @@
                   <a href="https://github.com/hamza-gouda1/rtl8852ce-bt-coex/blob/main/docs/ROOT-CAUSE.md" target="_blank" rel="noopener" class="text-link">Root Cause</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <span class="card-cue mono">Inspect ↗</span>
                   <a href="writing/rtw89-coex/" class="note-btn mono">
                     <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                     <span>Case Study</span>
@@ -690,7 +697,7 @@
                   <a href="https://github.com/GunduLabs/gaze" target="_blank" rel="noopener" class="text-link">Upstream</a>
                 </div>
                 <div class="card-footer-right">
-                  <span class="card-cue mono" data-default-cue="Tap card to inspect" data-note-cue="Tap again for Study →">Tap card to inspect</span>
+                  <span class="card-cue mono">Inspect ↗</span>
                   <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
                     <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                     <span>Case Study</span>
@@ -920,9 +927,9 @@
         </div>
 
         <div class="field-notes-grid">
-          <article class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>35/35 Firmware Refusals in Realtek <code>rtw89</code></h3>
+              <h3><a href="writing/rtw89-coex/" class="card-trigger">35/35 Firmware Refusals in Realtek <code>rtw89</code></a></h3>
               <span class="badge mono">4 min</span>
             </div>
             <p class="card-summary">
@@ -930,17 +937,17 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">5 GHz 0–7% → 100% · 0 stalls</span>
-              <a href="writing/rtw89-coex/" class="note-btn mono">
+              <span class="note-btn mono" aria-hidden="true">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              </span>
             </div>
           </article>
 
-          <article class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Asusius in Pure Rust Without Waking <code>D3cold</code></h3>
+              <h3><a href="writing/asusius-rust-d3cold/" class="card-trigger">Asusius in Pure Rust Without Waking <code>D3cold</code></a></h3>
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
@@ -948,17 +955,17 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.7.0 · 2,689 tests</span>
-              <a href="writing/asusius-rust-d3cold/" class="note-btn mono">
+              <span class="note-btn mono" aria-hidden="true">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              </span>
             </div>
           </article>
 
-          <article class="ledger-card">
+          <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3>Cutting IR Face Unlock: 537 ms → 324 ms</h3>
+              <h3><a href="writing/gaze-turbo-v4l2/" class="card-trigger">Cutting IR Face Unlock: 537&nbsp;ms → 324&nbsp;ms</a></h3>
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
@@ -966,11 +973,11 @@
             </p>
             <div class="card-footer">
               <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 74.0 MB cgroup</span>
-              <a href="writing/gaze-turbo-v4l2/" class="note-btn mono">
+              <span class="note-btn mono" aria-hidden="true">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              </span>
             </div>
           </article>
         </div>
