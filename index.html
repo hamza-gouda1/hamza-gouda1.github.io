@@ -445,20 +445,33 @@
               <span class="telemetry-arrow">→</span>
               <span class="telemetry-after" data-count-from="208.2" data-count-to="20.23" data-count-decimals="2" data-count-suffix=" MiB">20.23 MiB</span>
             </div>
-            <span class="telemetry-spark-wrap" aria-hidden="true">
-              <svg class="telemetry-spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="spark-asusius" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/>
-                    <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line class="spark-base" x1="0" y1="31" x2="220" y2="31" vector-effect="non-scaling-stroke"/>
-                <path class="spark-area" fill="url(#spark-asusius)" d="M 0 7 C 44 7, 72 8, 108 18 C 140 26, 170 27, 220 27 L 220 31 L 0 31 Z"/>
-                <path class="spark-line" d="M 0 7 C 44 7, 72 8, 108 18 C 140 26, 170 27, 220 27" vector-effect="non-scaling-stroke"/>
-              </svg>
-              <span class="spark-dot spark-dot--start" style="--y: 20.6%;"></span>
-              <span class="spark-dot spark-dot--end" style="--y: 79.4%;"></span>
+            <span class="telemetry-viz telemetry-memory" aria-hidden="true">
+              <span class="mem-cells">
+                <span class="mem-cell mem-cell--used"></span>
+                <span class="mem-cell mem-cell--used"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+                <span class="mem-cell mem-cell--freed"></span>
+              </span>
+              <span class="mem-scale mono">
+                <span class="mem-scale-used">20.23 MiB active</span>
+                <span>90.3% freed · 0 B swap</span>
+              </span>
             </span>
             <div class="telemetry-foot mono">
               <span>Pure-Rust app · GPU stays asleep</span>
@@ -493,7 +506,7 @@
                   <path d="M8.5 16.05a6 6 0 0 1 7 0"/>
                   <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
                 </svg>
-                <span>Bluetooth Audio Under Wi-Fi</span>
+                <span>Bluetooth Audio Under Wi&#8209;Fi</span>
               </span>
               <span class="telemetry-delta">0 dropouts</span>
             </div>
@@ -502,36 +515,21 @@
               <span class="telemetry-arrow">→</span>
               <span class="telemetry-after" data-count-from="7" data-count-to="100" data-count-decimals="0" data-count-suffix="%">100%</span>
             </div>
-            <span class="telemetry-viz telemetry-signal" aria-hidden="true">
-              <span class="sig-group sig-group--drop">
-                <span class="sig-bar" style="--h: 24%;"></span>
-                <span class="sig-gap"></span>
-                <span class="sig-gap"></span>
-                <span class="sig-bar" style="--h: 34%;"></span>
-                <span class="sig-gap"></span>
-                <span class="sig-gap"></span>
-                <span class="sig-gap"></span>
-                <span class="sig-bar" style="--h: 20%;"></span>
-                <span class="sig-gap"></span>
+            <span class="telemetry-viz telemetry-coex" aria-hidden="true">
+              <span class="coex-zone coex-zone--clash">
+                <svg class="coex-wave coex-wave--wifi-clash" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M 0 17 Q 10 4, 20 17 T 40 17 T 60 17 T 80 17 T 100 17 T 120 17 T 140 17 T 160 17 T 180 17 T 200 17 T 220 17 T 240 17" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <svg class="coex-wave coex-wave--bt-clash" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M 0 17 Q 15 30, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17" vector-effect="non-scaling-stroke"/>
+                </svg>
               </span>
-              <span class="sig-divider"></span>
-              <span class="sig-group sig-group--lock">
-                <span class="sig-bar" style="--h: 46%;"></span>
-                <span class="sig-bar" style="--h: 74%;"></span>
-                <span class="sig-bar" style="--h: 58%;"></span>
-                <span class="sig-bar" style="--h: 88%;"></span>
-                <span class="sig-bar" style="--h: 64%;"></span>
-                <span class="sig-bar" style="--h: 94%;"></span>
-                <span class="sig-bar" style="--h: 60%;"></span>
-                <span class="sig-bar" style="--h: 82%;"></span>
-                <span class="sig-bar" style="--h: 52%;"></span>
-                <span class="sig-bar" style="--h: 90%;"></span>
-                <span class="sig-bar" style="--h: 68%;"></span>
-                <span class="sig-bar" style="--h: 78%;"></span>
-                <span class="sig-bar" style="--h: 54%;"></span>
-                <span class="sig-bar" style="--h: 84%;"></span>
-                <span class="sig-bar" style="--h: 62%;"></span>
-                <span class="sig-bar" style="--h: 72%;"></span>
+              <span class="coex-gate"><span class="coex-gate-dot"></span></span>
+              <span class="coex-zone coex-zone--sync">
+                <svg class="coex-wave coex-wave--harmony" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path class="coex-harmony-wifi" d="M 0 14.5 Q 15 5, 30 14.5 T 60 14.5 T 90 14.5 T 120 14.5 T 150 14.5 T 180 14.5 T 210 14.5 T 240 14.5" vector-effect="non-scaling-stroke"/>
+                  <path class="coex-harmony-bt" d="M 0 19.5 Q 15 10, 30 19.5 T 60 19.5 T 90 19.5 T 120 19.5 T 150 19.5 T 180 19.5 T 210 19.5 T 240 19.5" vector-effect="non-scaling-stroke"/>
+                </svg>
               </span>
             </span>
             <div class="telemetry-foot mono">

@@ -1615,6 +1615,24 @@ function initContact() {
   });
 }
 
+function initTelemetryWaveObserver() {
+  const waves = document.querySelectorAll(".telemetry-coex");
+  if (!waves.length) return;
+  if (typeof IntersectionObserver !== "function") {
+    for (const w of waves) w.classList.add("is-in-view");
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+      }
+    },
+    { threshold: 0.05 }
+  );
+  for (const w of waves) observer.observe(w);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle({
     faviconDark: "assets/favicon.svg",
@@ -1631,6 +1649,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initEngagementCards();
   initHeroMetrics();
   initTelemetryCounterAnim();
+  initTelemetryWaveObserver();
   initHashReveal();
   initDialog();
   initTelemetryNotes();
