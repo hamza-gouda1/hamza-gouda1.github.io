@@ -14,11 +14,10 @@ export const PROFILE = {
 };
 
 export const FILTER_CATEGORIES = [
-  { id: "all", label: "All Work (10)" },
-  { id: "systems", label: "Linux & Systems (6)" },
+  { id: "all", label: "All Work (9)" },
+  { id: "systems", label: "Systems & Embedded (7)" },
   { id: "desktop", label: "GNOME Desktop (4)" },
-  { id: "commercial", label: "Commercial Web (2)" },
-  { id: "research", label: "Private Research (2)" }
+  { id: "commercial", label: "Commercial Web (2)" }
 ];
 
 export const FLAGSHIP_PROJECTS = [
@@ -498,6 +497,46 @@ export const FLAGSHIP_PROJECTS = [
       "Type-safe Next.js 16 App Router application with Prisma ORM over PostgreSQL and automated regression coverage across workflow transitions.",
     links: [
       { label: "Discuss an Operations Dashboard", url: "mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" }
+    ]
+  },
+  {
+    slug: "k2501-carlauncher",
+    title: "K2501 Embedded Cockpit & Offline Map Engine",
+    version: "v2.9.0 · Physical Bench Pending",
+    isPrivate: true,
+    eyebrow: "Embedded Android 10 · Zero-Dep Java + Offline Map Compiler",
+    captionStat: "69 Java files / 17,484 LOC · 307 MB mmap .k2map · HMAC-SHA256 RFCOMM relay · 29.3 MiB emu PSS",
+    fieldNoteUrl: null,
+    pipeline: [
+      { label: "Offline Map Compiler", detail: "Pure-Java .osm.pbf compiler (native/map-pack) builds a single 307 MB memory-mapped .k2map binary covering all of Egypt." },
+      { label: "On-Device Search & Route", detail: "Renders vector tiles, indexes bilingual Arabic/English place names, and computes one-way-aware road routes with zero map SDKs." },
+      { label: "OEM BT Reverse Eng.", detail: "Disassembled the vendor Bluetooth daemon to exact file offsets (0x51186/0x53ab8) documenting AVRCP 1.3 and cover-art limits." },
+      { label: "HMAC-SHA256 SPP Relay", detail: "Companion phone app streams 2-stage progressive JPEGs over RFCOMM SPP with monotonic 13-digit ms anti-replay protection." },
+      { label: "GO/NO-GO Audit Gate", detail: "Backed by 18 Java host suites, 69 Python tests, 125 captures, and a formal NO-GO gate pending parked physical bench verification." }
+    ],
+    deltas: [],
+    summary:
+      "Zero-third-party-library native Android 10 infotainment launcher (69 Java files / 17,484 LOC) engineered for a 2 GB RAM / 1024×600 automotive head unit. Combines a custom pure-Java .osm.pbf to 307 MB memory-mapped .k2map all-Egypt offline map/Arabic-search/routing engine, vendor Bluetooth daemon reverse engineering (offsets 0x51186/0x53ab8), an HMAC-SHA256 progressive RFCOMM cover relay, and a 22-finding GO/NO-GO engineering audit.",
+    categories: ["systems"],
+    stack: ["Android 10 Java (0 deps)", "Offline .osm.pbf / mmap", "RFCOMM SPP + HMAC", "WAL SQLite Telemetry", "Mock-ADB Rollback", "69 Py + 18 Java Tests"],
+    metrics: [
+      { label: "Codebase", value: "69 files · 17,484 LOC" },
+      { label: "Offline Map Pack", value: "307 MB mmap .k2map" },
+      { label: "Emulator Median PSS", value: "29.3 MiB (Android 10)" },
+      { label: "Local Cover Cache", value: "Up to 5,000 covers" },
+      { label: "Automated Suites", value: "18 Java · 69 Python" },
+      { label: "Audit Status", value: "NO-GO (bench pending)" }
+    ],
+    highlights: [
+      "Built a pure-Java OpenStreetMap .osm.pbf compiler (native/map-pack) producing a single 307 MB memory-mapped .k2map binary with bilingual Arabic/English search and one-way-aware road-graph routing (zero map SDKs).",
+      "Reverse-engineered the vendor Bluetooth daemon to exact file offsets (0x51186 AVRCP 1.3 init, 0x53ab8 attribute-8 cover skip) and shipped a progressive 2-stage RFCOMM SPP artwork relay authenticated with HMAC-SHA256 and monotonic ms anti-replay.",
+      "Backed by 15 launcher + 3 companion Java host suites, 69 Python unit/rollback tests, SHA-256-pinned Android SDK CI, and a 22-finding audit with 125 before/after captures.",
+      "Honest hardware boundary: Android 10 emulator median PSS is 29.3 MiB, but formal status remains NO-GO for daily HOME promotion pending parked physical head-unit testing of non-root socket access and v2.9.0 offline map performance."
+    ],
+    architecture:
+      "Separates the offline .osm.pbf compiler, memory-mapped tile/place/road readers, WAL-mode SQLite GPS trip telemetry, and HMAC-authenticated companion phone relay with zero external runtime libraries (private repo; walkthrough on request).",
+    links: [
+      { label: "Request Architecture Walkthrough", url: "mailto:hraafat357@gmail.com?subject=K2501%20Embedded%20Architecture%20Walkthrough" }
     ]
   },
   {

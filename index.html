@@ -61,6 +61,15 @@
           </svg>
           <span>Work</span>
         </a>
+        <a href="#research">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="18" r="2.2"/>
+            <circle cx="18" cy="6" r="2.2"/>
+            <circle cx="18" cy="18" r="2.2"/>
+            <path d="M7.6 16.4 16.4 7.6M8.2 18h7.6M18 8.2v7.6"/>
+          </svg>
+          <span>Research</span>
+        </a>
         <a href="#writing">
           <svg class="nav-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/>
@@ -364,18 +373,18 @@
                 </button>
                 <button type="button" class="deck-row" data-deck-project="birdseye">
                   <div class="deck-row-top">
-                    <strong class="deck-row-title">Private AI Research</strong>
-                    <span class="deck-row-metric mono">Qwen3-4B · Neo4j Graph</span>
+                    <strong class="deck-row-title">Research &amp; Verification</strong>
+                    <span class="deck-row-metric mono">5,441 Tests · 2 Tracks</span>
                   </div>
-                  <p class="deck-row-sub">Essay scoring (225-essay benchmark) &amp; Arabic statutory retrieval</p>
+                  <p class="deck-row-sub">Pre-registered provenance &amp; bitemporal Arabic legal verification</p>
                   <div class="deck-row-meta mono">
-                    <span>LoRA SFT/KTO · Hybrid BM25</span>
+                    <span>BirdSeye · Lex Suprema</span>
                     <span class="deck-row-arrow" aria-hidden="true">↗</span>
                   </div>
                 </button>
                 <div class="deck-foot mono">
-                  <span>GNOME 46–49 · Next.js · Private Research</span>
-                  <button type="button" class="deck-foot-link" data-deck-filter="commercial">Filter Commercial Web →</button>
+                  <span>GNOME 46–49 · Next.js · Research</span>
+                  <a href="#research" class="deck-foot-link">Explore Research →</a>
                 </div>
               </div>
             </div>
@@ -545,10 +554,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Selected Engineering &amp; Research</p>
+            <p class="eyebrow">Selected Engineering</p>
             <h2 id="work-heading">Flagship Systems</h2>
             <p class="section-copy">
-              Linux systems utilities, kernel patches, GNOME Shell extensions, and clearly marked private research workspaces backed by reproducible local measurements.
+              Linux systems utilities, kernel patches, GNOME Shell extensions, embedded Android engineering, and shipped commercial web software backed by reproducible verification.
             </p>
           </div>
         </div>
@@ -561,14 +570,14 @@
               <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
               <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
             </svg>
-            <span>All Work (10)</span>
+            <span>All Work (9)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">
             <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="5 16 10 11 5 6"/>
               <line x1="12" y1="18" x2="19" y2="18"/>
             </svg>
-            <span>Linux &amp; Systems (6)</span>
+            <span>Systems &amp; Embedded (7)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">
             <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -585,13 +594,6 @@
               <circle cx="6.5" cy="7" r=".8" fill="currentColor" stroke="none"/>
             </svg>
             <span>Commercial Web (2)</span>
-          </button>
-          <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">
-            <svg class="filter-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="10.5" width="14" height="10" rx="2"/>
-              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
-            </svg>
-            <span>Private Research (2)</span>
           </button>
         </div>
 
@@ -780,58 +782,6 @@
             </div>
           </article>
 
-          <article id="birdseye" class="work-card" data-cats="research">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-birdseye.webp" type="image/webp">
-                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Private Research · Essay Scoring</span>
-                <span class="card-version">Private Repo</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
-              <p class="card-summary">
-                Private research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated across a pre-registered 225-essay benchmark and scorer agreement checks.
-              </p>
-              <p class="card-statline mono">Private research · Qwen3-4B SFT/KTO · 225-essay benchmark</p>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-
-          <article id="lex-suprema" class="work-card" data-cats="research">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
-                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Private Research · Arabic Legal Graph</span>
-                <span class="card-version">Private Repo</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
-              <p class="card-summary">
-                Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed statutory article IDs.
-              </p>
-              <p class="card-statline mono">Private research · Neo4j Graph · Hybrid Vector/BM25 · Article ID check</p>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-
           <article id="fabrika" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
               <span class="spec-big mono">91 + 2 Tests · 06:00 WAL</span>
@@ -851,7 +801,7 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="fabrika">Fabrika — B2B Wholesale Catalog</button></h3>
               <p class="card-summary">
-                Arabic RTL wholesale ordering catalog and admin CRUD portal with magic-byte upload checks, 3-channel WhatsApp routing, signed HttpOnly + CSRF auth, and automated daily SQLite WAL backups.
+                Arabic RTL wholesale ordering catalog and admin CRUD portal built on just 3 production dependencies with magic-byte upload sandboxing, 3-channel WhatsApp routing, scrypt + dual CSRF auth, CSV formula-injection neutralization, and Egyptian PDPL automated anonymization/erasure.
               </p>
               <div class="card-footer">
                 <div class="card-links">
@@ -864,14 +814,14 @@
 
           <article id="stage-hub" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
-              <span class="spec-big mono">300 Tests · 25 Staff</span>
+              <span class="spec-big mono">300 Tests · 34 Suites</span>
               <span class="spec-sub mono">Multi-Department Operations SaaS · 6 Departments</span>
               <div class="spec-chips mono">
                 <span class="spec-chip">Next.js 16</span>
                 <span class="spec-chip">React 19</span>
                 <span class="spec-chip">Prisma</span>
-                <span class="spec-chip">PostgreSQL</span>
-                <span class="spec-chip">Gmail Outbox</span>
+                <span class="spec-chip">Neon Postgres</span>
+                <span class="spec-chip">Vercel</span>
               </div>
             </div>
             <div class="card-body">
@@ -881,7 +831,7 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="stage-hub">Stage Hub — School Operations SaaS</button></h3>
               <p class="card-summary">
-                Operations dashboard serving 25 teachers across 6 departments: deadline tracking, drafted reminder workflows, Gmail outbox integration, and 300 automated regression tests.
+                Operations dashboard serving 25+ staff across 6 departments: fail-closed AI verification, Merit Sovereignty Guard, DB-enforced reminder idempotency, time-injected Cairo quiet hours, and Copy-for-ChatGPT reminder handoff behind an abstracted MailProvider interface.
               </p>
               <div class="card-footer">
                 <div class="card-links">
@@ -891,15 +841,170 @@
               </div>
             </div>
           </article>
+
+          <article id="k2501-carlauncher" class="work-card work-card--ledger work-card--wide" data-cats="systems">
+            <div class="card-spec-band">
+              <span class="spec-big mono">307 MB mmap · 17.5k LOC</span>
+              <span class="spec-sub mono">Zero-Dep Android 10 Infotainment · Offline Map &amp; BT Relay</span>
+              <div class="spec-chips mono">
+                <span class="spec-chip">Java 100% Zero-Dep</span>
+                <span class="spec-chip">Offline .osm.pbf</span>
+                <span class="spec-chip">HMAC-SHA256 SPP</span>
+                <span class="spec-chip">29.3 MiB Emu PSS</span>
+                <span class="spec-chip">69 Py + 18 Java Suites</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Embedded Android · Private Repo</span>
+                <span class="card-version">v2.9.0 · Physical Bench Pending</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="k2501-carlauncher">K2501 Embedded Cockpit &amp; Offline Map Engine</button></h3>
+              <p class="card-summary">
+                Zero-third-party-library native Android 10 launcher for a 2 GB RAM / 1024×600 automotive head unit. Built a pure-Java OpenStreetMap compiler producing a 307 MB memory-mapped all-Egypt map, bilingual Arabic/English search, and road-graph router; reverse-engineered the vendor Bluetooth daemon to isolate AVRCP Cover Art limits (offsets 0x51186/0x53ab8); and engineered an HMAC-SHA256 progressive RFCOMM artwork relay with anti-replay checks.
+              </p>
+              <p class="card-statline mono">Emulator: 29.3 MiB median PSS · 22-finding GO/NO-GO audit (NO-GO pending physical bench)</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=K2501%20Embedded%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div id="registries" class="registry-strip mono" aria-label="Published registries and audits">
           <a href="https://crates.io/crates/espial" target="_blank" rel="noopener" class="pill-btn">crates.io: espial</a>
+          <a href="https://glama.ai/mcp/servers/hamza-gouda1/espial" target="_blank" rel="noopener" class="pill-btn">Glama: Espial</a>
           <a href="https://serverdex.io/server/io-github-hamza-gouda1-asusius" target="_blank" rel="noopener" class="pill-btn">Serverdex #2/445 · Grade A</a>
           <a href="https://mcprush.com/hamza-gouda1/asusius-mcp" target="_blank" rel="noopener" class="pill-btn">mcprush · Grade A</a>
-          <a href="https://glama.ai/mcp/servers/hamza-gouda1/asusius" target="_blank" rel="noopener" class="pill-btn">Glama MCP</a>
+          <a href="https://glama.ai/mcp/servers/hamza-gouda1/asusius" target="_blank" rel="noopener" class="pill-btn">Glama: Asusius</a>
           <a href="https://mcpservers.org/servers/hamza-gouda1/asusius" target="_blank" rel="noopener" class="pill-btn">mcpservers.org</a>
           <a href="https://pypi.org/project/asusius/" target="_blank" rel="noopener" class="pill-btn">PyPI (0.3.4 archive)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="section deferred-section" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Research &amp; Verification Systems</p>
+            <h2 id="research-heading">Research</h2>
+            <p class="section-copy">
+              Pre-registered ML evaluation infrastructure, fail-closed verification architectures, and empirical hardware measurement protocols. Private research keeps raw data and unpublished manuscripts strictly off the public site; architecture and invariants are shared below.
+            </p>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article id="birdseye" class="work-card">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-birdseye.webp" type="image/webp">
+                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Pre-Publication · Research Architecture</span>
+                <span class="card-version">4,129 Tests</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
+              <p class="card-summary">
+                Local 8 GiB consumer-GPU essay-scoring architecture evolving from Qwen3-4B SFT/DPO/KTO LoRA exploration to frozen hidden-state linear probing (4B + 9B NF4). Enforces code-locked pre-registration, GPG AES-256 sealed holdouts, automated k-anonymity + complementary cell suppression, 22 SHA-pinned SQLite migrations, 7 mutation-tested invariants with an external <code>O_APPEND</code> audit anchor, and an anti-automation-bias FastAPI/Jinja review desk.
+              </p>
+              <div class="research-pills mono">
+                <span>4,129 passing tests</span>
+                <span>7 mutation-tested invariants</span>
+                <span>GPG AES-256 sealed holdouts</span>
+              </div>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="lex-suprema" class="work-card">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
+                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Private Architecture · Local-First</span>
+                <span class="card-version">1,312 Py Tests</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
+              <p class="card-summary">
+                Phase 3 local-first Arabic legal grounding and case-analysis workbench uniting single-PostgreSQL bitemporal evidence bundles with SQLite WAL matter workspaces. Drives a 9-stage observable SSE orchestrator (up to 250k-char Arabic RTL, <code>Last-Event-ID</code> replay), 7-tuple Layer-A deterministic + Layer-B semantic validation, a 7-gate publication policy with Ed25519 signed counsel rules, immutable <code>FactVersion</code> edit-preserving rebase, and Bubblewrap-sandboxed offline CI.
+              </p>
+              <div class="research-pills mono">
+                <span>1,312 Python + E2E tests</span>
+                <span>9-stage SSE orchestrator</span>
+                <span>7-tuple + Ed25519 gates</span>
+              </div>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="research-methods-grid">
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><a href="writing/rtw89-coex/" class="card-trigger"><code>rtw89</code> Coexistence Protocol</a></h3>
+              <span class="badge mono">Empirical</span>
+            </div>
+            <p class="card-summary">
+              5-gate run-validity discipline with automated 15 s A/B/A crossovers, a custom kernel HCI monitor recorder bypassing BlueZ <code>btmon</code> crashes, C2H <code>MREG</code> parser forensics, and explicit retraction of an earlier measurement artifact.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Linux kernel · 117 checks</span>
+              <span class="note-btn mono" aria-hidden="true">
+                <span>Case Study</span>
+                <span class="btn-arrow">&rarr;</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">Citation &amp; Provenance Tooling</button></h3>
+              <span class="badge mono">Reproducibility</span>
+            </div>
+            <p class="card-summary">
+              40-paper official BibTeX pipeline fetched from ACL Anthology and arXiv endpoints, paired with verbatim-quote claim checks against publisher records and scripted token-level source-line auditing before submission.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Pre-publication pipeline</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect dossier →</span>
+            </div>
+          </article>
+
+          <article class="ledger-card ledger-card--interactive">
+            <div class="ledger-head">
+              <h3><button type="button" class="card-trigger" data-slug="k2501-carlauncher">K2501 Embedded Audit</button></h3>
+              <span class="badge mono">GO / NO-GO</span>
+            </div>
+            <p class="card-summary">
+              22-finding empirical cockpit audit backed by 125 before/after captures, matched-process Android 10 emulator profiling (29.3 MiB median PSS), mock-ADB rollback suites, and an honest NO-GO gate pending physical bench verification.
+            </p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">125 captures · 69 Py tests</span>
+              <span class="card-cue mono" aria-hidden="true">Inspect dossier →</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>

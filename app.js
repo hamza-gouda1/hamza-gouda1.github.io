@@ -164,12 +164,14 @@ function animateNumber(node, from, to, decimals, unit, duration, registerCancel,
 
 function resetFilterIfHidden(targetEl) {
   if (!targetEl || !targetEl.hidden) return;
-  const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-  if (allBtn) {
-    allBtn.click();
-  } else {
-    targetEl.hidden = false;
+  if (targetEl.closest("#work-grid")) {
+    const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+    if (allBtn) {
+      allBtn.click();
+      return;
+    }
   }
+  targetEl.hidden = false;
 }
 
 function setInspectedCard(slug) {
@@ -1344,7 +1346,7 @@ function initCommandPalette() {
 
   const actions = [
     ...FLAGSHIP_PROJECTS.map((p) => ({
-      group: "Flagship Systems",
+      group: p.categories.includes("research") ? "Research & Verification" : "Flagship Systems",
       kind: "project",
       label: p.title,
       sub: p.eyebrow,
