@@ -221,7 +221,7 @@ img {
   border-bottom: 1px solid var(--rule);
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .site-header {
     background: var(--glass-bar-bg);
     -webkit-backdrop-filter: blur(12px) saturate(1.08);
@@ -849,7 +849,7 @@ h3 {
   padding: 16px 16px 14px;
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .hero-deck {
     background:
       linear-gradient(155deg, light-dark(rgba(115, 83, 29, 0.05), rgba(198, 161, 91, 0.07)) 0%, transparent 44%),
@@ -1576,11 +1576,18 @@ h3 {
   text-decoration-color: var(--accent);
 }
 
+.telemetry-spark-wrap {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 34px;
+  margin: 4px 0 10px;
+}
+
 .telemetry-spark {
   display: block;
   width: 100%;
-  height: 34px;
-  margin: 2px 0 10px;
+  height: 100%;
   color: var(--brass);
   overflow: visible;
 }
@@ -1602,7 +1609,6 @@ h3 {
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke-width 220ms ease;
 }
 
 .spark-area {
@@ -1610,14 +1616,28 @@ h3 {
   transition: opacity 220ms ease;
 }
 
-.spark-dot-start {
-  fill: var(--accent);
+.spark-dot {
+  position: absolute;
+  top: var(--y, 50%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.spark-dot-end {
-  fill: var(--brass);
-  stroke: var(--surface);
-  stroke-width: 1.5;
+.spark-dot--start {
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: translate(-15%, -50%);
+}
+
+.spark-dot--end {
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--brass);
+  border: 1.5px solid var(--surface);
+  transform: translate(15%, -50%);
 }
 
 .telemetry-card:hover .spark-area,
@@ -1673,7 +1693,7 @@ h3 {
   box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow);
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .telemetry-note {
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(10px) saturate(1.06);
@@ -2315,7 +2335,7 @@ dialog#detail-dialog {
   transition-behavior: allow-discrete;
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   dialog#detail-dialog {
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(14px) saturate(1.08);
@@ -2792,7 +2812,7 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
   transition-behavior: allow-discrete;
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   #cmd-palette {
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(14px) saturate(1.08);
@@ -3522,7 +3542,8 @@ mark.cmd-hl {
   .pr-chip,
   .card-cue,
   .main-nav a::after,
-  .sound-toggle {
+  .sound-toggle,
+  .spark-area {
     transition: none !important;
     animation: none !important;
   }

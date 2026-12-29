@@ -82,7 +82,7 @@ export function initThemeToggle({ faviconDark, faviconLight } = {}) {
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === "color-scheme") {
+    if (event.key === "color-scheme" || event.key === null) {
       const scheme =
         event.newValue === "light" || event.newValue === "dark"
           ? event.newValue
@@ -547,12 +547,18 @@ const SOUND_STORAGE_KEY = "portfolio-sound";
 const SVG_NS = "http://www.w3.org/2000/svg";
 let audioCtx = null;
 
-export function isSoundEnabled() {
+function readStoredSound() {
   try {
     return localStorage.getItem(SOUND_STORAGE_KEY) === "on";
   } catch {
     return false;
   }
+}
+
+let soundEnabled = readStoredSound();
+
+export function isSoundEnabled() {
+  return soundEnabled;
 }
 
 function getAudioContext() {
@@ -593,6 +599,18 @@ function strikeFeltNote(ctx, freq, delaySec, gainPeak, durationSec) {
   harmonicGain.connect(filter);
   filter.connect(env);
   env.connect(ctx.destination);
+
+  fundamental.onended = () => {
+    try {
+      fundamental.disconnect();
+      harmonic.disconnect();
+      harmonicGain.disconnect();
+      filter.disconnect();
+      env.disconnect();
+    } catch {
+      // Ignore already-disconnected nodes
+    }
+  };
 
   fundamental.start(start);
   harmonic.start(start);
@@ -638,6 +656,7 @@ function createSoundIcon() {
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");
   svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
 
   const cone = document.createElementNS(SVG_NS, "path");
   cone.setAttribute("d", "M11 5 6.5 9H3.5v6h3L11 19Z");
@@ -687,7 +706,8 @@ export function initSoundToggle() {
   syncState(isSoundEnabled());
 
   btn.addEventListener("click", () => {
-    const next = !isSoundEnabled();
+    const next = !soundEnabled;
+    soundEnabled = next;
     try {
       if (next) {
         localStorage.setItem(SOUND_STORAGE_KEY, "on");
@@ -704,8 +724,9 @@ export function initSoundToggle() {
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === SOUND_STORAGE_KEY) {
-      syncState(event.newValue === "on");
+    if (event.key === SOUND_STORAGE_KEY || event.key === null) {
+      soundEnabled = event.newValue === "on";
+      syncState(soundEnabled);
     }
   });
 
