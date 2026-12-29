@@ -583,8 +583,7 @@ export const FLAGSHIP_PROJECTS = [
     highlights: [
       "4,129 passing automated tests across capture-locked suites (1,395 tools/evalkit incl. 22 Chromium browser tests + 2,734 product), gated by ruff/pyright ratchets and SHA-pinned staged PII leak scanners.",
       "7 mutation-tested SQLite invariants (nullability asymmetry, static ban on silent default-fill, 3-hash run provenance, tamper-evident hash chain + external O_APPEND anchor, explicit parse_method, FK-independent identity triggers, final-state export gate) plus cross-epoch pooling guards.",
-      "Model & reproducibility pipeline on a single 8 GiB consumer GPU: frozen hidden-state linear probing (4B + 9B NF4, ~3.34 GiB peak) following earlier Qwen3-4B SFT/DPO/KTO LoRA exploration, GPG AES-256 sealed holdouts, and automated k-anonymity + complementary cell suppression.",
-      "Citation provenance companion pipeline: 40 verified BibTeX entries fetched from ACL Anthology / arXiv endpoints, verbatim claim audits against publisher records, and token-level source-line verification. (Zero student data or unpublished manuscript figures exposed.)"
+      "Model & reproducibility pipeline on a single 8 GiB consumer GPU: frozen hidden-state linear probing (4B + 9B NF4, ~3.34 GiB peak) following earlier Qwen3-4B SFT/DPO/KTO LoRA exploration, GPG AES-256 sealed holdouts, and automated k-anonymity + complementary cell suppression."
     ],
     architecture:
       "Separates frozen feature probing, GPG-sealed holdout evaluation, SHA-pinned SQLite WAL persistence with an external O_APPEND audit anchor, and a deliberately server-rendered anti-automation-bias human review desk (private data tree; methodology walkthrough on request).",
