@@ -206,11 +206,11 @@
             </div>
           </div>
 
-          <aside class="hero-deck" aria-label="Interactive engineering proof switcher">
+          <aside class="hero-deck" aria-label="Interactive engineering index">
             <div class="deck-chrome mono">
               <span class="deck-kicker">
                 <span class="deck-dot" aria-hidden="true"></span>
-                <span>Atelier Proof Index</span>
+                <span>Engineering Index</span>
               </span>
               <span class="deck-index" id="deck-index">01 / 04</span>
             </div>
@@ -263,7 +263,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" hidden>
+              <div class="deck-panel" id="deck-panel-upstream" role="tabpanel" aria-labelledby="deck-tab-upstream" data-deck-panel="upstream" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row deck-row--compact" data-deck-pr="gaze-1102">
                   <div class="deck-row-top">
                     <strong class="deck-row-title mono">gaze#1102 · Merged</strong>
@@ -298,7 +298,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" hidden>
+              <div class="deck-panel" id="deck-panel-ai" role="tabpanel" aria-labelledby="deck-tab-ai" data-deck-panel="ai" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row" data-deck-project="rtl8852ce-bt-coex">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">RTL8852CE Coex</strong>
@@ -338,7 +338,7 @@
                 </div>
               </div>
 
-              <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" hidden>
+              <div class="deck-panel" id="deck-panel-desktop" role="tabpanel" aria-labelledby="deck-tab-desktop" data-deck-panel="desktop" hidden inert aria-hidden="true">
                 <button type="button" class="deck-row" data-deck-project="hippocrene">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">Hippocrene v0.1.8</strong>
@@ -779,6 +779,58 @@
             </div>
           </article>
 
+          <article id="birdseye" class="work-card" data-cats="research">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-birdseye.webp" type="image/webp">
+                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Private Research · Essay Scoring</span>
+                <span class="card-version">Private Repo</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
+              <p class="card-summary">
+                Private research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated across a pre-registered 225-essay benchmark and scorer agreement checks.
+              </p>
+              <p class="card-statline mono">Private research · Qwen3-4B SFT/KTO · 225-essay benchmark</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="lex-suprema" class="work-card" data-cats="research">
+            <div class="card-media">
+              <picture>
+                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
+                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+            </div>
+            <div class="card-body">
+              <div class="card-meta mono">
+                <span>Private Research · Arabic Legal Graph</span>
+                <span class="card-version">Private Repo</span>
+              </div>
+              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
+              <p class="card-summary">
+                Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed statutory article IDs.
+              </p>
+              <p class="card-statline mono">Private research · Neo4j Graph · Hybrid Vector/BM25 · Article ID check</p>
+              <div class="card-footer">
+                <div class="card-links">
+                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
+                </div>
+                <span class="card-cue mono">Inspect ↗</span>
+              </div>
+            </div>
+          </article>
+
           <article id="fabrika" class="work-card work-card--ledger" data-cats="commercial">
             <div class="card-spec-band">
               <span class="spec-big mono">91 + 2 Tests · 06:00 WAL</span>
@@ -833,58 +885,6 @@
               <div class="card-footer">
                 <div class="card-links">
                   <a href="mailto:hraafat357@gmail.com?subject=Operations%20Dashboard%20Build" class="text-link">Scope SaaS Build</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-
-          <article id="birdseye" class="work-card" data-cats="research">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-birdseye.webp" type="image/webp">
-                <img src="assets/art-birdseye.jpg" alt="Warm walnut desk with handwritten essay sheets, fountain pen, and brass bullseye magnifier representing BirdSeye." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Private Research · Essay Scoring</span>
-                <span class="card-version">Private Repo</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="birdseye">BirdSeye</button></h3>
-              <p class="card-summary">
-                Private research workspace pairing versioned rubric/prompt hash provenance with Qwen3-4B SFT and KTO LoRA fine-tuning evaluated across a pre-registered 225-essay benchmark and scorer agreement checks.
-              </p>
-              <p class="card-statline mono">Private research · Qwen3-4B SFT/KTO · 225-essay benchmark</p>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=BirdSeye%20Architecture%20Walkthrough" class="text-link">Request Walkthrough</a>
-                </div>
-                <span class="card-cue mono">Inspect ↗</span>
-              </div>
-            </div>
-          </article>
-
-          <article id="lex-suprema" class="work-card" data-cats="research">
-            <div class="card-media">
-              <picture>
-                <source srcset="assets/art-lex-suprema.webp" type="image/webp">
-                <img src="assets/art-lex-suprema.jpg" alt="Warm mahogany study with brass balance scales and bound statutory volumes representing Lex Suprema." width="1200" height="750" loading="lazy" fetchpriority="low" decoding="async">
-              </picture>
-            </div>
-            <div class="card-body">
-              <div class="card-meta mono">
-                <span>Private Research · Arabic Legal Graph</span>
-                <span class="card-version">Private Repo</span>
-              </div>
-              <h3><button type="button" class="card-trigger" data-slug="lex-suprema">Lex Suprema</button></h3>
-              <p class="card-summary">
-                Private Arabic legal retrieval workspace over Egyptian statutes combining a Neo4j legislation graph, hybrid vector/BM25 search, cross-encoder reranking, and deterministic checks against indexed statutory article IDs.
-              </p>
-              <p class="card-statline mono">Private research · Neo4j Graph · Hybrid Vector/BM25 · Article ID check</p>
-              <div class="card-footer">
-                <div class="card-links">
-                  <a href="mailto:hraafat357@gmail.com?subject=Lex%20Suprema%20Demo%20Request" class="text-link">Request Demo</a>
                 </div>
                 <span class="card-cue mono">Inspect ↗</span>
               </div>
@@ -1293,7 +1293,7 @@
       <span><kbd class="cmd-keycap">↑↓</kbd> Navigate</span>
       <span><kbd class="cmd-keycap">↵</kbd> Open</span>
       <span><kbd class="cmd-keycap">/</kbd> Quick search</span>
-      <span class="cmd-footer-brand">Atelier Index</span>
+      <span class="cmd-footer-brand">Engineering Index</span>
     </div>
   </div>
 </body>

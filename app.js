@@ -766,7 +766,10 @@ function initHeroDeck() {
         tab.setAttribute("tabindex", selected ? "0" : "-1");
       });
       panels.forEach((panel) => {
-        panel.hidden = panel.dataset.deckPanel !== key;
+        const isHidden = panel.dataset.deckPanel !== key;
+        panel.hidden = isHidden;
+        panel.inert = isHidden;
+        panel.setAttribute("aria-hidden", isHidden ? "true" : "false");
       });
       if (indexEl && idx >= 0) {
         indexEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")}`;
