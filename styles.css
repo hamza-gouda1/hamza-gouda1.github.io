@@ -56,6 +56,10 @@
   --brass: light-dark(#73531D, #C6A15B);
   --rule: light-dark(rgba(26, 21, 19, 0.13), rgba(242, 236, 228, 0.11));
   --bar-bg: light-dark(rgba(246, 242, 234, 0.96), rgba(21, 17, 16, 0.96));
+  --glass-bg: light-dark(rgba(239, 233, 223, 0.80), rgba(28, 22, 21, 0.78));
+  --glass-bar-bg: light-dark(rgba(246, 242, 234, 0.84), rgba(21, 17, 16, 0.82));
+  --rim-highlight: light-dark(rgba(255, 255, 255, 0.72), rgba(242, 236, 228, 0.09));
+  --font-serif: "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, serif;
   --shadow: 0 20px 48px light-dark(rgba(26, 21, 19, 0.1), rgba(0, 0, 0, 0.46));
   --radius: 10px;
 }
@@ -215,6 +219,14 @@ img {
   z-index: 50;
   background: var(--bar-bg);
   border-bottom: 1px solid var(--rule);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .site-header {
+    background: var(--glass-bar-bg);
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
+  }
 }
 
 .scroll-progress {
@@ -772,6 +784,12 @@ h2 {
   line-height: 1.18;
 }
 
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+
 h3 {
   font-size: 19px;
   line-height: 1.28;
@@ -795,8 +813,8 @@ h3 {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(640px 420px at 78% 36%, light-dark(rgba(115, 83, 29, 0.08), rgba(198, 161, 91, 0.11)), transparent 68%),
-    radial-gradient(520px 360px at 14% 18%, light-dark(rgba(122, 31, 43, 0.055), rgba(122, 31, 43, 0.16)), transparent 65%);
+    radial-gradient(640px 420px at 78% 36%, light-dark(rgba(115, 83, 29, 0.09), rgba(198, 161, 91, 0.13)), transparent 68%),
+    radial-gradient(520px 360px at 14% 18%, light-dark(rgba(122, 31, 43, 0.065), rgba(122, 31, 43, 0.18)), transparent 65%);
 }
 
 .hero-inner {
@@ -826,9 +844,19 @@ h3 {
     linear-gradient(155deg, light-dark(rgba(115, 83, 29, 0.045), rgba(198, 161, 91, 0.06)) 0%, transparent 42%),
     var(--surface);
   box-shadow:
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.7), rgba(242, 236, 228, 0.09)),
+    inset 0 1px 0 var(--rim-highlight),
     0 22px 46px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.44));
   padding: 16px 16px 14px;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .hero-deck {
+    background:
+      linear-gradient(155deg, light-dark(rgba(115, 83, 29, 0.05), rgba(198, 161, 91, 0.07)) 0%, transparent 44%),
+      var(--glass-bg);
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
+  }
 }
 
 .hero-deck::before {
@@ -923,9 +951,9 @@ h3 {
   width: var(--tw, 0px);
   height: var(--th, 0px);
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 180ms ease;
 }
 
@@ -975,12 +1003,10 @@ h3 {
   flex-direction: column;
   gap: 8px;
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
   visibility: visible;
   transition:
-    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 240ms allow-discrete;
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 220ms allow-discrete;
 }
 
 .deck-panel .deck-foot {
@@ -992,14 +1018,6 @@ h3 {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-}
-
-.deck-panel[data-deck-pos="before"] {
-  transform: translate3d(-18px, 0, 0) scale(0.99);
-}
-
-.deck-panel[data-deck-pos="after"] {
-  transform: translate3d(18px, 0, 0) scale(0.99);
 }
 
 .deck-row {
@@ -1119,8 +1137,11 @@ h3 {
 }
 
 .hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: clamp(36px, 4.9vw, 56px);
-  line-height: 1.06;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
   max-width: 24ch;
   text-wrap: balance;
 }
@@ -1478,8 +1499,27 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), translate 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.telemetry-card::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--brass));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
 }
 
 .telemetry-card:hover,
@@ -1487,10 +1527,16 @@ h3 {
   border-color: var(--brass);
 }
 
+.telemetry-card:hover::after,
+.telemetry-card[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .telemetry-card:hover {
-    translate: 0 -2px;
-    box-shadow: 0 12px 26px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.34));
+    box-shadow:
+      inset 0 1px 0 var(--rim-highlight),
+      0 12px 28px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.32));
   }
 }
 
@@ -1608,7 +1654,15 @@ h3 {
   border: 1px solid var(--brass);
   background: var(--surface);
   color: var(--body);
-  box-shadow: var(--shadow);
+  box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .telemetry-note {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(1.06);
+    backdrop-filter: blur(10px) saturate(1.06);
+  }
 }
 
 .telemetry-note[hidden] {
@@ -1742,14 +1796,38 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
   overflow: hidden;
   cursor: pointer;
   view-transition-class: work-card-vt;
-  transition: border-color 0.2s ease, box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--brass));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
 }
 
 .work-card[data-inspected="true"] {
   border-color: var(--brass);
+}
+
+.work-card:hover::after,
+.work-card[data-inspected="true"]::after {
+  transform: scaleX(1);
 }
 
 /* Desktop brushed-brass cursor sheen (0% idle CPU, disabled on touch) */
@@ -1796,7 +1874,7 @@ h3 {
     repeating-linear-gradient(
       0deg,
       transparent 0 23px,
-      light-dark(rgba(26, 21, 19, 0.035), rgba(242, 236, 228, 0.035)) 23px 24px
+      light-dark(rgba(26, 21, 19, 0.02), rgba(242, 236, 228, 0.02)) 23px 24px
     );
 }
 
@@ -1805,12 +1883,24 @@ h3 {
 }
 
 .spec-title {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 2.1vw, 26px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.2vw, 28px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1.16;
   color: var(--ink);
+}
+
+.spec-title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--brass));
+  opacity: 0.82;
 }
 
 .spec-desc {
@@ -1980,11 +2070,12 @@ h3 {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .work-card:hover,
   .ledger-card:hover {
-    translate: 0 -3px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    box-shadow:
+      inset 0 1px 0 var(--rim-highlight),
+      0 12px 28px light-dark(rgba(26, 21, 19, 0.08), rgba(0, 0, 0, 0.32));
   }
   .work-card:hover .card-media img {
-    scale: 1.03;
+    scale: 1.02;
   }
 }
 
@@ -2003,7 +2094,7 @@ h3 {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  transition: scale 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: scale 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-body {
@@ -2085,7 +2176,10 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  transition: border-color 0.2s ease, box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 1px 0 var(--rim-highlight);
+  transition:
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ledger-card::after {
@@ -2099,7 +2193,7 @@ h3 {
   background: linear-gradient(180deg, var(--accent), var(--brass));
   transform: scaleY(0);
   transform-origin: 50% 0;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -2200,9 +2294,18 @@ dialog#detail-dialog {
   contain: layout style paint;
   opacity: 0;
   transition-property: opacity, translate, display, overlay;
-  transition-duration: 280ms;
+  transition-duration: 220ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-behavior: allow-discrete;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  dialog#detail-dialog {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
+    box-shadow: inset 1px 0 0 var(--rim-highlight), -22px 0 60px rgba(0, 0, 0, 0.48);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2237,7 +2340,7 @@ dialog#detail-dialog::backdrop {
   background: rgba(12, 9, 8, 0);
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 280ms;
+  transition-duration: 220ms;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
@@ -2265,8 +2368,11 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
 }
 
 #dialog-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: 24px;
   line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .dialog-body {
@@ -2665,9 +2771,18 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
   overflow: hidden;
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 200ms;
+  transition-duration: 220ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-behavior: allow-discrete;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  #cmd-palette {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    backdrop-filter: blur(14px) saturate(1.08);
+    box-shadow: inset 0 1px 0 var(--rim-highlight), var(--shadow);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2699,7 +2814,7 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
 #cmd-palette::backdrop {
   background: rgba(12, 9, 8, 0);
   transition-property: background-color, display, overlay;
-  transition-duration: 200ms;
+  transition-duration: 220ms;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
@@ -3326,6 +3441,8 @@ mark.cmd-hl {
   .ledger-row,
   .ledger-row::before,
   .ledger-card::after,
+  .work-card::after,
+  .telemetry-card::after,
   .svg-bar-row,
   .nav-glider,
   .celestial-orb,
@@ -3364,10 +3481,6 @@ mark.cmd-hl {
   .group-pr-card:hover {
     translate: none !important;
   }
-  .deck-panel[data-deck-pos="before"],
-  .deck-panel[data-deck-pos="after"] {
-    transform: none !important;
-  }
 }
 
 /* Long-form Engineering Postmortem Pages */
@@ -3396,6 +3509,9 @@ mark.cmd-hl {
 }
 
 .article-header h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
   font-size: clamp(1.85rem, 1.25rem + 2.4vw, 2.85rem);
   line-height: 1.14;
   text-wrap: balance;
@@ -3425,6 +3541,9 @@ mark.cmd-hl {
 }
 
 .article-body h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
   margin: 2.4rem 0 0.85rem;
   font-size: clamp(1.3rem, 1.05rem + 1vw, 1.65rem);
   line-height: 1.22;
@@ -3857,6 +3976,9 @@ mark.cmd-hl {
 }
 
 .pr-header h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
   font-size: clamp(1.75rem, 1.25rem + 2vw, 2.55rem);
   line-height: 1.15;
   text-wrap: balance;
