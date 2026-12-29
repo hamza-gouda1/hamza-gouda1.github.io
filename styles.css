@@ -2007,7 +2007,8 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin-bottom: 8px;
   font-size: 12px;
   color: var(--brass);
@@ -2018,6 +2019,8 @@ h3 {
   border: 1px solid var(--rule);
   border-radius: 5px;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-summary {
@@ -2132,6 +2135,11 @@ h3 {
   border-bottom: 1px solid var(--rule);
   flex-wrap: wrap;
   transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.ledger-row > :first-child {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .ledger-row::before {
@@ -3326,9 +3334,23 @@ mark.cmd-hl {
   .drawer-back-btn,
   .row-cue,
   .nav-menu-icon .nm-line,
-  .telemetry-chevron {
+  .telemetry-chevron,
+  .drawer-note-banner,
+  .article-toc a,
+  .pr-chip,
+  .card-cue,
+  .main-nav a::after {
     transition: none !important;
     animation: none !important;
+  }
+  .drawer-note-banner:hover,
+  .article-toc a:hover,
+  .article-toc a[aria-current="location"],
+  .pr-chip:hover,
+  .ledger-card--interactive:hover .card-cue,
+  .pipeline-chip:hover,
+  .ledger-row--interactive:hover .row-cue {
+    translate: none !important;
   }
   .deck-panel[data-deck-pos="before"],
   .deck-panel[data-deck-pos="after"] {
@@ -3468,9 +3490,18 @@ mark.cmd-hl {
 .table-wrap {
   margin: 1.35rem 0;
   overflow-x: auto;
+  scrollbar-width: thin;
   border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--surface);
+  background:
+    linear-gradient(to right, var(--surface) 30%, transparent),
+    linear-gradient(to left, var(--surface) 30%, transparent) 100% 0,
+    radial-gradient(farthest-side at 0 50%, light-dark(rgba(26, 21, 19, 0.14), rgba(0, 0, 0, 0.42)), transparent),
+    radial-gradient(farthest-side at 100% 50%, light-dark(rgba(26, 21, 19, 0.14), rgba(0, 0, 0, 0.42)), transparent) 100% 0;
+  background-color: var(--surface);
+  background-repeat: no-repeat;
+  background-size: 32px 100%, 32px 100%, 10px 100%, 10px 100%;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .article-table {
@@ -3589,12 +3620,14 @@ mark.cmd-hl {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
   margin-bottom: 5px;
 }
 
 .bench-label {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 13.5px;
   color: var(--body);
 }
@@ -3605,6 +3638,8 @@ mark.cmd-hl {
 }
 
 .bench-val {
+  flex-shrink: 0;
+  text-align: right;
   font-size: 13px;
   font-weight: 500;
   color: var(--ink);
@@ -4153,6 +4188,8 @@ mark.cmd-hl {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .row-cue {
@@ -4299,6 +4336,22 @@ mark.cmd-hl {
 }
 
 @media (max-width: 600px) {
+  .status-pill {
+    border-radius: 12px;
+    padding: 8px 12px;
+    gap: 5px 8px;
+  }
+  .status-sep {
+    display: none;
+  }
+  .ledger-row > :first-child {
+    flex-basis: 100%;
+  }
+  .ledger-row-end {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
   .pr-mode-bar {
     display: flex;
     width: 100%;
@@ -4312,8 +4365,8 @@ mark.cmd-hl {
   }
   .article-table th,
   .article-table td {
-    padding: 0.55rem 0.65rem;
-    font-size: 0.84rem;
+    padding: 0.48rem 0.55rem;
+    font-size: 0.8rem;
   }
   .tlv-grid {
     grid-template-columns: 1fr;

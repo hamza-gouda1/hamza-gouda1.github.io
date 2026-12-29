@@ -148,7 +148,7 @@
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
-            <span>Updated: 2026-12-28</span>
+            <span>Updated: 2026-12-29</span>
             <span>Repository: <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">gaze-turbo (v0.7.0 base)</a></span>
           </div>
         </header>
@@ -156,7 +156,7 @@
         <div class="article-layout">
           <div class="article-body">
             <p>
-              Every millisecond in a PAM authentication prompt feels twice as long because you're staring at a lock screen waiting for <code>sudo</code> to return. On my ASUS TUF Gaming F16 (<code>FX608JHR</code>, active-strobe IR camera <code>3277:0096</code> running <code>640×360 GREY @ 15.0 fps</code>), each frame is <code>66.7 ms</code> wide — yet stock <code>GunduLabs/gaze v0.6.1</code> spent <strong><code>537.3 ms</code></strong> on median PAM unlock while holding <strong><code>839.4 MiB</code></strong> virtual memory.
+              Every millisecond in a PAM authentication prompt feels twice as long because you're staring at a lock screen waiting for <code>sudo</code> to return. On my ASUS TUF Gaming F16 (<code>FX608JHR</code>, active-strobe IR camera <code>3277:0096</code> running <code>640×360 GREY @ 15.0 fps</code>), each frame is <code>66.7 ms</code> wide. Stock <code>GunduLabs/gaze v0.5.3</code> started at <strong><code>~830 ms</code></strong> and <strong><code>4.56 GiB</code></strong> VSZ (<code>65</code> threads); Stage 1 landed 5 upstream PRs to reach <code>v0.6.1</code> at <strong><code>537.3 ms</code></strong> PAM / <strong><code>839.4 MiB</code></strong> VSZ, and Stage 2's active-IR overlay on <code>v0.7.0</code> pushed unlock down to <strong><code>415.5 ms</code></strong> default PAM, <strong><code>325.0 ms</code></strong> 1-frame PAM, and <strong><code>324.0 ms</code></strong> warm CLI at <strong><code>269.7 MiB</code></strong> VSZ.
             </p>
 
             <figure class="bench-figure" aria-label="gaze-turbo two-stage latency and daemon VSZ benchmarks">
@@ -311,7 +311,7 @@
           <aside class="article-toc" aria-label="On this page">
             <p class="toc-kicker mono">Case Study · 5 min</p>
             <ol>
-              <li><a href="#baseline">1. Baseline &amp; Floor</a></li>
+              <li><a href="#baseline">1. Baseline &amp; Two-Stage Attribution</a></li>
               <li><a href="#upstream">2. 7 Merged Upstream PRs</a></li>
               <li><a href="#v070">3. Live v0.7.0 Numbers</a></li>
               <li><a href="#security">4. Security Trade-Offs</a></li>

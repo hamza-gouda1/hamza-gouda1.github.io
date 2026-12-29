@@ -2,8 +2,6 @@ import {
   PROFILE,
   FLAGSHIP_PROJECTS,
   WRITING_ARTICLES,
-  COMMERCIAL_WORK,
-  UPSTREAM_CONTRIBUTIONS,
   ENGAGEMENTS
 } from "./data/portfolio.js";
 import { UPSTREAM_PRS } from "./data/prs.js";
@@ -175,7 +173,7 @@ function resetFilterIfHidden(targetEl) {
 }
 
 function setInspectedCard(slug) {
-  for (const card of document.querySelectorAll("#work-grid .work-card")) {
+  for (const card of document.querySelectorAll(".work-card")) {
     if (Boolean(slug) && card.id === slug) {
       card.setAttribute("data-inspected", "true");
     } else {
@@ -1379,17 +1377,6 @@ function initCommandPalette() {
       keywords: `${pr.shortLabel} ${pr.repo} ${pr.title} ${pr.subsystem} ${pr.language} pr pull request`.toLowerCase(),
       run: () => openPrDialog(pr.id)
     })),
-    ...COMMERCIAL_WORK.filter((c) => !FLAGSHIP_PROJECTS.some((p) => p.slug === c.slug)).map((c) => ({
-      group: "Flagship Systems",
-      kind: "project",
-      label: c.title,
-      sub: c.stack,
-      meta: c.version,
-      keywords: `${c.title} ${c.stack}`.toLowerCase(),
-      run: () => {
-        document.getElementById(c.slug)?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
-      }
-    })),
     {
       group: "Quick Actions",
       kind: "theme",
@@ -1397,7 +1384,7 @@ function initCommandPalette() {
       sub: "Toggle instant Morning / Night color theme",
       meta: "Theme",
       keywords: "theme dark light espresso parchment morning night color switch",
-      run: () => toggleThemeWithTransition(document.getElementById("theme-toggle"))
+      run: () => toggleThemeWithTransition()
     },
     {
       group: "Quick Actions",
@@ -1463,7 +1450,7 @@ function initCommandPalette() {
     flatItems = [];
 
     const frag = document.createDocumentFragment();
-    const groupOrder = ["Flagship Systems", "Engineering Case Studies", "Upstream Pull Requests", "Quick Actions"];
+    const groupOrder = ["Flagship Systems", "Research & Verification", "Engineering Case Studies", "Upstream Pull Requests", "Quick Actions"];
     let uid = 0;
 
     for (const groupName of groupOrder) {
@@ -1621,8 +1608,6 @@ function initContact() {
       window.location.href = `mailto:${PROFILE.email}`;
     }
   });
-
-  void UPSTREAM_CONTRIBUTIONS;
 }
 
 document.addEventListener("DOMContentLoaded", () => {

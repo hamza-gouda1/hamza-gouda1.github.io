@@ -25,7 +25,9 @@ export const UPSTREAM_PRS = [
       "crates/gazed/src/daemon/config.rs",
       "crates/gazed/src/daemon/interface.rs",
       "crates/gazed/src/daemon/mod.rs",
-      "crates/gazed/src/daemon/verify.rs"
+      "crates/gazed/src/daemon/verify.rs",
+      "crates/gazed/src/main.rs",
+      "docs/src/guide/configuration.md"
     ],
     brief:
       "Cut the IR-only face-unlock daemon from 65 threads and 4.56 GiB virtual memory down to 8–10 threads and 261 MiB VSZ by sharing a single bounded ONNX Runtime thread pool and lazy-loading unused RGB and liveness models.",
@@ -145,7 +147,9 @@ export const UPSTREAM_PRS = [
       "crates/gaze-vision/src/camera/v4l2.rs",
       "crates/gaze-vision/src/face.rs",
       "crates/gazed/src/daemon/mod.rs",
-      "crates/gazed/src/daemon/verify.rs"
+      "crates/gazed/src/daemon/verify.rs",
+      "crates/gazed/src/main.rs",
+      "docs/src/guide/configuration.md"
     ],
     brief:
       "Added a direct Linux V4L2 `mmap` backend for monochrome `GREY` IR cameras, dropping camera open latency from ~267 ms (GStreamer pipeline) to ~1.6–2.0 ms and skipping ~691 KB BGR allocations on dark frames.",
@@ -762,7 +766,7 @@ export const UPSTREAM_PRS = [
     url: "https://github.com/uutils/coreutils/pull/17553",
     title: "rm: ignore missing entries removed concurrently under -f",
     category: "open",
-    statusBadge: "Open PR · Rebased",
+    statusBadge: "Open PR · 102/102 CI Green",
     language: "Rust",
     subsystem: "rm / Concurrency & WASI",
     diffStat: "+163 / -85",
@@ -785,7 +789,7 @@ export const UPSTREAM_PRS = [
       "Collected directory entries before unlinking in the non-Unix/WASI recursive fallback and re-scanned on `DirectoryNotEmpty`."
     ],
     verification:
-      "Open PR #17553 fixing issue #17541. Rebased by maintainer `@sylvestre` (`0d95b5e6`); `Run GNU tests (native)` passed with 0 failures.",
+      "Open PR #17553 fixing issue #17541. Rebased by maintainer `@sylvestre` (`0d95b5e6`); 102/102 CI checks green including `Run GNU tests (native)` with 0 failures.",
     flow: [
       { label: "Concurrent rm -rf", detail: "Another process removes a file or subdir between `readdir` and `unlink`." },
       { label: "Spurious NotFound", detail: "Unfiltered `NotFound` failed `--force` instead of matching GNU `rm` behavior." },

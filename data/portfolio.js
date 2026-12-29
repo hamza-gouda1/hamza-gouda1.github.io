@@ -524,13 +524,13 @@ export const FLAGSHIP_PROJECTS = [
     summary:
       "Zero-third-party-library native Android 10 infotainment launcher (69 Java files / 17,484 LOC) engineered for a 2 GB RAM / 1024×600 automotive head unit. Combines a custom pure-Java .osm.pbf to 307 MB memory-mapped .k2map all-Egypt offline map/Arabic-search/routing engine, vendor Bluetooth daemon reverse engineering (offsets 0x51186/0x53ab8), an HMAC-SHA256 progressive RFCOMM cover relay, and a 22-finding GO/NO-GO engineering audit.",
     categories: ["systems"],
-    stack: ["Android 10 Java (0 deps)", "Offline .osm.pbf / mmap", "RFCOMM SPP + HMAC", "WAL SQLite Telemetry", "Mock-ADB Rollback", "69 Py + 18 Java Tests"],
+    stack: ["Android 10 Java (0 deps)", "Offline .osm.pbf / mmap", "RFCOMM SPP + HMAC", "WAL SQLite Telemetry", "Mock-ADB Rollback", "69 Py Tests · 18 Java Suites"],
     metrics: [
       { label: "Codebase", value: "69 files · 17,484 LOC" },
       { label: "Offline Map Pack", value: "307 MB mmap .k2map" },
       { label: "Emulator Median PSS", value: "29.3 MiB (Android 10)" },
       { label: "Local Cover Cache", value: "Up to 5,000 covers" },
-      { label: "Automated Suites", value: "18 Java · 69 Python" },
+      { label: "Automated Checks", value: "69 Py Tests · 18 Java Suites" },
       { label: "Audit Status", value: "NO-GO (bench pending)" }
     ],
     highlights: [

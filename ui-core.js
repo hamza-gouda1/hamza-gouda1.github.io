@@ -67,9 +67,8 @@ export function initThemeToggle({ faviconDark, faviconLight } = {}) {
   if (faviconLight) faviconLightPath = faviconLight;
 
   const initialScheme = getEffectiveTheme();
-  document.documentElement.dataset.theme = initialScheme;
+  applyThemeDom(initialScheme);
   syncFavicon(initialScheme);
-  syncThemeButtonA11y(initialScheme);
 
   const toggleBtn = document.getElementById("theme-toggle");
   toggleBtn?.addEventListener("click", () => {
@@ -276,10 +275,55 @@ export function initNavRail() {
 
   const header = nav.closest(".site-header");
   const menuBtn = document.getElementById("nav-menu-btn");
+
+  let glider = nav.querySelector(".nav-glider");
+  if (!glider) {
+    glider = document.createElement("span");
+    glider.className = "nav-glider";
+    glider.setAttribute("aria-hidden", "true");
+    nav.prepend(glider);
+  }
+
+  let activeLink = links.find((a) => a.getAttribute("aria-current") === "page") || null;
+  let hoveredLink = null;
+  let resizeRaf = 0;
+
+  const isWrapped = () => {
+    if (links.length < 2) return false;
+    const firstTop = links[0].getBoundingClientRect().top;
+    return links.some((a) => Math.abs(a.getBoundingClientRect().top - firstTop) > 10);
+  };
+
+  const positionGlider = (target) => {
+    if (!target || isWrapped()) {
+      nav.classList.remove("has-glider");
+      return;
+    }
+    const navRect = nav.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    if (targetRect.width === 0 || targetRect.height === 0) {
+      nav.classList.remove("has-glider");
+      return;
+    }
+    const cs = getComputedStyle(nav);
+    const bl = parseFloat(cs.borderLeftWidth) || 0;
+    const bt = parseFloat(cs.borderTopWidth) || 0;
+    nav.style.setProperty("--nx", `${(targetRect.left - navRect.left - bl).toFixed(2)}px`);
+    nav.style.setProperty("--ny", `${(targetRect.top - navRect.top - bt).toFixed(2)}px`);
+    nav.style.setProperty("--nw", `${targetRect.width.toFixed(2)}px`);
+    nav.style.setProperty("--nh", `${targetRect.height.toFixed(2)}px`);
+    nav.classList.add("has-glider");
+  };
+
   const setMenuOpen = (open) => {
     if (!header || !menuBtn) return;
     header.classList.toggle("is-nav-open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      requestAnimationFrame(() => positionGlider(hoveredLink || activeLink));
+    } else if (window.innerWidth <= 800) {
+      nav.classList.remove("has-glider");
+    }
   };
 
   if (header && menuBtn) {
@@ -308,41 +352,6 @@ export function initNavRail() {
       }
     });
   }
-
-  let glider = nav.querySelector(".nav-glider");
-  if (!glider) {
-    glider = document.createElement("span");
-    glider.className = "nav-glider";
-    glider.setAttribute("aria-hidden", "true");
-    nav.prepend(glider);
-  }
-
-  let activeLink = links.find((a) => a.getAttribute("aria-current") === "page") || null;
-  let hoveredLink = null;
-  let resizeRaf = 0;
-
-  const isWrapped = () => {
-    if (links.length < 2) return false;
-    const firstTop = links[0].getBoundingClientRect().top;
-    return links.some((a) => Math.abs(a.getBoundingClientRect().top - firstTop) > 10);
-  };
-
-  const positionGlider = (target) => {
-    if (!target || isWrapped()) {
-      nav.classList.remove("has-glider");
-      return;
-    }
-    const navRect = nav.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const cs = getComputedStyle(nav);
-    const bl = parseFloat(cs.borderLeftWidth) || 0;
-    const bt = parseFloat(cs.borderTopWidth) || 0;
-    nav.style.setProperty("--nx", `${(targetRect.left - navRect.left - bl).toFixed(2)}px`);
-    nav.style.setProperty("--ny", `${(targetRect.top - navRect.top - bt).toFixed(2)}px`);
-    nav.style.setProperty("--nw", `${targetRect.width.toFixed(2)}px`);
-    nav.style.setProperty("--nh", `${targetRect.height.toFixed(2)}px`);
-    nav.classList.add("has-glider");
-  };
 
   const setActive = (link) => {
     activeLink = link;

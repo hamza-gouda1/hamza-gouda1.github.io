@@ -187,9 +187,9 @@ function renderSidebar(currentId, currentMode) {
   if (!sidebar) return;
 
   const groups = [
-    { key: "merged", title: "Merged Upstream (11)" },
-    { key: "open", title: "Open Engineering PRs (10)" },
-    { key: "listing", title: "Directory Listing (1)" }
+    { key: "merged", label: "Merged Upstream" },
+    { key: "open", label: "Open Engineering PRs" },
+    { key: "listing", label: "Directory Listing" }
   ];
 
   const frag = document.createDocumentFragment();
@@ -198,7 +198,7 @@ function renderSidebar(currentId, currentMode) {
     if (!items.length) continue;
 
     const section = el("div", "pr-sidebar-group");
-    section.appendChild(el("p", "pr-sidebar-kicker mono", grp.title));
+    section.appendChild(el("p", "pr-sidebar-kicker mono", `${grp.label} (${items.length})`));
 
     for (const pr of items) {
       const link = el("a", "pr-sidebar-item");
@@ -384,19 +384,21 @@ function switchMode(nextMode) {
 }
 
 function populateMobilePicker() {
+  const label = document.querySelector(".pr-mobile-picker-label");
+  if (label) label.textContent = `Jump to PR (${UPSTREAM_PRS.length})`;
   const select = document.getElementById("pr-mobile-select");
   if (!(select instanceof HTMLSelectElement)) return;
   const groups = [
-    { key: "merged", label: "Merged Upstream (11)" },
-    { key: "open", label: "Open Engineering PRs (10)" },
-    { key: "listing", label: "Directory Listing (1)" }
+    { key: "merged", label: "Merged Upstream" },
+    { key: "open", label: "Open Engineering PRs" },
+    { key: "listing", label: "Directory Listing" }
   ];
   const frag = document.createDocumentFragment();
   for (const grp of groups) {
     const items = UPSTREAM_PRS.filter((p) => p.category === grp.key);
     if (!items.length) continue;
     const optgroup = document.createElement("optgroup");
-    optgroup.label = grp.label;
+    optgroup.label = `${grp.label} (${items.length})`;
     for (const pr of items) {
       const opt = document.createElement("option");
       opt.value = pr.id;

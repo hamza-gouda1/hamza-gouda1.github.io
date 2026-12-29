@@ -167,6 +167,7 @@ def main() -> int:
         "gaze-turbo",
         "fabrika",
         "stage-hub",
+        "k2501-carlauncher",
     ]
     for slug in expected_slugs:
         if slug not in parser.ids:
