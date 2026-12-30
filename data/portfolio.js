@@ -27,7 +27,7 @@ export const FLAGSHIP_PROJECTS = [
     title: "Asusius",
     version: "v1.7.0",
     isPrivate: false,
-    eyebrow: "Pure-Rust Hardware Control · Direct /sys + USB HID + GTK4 + MCP",
+    eyebrow: "Pure-Rust Hardware · Direct /sys + GTK4 + MCP",
     captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,689 Rust · 1,025 GJS tests",
     fieldNoteUrl: "writing/asusius-rust-d3cold/",
     fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
@@ -551,7 +551,7 @@ export const FLAGSHIP_PROJECTS = [
     title: "BirdSeye",
     version: "Pre-Publication · Research Architecture",
     isPrivate: true,
-    eyebrow: "Research Architecture · Pre-Registered ML & Cryptographic Provenance",
+    eyebrow: "Pre-Registered ML & Cryptographic Provenance",
     captionStat: "4,129 passing tests · 22 SQLite migrations · 7 mutation-tested invariants · GPG AES-256 sealed holdouts",
     fieldNoteUrl: null,
     pipeline: [

@@ -57,6 +57,7 @@
   --rule: light-dark(rgba(26, 21, 19, 0.13), rgba(242, 236, 228, 0.11));
   --bar-bg: light-dark(rgba(246, 242, 234, 0.96), rgba(21, 17, 16, 0.96));
   --glass-bg: light-dark(rgba(239, 233, 223, 0.80), rgba(28, 22, 21, 0.78));
+  --dialog-glass-bg: light-dark(rgba(243, 238, 230, 0.94), rgba(28, 22, 21, 0.88));
   --glass-bar-bg: light-dark(rgba(246, 242, 234, 0.84), rgba(21, 17, 16, 0.82));
   --rim-highlight: light-dark(rgba(255, 255, 255, 0.72), rgba(242, 236, 228, 0.09));
   --font-serif: "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, serif;
@@ -172,6 +173,7 @@ code {
 }
 
 .ledger-head code,
+.research-card-title code,
 .article-header h1 code {
   font-size: 0.92em;
   color: var(--brass);
@@ -219,6 +221,12 @@ img {
   z-index: 50;
   background: var(--bar-bg);
   border-bottom: 1px solid var(--rule);
+  transition: opacity 180ms ease;
+}
+
+body:has(dialog#detail-dialog[open]:not([data-closing])) .site-header {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -719,6 +727,10 @@ img {
 .work-card,
 .ledger-card {
   scroll-margin-top: 84px;
+}
+
+#work {
+  scroll-margin-top: 92px;
 }
 
 /* Sections & Drafting-Table Swiss Rules */
@@ -2374,6 +2386,24 @@ h3 {
   gap: 18px;
 }
 
+.research-card-eyebrow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.research-card-title {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 1180px) and (min-width: 981px) {
+  .research-methods-grid .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
 .work-card:hover {
   border-color: var(--brass);
 }
@@ -2612,7 +2642,7 @@ dialog#detail-dialog {
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   dialog#detail-dialog {
-    background: var(--glass-bg);
+    background: var(--dialog-glass-bg);
     -webkit-backdrop-filter: blur(14px) saturate(1.08);
     backdrop-filter: blur(14px) saturate(1.08);
     box-shadow: inset 1px 0 0 var(--rim-highlight), -22px 0 60px rgba(0, 0, 0, 0.48);
@@ -2658,7 +2688,12 @@ dialog#detail-dialog::backdrop {
 
 dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
   background: rgba(12, 9, 8, 0.68);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:root[data-theme="light"] dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
+  background: rgba(26, 21, 19, 0.44);
 }
 
 @starting-style {
@@ -2676,6 +2711,19 @@ dialog#detail-dialog:where(:not([data-closing]))[open]::backdrop {
   padding: 22px 26px 16px;
   border-bottom: 1px solid var(--rule);
   flex-shrink: 0;
+}
+
+.dialog-head > div {
+  min-width: 0;
+  flex: 1;
+}
+
+#dialog-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  margin-bottom: 8px;
+  text-wrap: balance;
 }
 
 #dialog-title {
@@ -3815,6 +3863,7 @@ mark.cmd-hl {
   .article-toc a,
   .pr-chip,
   .card-cue,
+  .site-header,
   .main-nav a::after,
   .sound-toggle,
   .mem-cell--used,
