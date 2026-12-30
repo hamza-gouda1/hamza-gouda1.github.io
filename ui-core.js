@@ -122,9 +122,44 @@ function createSwipePill(directionClass, arrowText, labelText, arrowFirst) {
   bar.className = "swipe-pill-bar";
   track.appendChild(bar);
 
+  const hint = document.createElement("span");
+  hint.className = "swipe-pill-hint mono";
+  hint.textContent = "Swipe";
+
   pill.appendChild(content);
   pill.appendChild(track);
-  return pill;
+  pill.appendChild(hint);
+  return { pill, hint };
+}
+
+function isPinchZoomed() {
+  return Boolean(window.visualViewport && window.visualViewport.scale > 1.02);
+}
+
+function isViewportZoomedOrPannable() {
+  if (isPinchZoomed()) return true;
+  if (window.visualViewport && Math.abs(window.visualViewport.offsetLeft) > 1) return true;
+  if ((window.scrollX || 0) > 1) return true;
+  const docEl = document.documentElement;
+  if (docEl && docEl.scrollWidth > docEl.clientWidth + 2) return true;
+  return false;
+}
+
+function initViewportZoomGuard(onZoomChange) {
+  const sync = () => {
+    const zoomed = isPinchZoomed();
+    document.documentElement?.classList.toggle("is-pinch-zoomed", zoomed);
+    if (zoomed && typeof onZoomChange === "function") {
+      onZoomChange(true);
+    }
+  };
+  sync();
+  const vv = window.visualViewport;
+  if (vv) {
+    vv.addEventListener("resize", sync, { passive: true });
+    vv.addEventListener("scroll", sync, { passive: true });
+  }
+  window.addEventListener("pageshow", sync, { passive: true });
 }
 
 function hasScrollableHorizontalAncestor(target, deltaX) {
@@ -159,50 +194,118 @@ function hasOpenOverlay() {
 export function initSwipeNavigation() {
   if (!document.body || document.querySelector(".swipe-pill")) return;
 
-  const backPill = createSwipePill("swipe-pill--back", "←", "Back", true);
-  const forwardPill = createSwipePill("swipe-pill--forward", "→", "Forward", false);
+  const back = createSwipePill("swipe-pill--back", "←", "Back", true);
+  const forward = createSwipePill("swipe-pill--forward", "→", "Forward", false);
+  const backPill = back.pill;
+  const forwardPill = forward.pill;
   document.body.appendChild(backPill);
   document.body.appendChild(forwardPill);
 
-  const THRESHOLD = 110;
-  const RESET_MS = 180;
-  const COOLDOWN_MS = 700;
+  const START_MIN_DELTA = 3;
+  const START_AXIS_RATIO = 1.8;
+  const ACTIVE_MIN_DELTA = 0.4;
+  const DEADZONE = 18;
+  const THRESHOLD = 220;
+  const MAX_TRAVEL = Math.round(THRESHOLD * 1.25);
+  const RELEASE_IDLE_MS = 220;
+  const COOLDOWN_MS = 850;
+  const PINCH_COOLDOWN_MS = 450;
 
-  let accumX = 0;
-  let resetTimer = 0;
-  let triggerTimer = 0;
+  let gestureDir = 0; // -1 = Back (deltaX < 0), +1 = Forward (deltaX > 0)
+  let travel = 0;
+  let armed = false;
+  let releaseTimer = 0;
   let cooldownUntil = 0;
 
+  const clearPill = (entry) => {
+    entry.pill.classList.remove("is-visible", "is-ready", "is-dragging");
+    entry.pill.style.setProperty("--swipe-p", "0");
+    entry.hint.textContent = "Swipe";
+  };
+
   const hidePills = () => {
-    backPill.classList.remove("is-visible", "is-ready");
-    forwardPill.classList.remove("is-visible", "is-ready");
-    backPill.style.setProperty("--swipe-p", "0");
-    forwardPill.style.setProperty("--swipe-p", "0");
+    clearPill(back);
+    clearPill(forward);
   };
 
   const resetGesture = () => {
-    accumX = 0;
-    if (resetTimer) {
-      clearTimeout(resetTimer);
-      resetTimer = 0;
+    if (releaseTimer) {
+      clearTimeout(releaseTimer);
+      releaseTimer = 0;
     }
+    gestureDir = 0;
+    travel = 0;
+    armed = false;
     hidePills();
+  };
+
+  const commitOrCancel = () => {
+    releaseTimer = 0;
+    if (armed && gestureDir !== 0) {
+      const goingBack = gestureDir === -1;
+      cooldownUntil = Date.now() + COOLDOWN_MS;
+      gestureDir = 0;
+      travel = 0;
+      armed = false;
+      hidePills();
+      if (goingBack) {
+        window.history.back();
+      } else {
+        window.history.forward();
+      }
+      return;
+    }
+    resetGesture();
+  };
+
+  const scheduleRelease = () => {
+    if (releaseTimer) clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(commitOrCancel, RELEASE_IDLE_MS);
+  };
+
+  const renderPill = () => {
+    if (gestureDir === 0) {
+      hidePills();
+      return;
+    }
+    const effective = Math.max(0, travel - DEADZONE);
+    const progress = Math.min(1, effective / (THRESHOLD - DEADZONE));
+    const active = gestureDir === -1 ? back : forward;
+    const other = gestureDir === -1 ? forward : back;
+
+    clearPill(other);
+    if (progress <= 0) {
+      // Keep gestureDir locked until release so pulling back past 0 never flips direction.
+      clearPill(active);
+      return;
+    }
+
+    active.pill.classList.add("is-visible", "is-dragging");
+    active.pill.classList.toggle("is-ready", armed);
+    active.pill.style.setProperty("--swipe-p", progress.toFixed(3));
+    active.hint.textContent = armed ? "Release" : "Swipe";
   };
 
   window.addEventListener(
     "wheel",
     (e) => {
-      if (Date.now() < cooldownUntil) {
+      const now = Date.now();
+      if (e.ctrlKey) {
+        resetGesture();
+        cooldownUntil = Math.max(cooldownUntil, now + PINCH_COOLDOWN_MS);
         return;
       }
-      if (e.ctrlKey || e.metaKey || e.altKey || e.deltaMode !== 0) {
+      if (e.metaKey || e.altKey || e.deltaMode !== 0) {
         return;
       }
-      if (hasOpenOverlay()) {
+      if (isViewportZoomedOrPannable()) {
         resetGesture();
         return;
       }
-      if (hasScrollableHorizontalAncestor(e.target, e.deltaX)) {
+      if (now < cooldownUntil) {
+        return;
+      }
+      if (hasOpenOverlay() || hasScrollableHorizontalAncestor(e.target, e.deltaX)) {
         resetGesture();
         return;
       }
@@ -210,69 +313,50 @@ export function initSwipeNavigation() {
       const absX = Math.abs(e.deltaX);
       const absY = Math.abs(e.deltaY);
 
-      if (absX <= absY * 1.8 || absX < 2.5) {
-        if (absY > 6) {
-          resetGesture();
+      if (gestureDir === 0) {
+        if (absX < START_MIN_DELTA || absX <= absY * START_AXIS_RATIO) {
+          return;
         }
+        // Natural scroll true: swipe right -> deltaX < 0 (Back); swipe left -> deltaX > 0 (Forward)
+        e.preventDefault();
+        gestureDir = e.deltaX < 0 ? -1 : 1;
+        travel = Math.min(MAX_TRAVEL, absX);
+        armed = travel >= THRESHOLD;
+        renderPill();
+        scheduleRelease();
         return;
       }
 
-      // Natural scroll true: swipe right -> deltaX < 0 (Back); swipe left -> deltaX > 0 (Forward)
+      if (absY > 12 && absY > absX * 1.5) {
+        resetGesture();
+        return;
+      }
+
+      const signed = e.deltaX * gestureDir;
       e.preventDefault();
-
-      // If user reversed direction mid-gesture, start fresh
-      if (accumX !== 0 && Math.sign(e.deltaX) !== Math.sign(accumX)) {
-        accumX = 0;
-      }
-
-      accumX += e.deltaX;
-      const progress = Math.min(1, Math.abs(accumX) / THRESHOLD);
-      const goingBack = accumX < 0;
-      const activePill = goingBack ? backPill : forwardPill;
-      const otherPill = goingBack ? forwardPill : backPill;
-
-      otherPill.classList.remove("is-visible", "is-ready");
-      otherPill.style.setProperty("--swipe-p", "0");
-      activePill.classList.add("is-visible");
-      activePill.style.setProperty("--swipe-p", progress.toFixed(3));
-
-      if (resetTimer) clearTimeout(resetTimer);
-
-      if (Math.abs(accumX) >= THRESHOLD) {
-        cooldownUntil = Date.now() + COOLDOWN_MS;
-        activePill.classList.add("is-ready");
-        accumX = 0;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const holdMs = reduced ? 0 : 110;
-        if (triggerTimer) clearTimeout(triggerTimer);
-        const navigate = () => {
-          hidePills();
-          triggerTimer = 0;
-          if (goingBack) {
-            window.history.back();
-          } else {
-            window.history.forward();
-          }
-        };
-        if (holdMs === 0) {
-          navigate();
-        } else {
-          triggerTimer = setTimeout(navigate, holdMs);
+      if (Math.abs(signed) >= ACTIVE_MIN_DELTA) {
+        travel = Math.max(0, Math.min(MAX_TRAVEL, travel + signed));
+        armed = travel >= THRESHOLD;
+        renderPill();
+        // Refresh release timer on pullback (so slow undo never times out) and active push,
+        // while letting tiny sub-pixel forward inertia tails expire naturally.
+        if (signed <= -ACTIVE_MIN_DELTA || signed >= 1 || (!armed && signed >= ACTIVE_MIN_DELTA)) {
+          scheduleRelease();
         }
-        return;
       }
-
-      resetTimer = setTimeout(resetGesture, RESET_MS);
     },
     { passive: false }
   );
 
-  window.addEventListener("pagehide", () => {
-    if (triggerTimer) {
-      clearTimeout(triggerTimer);
-      triggerTimer = 0;
-    }
-    resetGesture();
+  initViewportZoomGuard((zoomed) => {
+    if (zoomed) resetGesture();
+  });
+
+  window.addEventListener("pagehide", resetGesture);
+  window.addEventListener("pageshow", resetGesture);
+  window.addEventListener("blur", resetGesture);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) resetGesture();
   });
 }
 
@@ -403,13 +487,17 @@ export function initNavRail() {
     positionGlider(activeLink);
   });
 
-  window.addEventListener("resize", () => {
+  const scheduleGlider = () => {
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = 0;
       positionGlider(hoveredLink || activeLink);
     });
-  });
+  };
+
+  window.addEventListener("resize", scheduleGlider);
+  window.visualViewport?.addEventListener("resize", scheduleGlider, { passive: true });
+  window.addEventListener("pageshow", scheduleGlider, { passive: true });
 
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => positionGlider(hoveredLink || activeLink));

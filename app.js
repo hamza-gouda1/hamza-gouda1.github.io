@@ -804,13 +804,15 @@ function initHeroDeck() {
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => positionGlider(activeTab));
   }
-  window.addEventListener("resize", () => {
+  const scheduleGlider = () => {
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = 0;
       positionGlider(activeTab);
     });
-  }, { passive: true });
+  };
+  window.addEventListener("resize", scheduleGlider, { passive: true });
+  window.visualViewport?.addEventListener("resize", scheduleGlider, { passive: true });
 
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
@@ -1239,6 +1241,12 @@ function initCursorSheen() {
     let raf = 0;
     let lastEvent = null;
     node.addEventListener("pointermove", (e) => {
+      if (
+        document.documentElement.classList.contains("is-pinch-zoomed") ||
+        (window.visualViewport && window.visualViewport.scale > 1.02)
+      ) {
+        return;
+      }
       lastEvent = e;
       if (raf) return;
       raf = requestAnimationFrame(() => {
