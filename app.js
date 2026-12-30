@@ -556,7 +556,7 @@ function openPrDialog(prId, { backGroupId } = {}) {
     frag.appendChild(backBtn);
   }
 
-  const deepUrl = `prs/?id=${encodeURIComponent(pr.id)}&mode=deep`;
+  const deepUrl = `/prs/?id=${encodeURIComponent(pr.id)}&mode=deep`;
   const banner = el("a", "drawer-note-banner");
   banner.href = deepUrl;
   const left = el("div", "");
