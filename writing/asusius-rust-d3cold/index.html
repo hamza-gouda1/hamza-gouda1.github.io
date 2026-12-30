@@ -21,7 +21,7 @@
   <title>Rewriting Asusius in Pure Rust Without Waking D3cold — Hamza Gouda</title>
   <meta
     name="description"
-    content="Case study on moving Asusius from a Python GUI (208.2 MiB private heap / 261.1 MiB RSS) to a 6-crate pure-Rust suite (v1.5.1 → v1.7.0): 20.23 MiB GUI Pss_Anon, 5.97 MiB live daemon RSS, zero /dev/nvidia* FDs, 967.1→93.4 MiB arena disk scan, and Standalone /sys + USB HID Aura."
+    content="Case study on moving Asusius from a Python GUI (208.2 MiB private heap / 261.1 MiB RSS) to a 6-crate pure-Rust suite (v1.5.1 → v1.8.0): 20.23 MiB GUI Pss_Anon (v1.7.0 local), 54.47 MiB RSS / 14.68 MiB Pss_Anon (v1.8.0 CI), 5.97 MiB live daemon RSS, zero /dev/nvidia* FDs, and 967.1→93.4 MiB arena disk scan."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
   <meta property="og:title" content="Rewriting Asusius in Pure Rust Without Waking D3cold">
   <meta
     property="og:description"
-    content="From 208.2 → 20.23 MiB GUI private heap (−90.3%, 0 B swap), 5.97 MiB live daemon RSS, 967.1→93.4 MiB arena disk scan, zero idle dGPU FDs, and Standalone Phase 2 in v1.7.0."
+    content="From 208.2 → 20.23 MiB GUI private heap (−90.3%, 0 B swap), 5.97 MiB live daemon RSS, 967.1→93.4 MiB arena disk scan, zero idle dGPU FDs, and Taste v2.1 cockpit polish in v1.8.0."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/asusius-rust-d3cold/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/asusius-ui.jpg">
@@ -144,12 +144,12 @@
           <p class="eyebrow">Engineering Case Study &middot; Rust &amp; GTK4 &middot; 5 min read</p>
           <h1>Replacing a Python Hardware UI with Pure Rust Without Waking an NVIDIA dGPU from <code>D3cold</code></h1>
           <p class="article-subtitle">
-            From a Python GUI (<code>261.1 MiB</code> RSS / <code>208.2 MiB</code> private heap) to a 6-crate pure-Rust suite (<code>v1.5.1 → v1.7.0</code>): <code>20.23 MiB</code> GUI <code>Pss_Anon</code> (<code>0 B</code> swap), <code>5.97 MiB</code> live daemon <code>VmRSS</code> (<code>v1.5.8</code>), zero <code>/dev/nvidia*</code> FDs, a <code>967.1 → 93.4 MiB</code> arena disk scan, and direct <code>/sys</code> + USB HID Aura.
+            From a Python GUI (<code>261.1 MiB</code> RSS / <code>208.2 MiB</code> private heap) to a 6-crate pure-Rust suite (<code>v1.5.1 → v1.8.0</code>): <code>20.23 MiB</code> GUI <code>Pss_Anon</code> (<code>0 B</code> swap, matched local baseline), <code>5.97 MiB</code> live daemon <code>VmRSS</code> (<code>v1.5.8</code>), zero <code>/dev/nvidia*</code> FDs, a <code>967.1 → 93.4 MiB</code> arena disk scan, and direct <code>/sys</code> + USB HID Aura.
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
             <span>Updated: 2026-12-29</span>
-            <span>Repository: <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">asusius v1.7.0</a></span>
+            <span>Repository: <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">asusius v1.8.0</a></span>
           </div>
         </header>
 
@@ -214,7 +214,7 @@
 
             <h2 id="smaps">2. Measuring with <code>smaps_rollup</code>, Not Wishes</h2>
             <p>
-              Every binary in the <code>v1.7.0</code> release build (<code>cargo build --release --workspace</code>) is compact and isolated:
+              Every binary in the <code>v1.8.0</code> release build (<code>cargo build --release --workspace</code>) is compact and isolated:
             </p>
 
             <div class="table-wrap">
@@ -229,7 +229,7 @@
                 <tbody>
                   <tr>
                     <td><code>asusiusd</code></td>
-                    <td><code>4.02 MiB</code> (<code>v1.7.0</code>)</td>
+                    <td><code>4.01 MiB</code> (<code>v1.8.0</code>)</td>
                     <td><code>5.97 MiB</code> live <code>VmRSS</code> (<code>3.64 MiB</code> PSS, <code>0.56 MiB</code> <code>Pss_Anon</code>, <code>v1.5.8</code>), <code>0 kB</code> swap, <code>0.033%</code> idle CPU</td>
                   </tr>
                   <tr>
@@ -239,13 +239,13 @@
                   </tr>
                   <tr>
                     <td><code>asusius</code> CLI / MCP</td>
-                    <td><code>4.86 MiB</code> (<code>v1.7.0</code>)</td>
+                    <td><code>4.86 MiB</code> (<code>v1.8.0</code>)</td>
                     <td><code>0.62 ms</code> <code>--version</code> (<strong>124.5×</strong>), <code>1.00 ms</code> MCP init (<strong>58.4×</strong>), 24-tool hardened MCP</td>
                   </tr>
                   <tr>
                     <td><code>asusius-gui</code></td>
-                    <td><code>6.52 MiB</code>, 21 pages</td>
-                    <td><code>v1.7.0</code>: <code>73.79 MiB</code> RSS / <code>37.00 MiB</code> PSS / <code>20.23 MiB</code> <code>Pss_Anon</code>; <code>105/105</code> Mutter QA (5 viewports)</td>
+                    <td><code>6.54 MiB</code>, 21 pages</td>
+                    <td><code>v1.8.0</code> CI: <code>54.47 MiB</code> RSS / <code>38.82 MiB</code> PSS / <code>14.68 MiB</code> <code>Pss_Anon</code>; <code>v1.7.0</code> local: <code>20.23 MiB</code> <code>Pss_Anon</code>; <code>105/105</code> Mutter QA</td>
                   </tr>
                 </tbody>
               </table>
@@ -263,12 +263,12 @@
               In <code>v1.5.4</code>, replacing <code>jwalk</code> + <code>rayon</code> with a single-thread iterative DFS scanner backed by a contiguous <code>name_arena: String</code>, flat CSR <code>children_pool: Vec&lt;u32&gt;</code>, and capped <code>16,384</code>-entry <code>CompactHog</code> table eliminated per-directory path cloning and persistent worker arenas — dropping 9 crates from <code>Cargo.lock</code> and bringing live <code>/</code> scans (<code>2.56M</code> inodes) from <strong><code>967.1 MiB</code> <code>VmHWM</code></strong> down to <strong><code>93.4 MiB</code></strong> (settling back to <code>75.0 MiB</code> after <code>StoragePage</code> parks).
             </p>
 
-            <h2 id="v170">4. From <code>v1.5.1</code> to <code>v1.7.0</code>: Standalone <code>/sys</code> &amp; USB HID Aura</h2>
+            <h2 id="v180">4. From <code>v1.5.1</code> to <code>v1.8.0</code>: Standalone <code>/sys</code> &amp; Cockpit Polish</h2>
             <ul>
               <li><strong>Standalone Phase 1 &amp; 2:</strong> <code>asusd</code> is now strictly optional on Linux <code>6.12+</code>. Profiles, 8-point fan curves, battery thresholds, expanded <code>asus-armoury</code> attributes, and direct USB HID Aura packets (<code>hid.rs</code>, excluding LampArray PID <code>0x19B6</code>) work directly via <code>/sys</code>, least-privilege <code>99-asusius.rules</code> udev rules, and the <code>321 KiB</code> <code>forbid(unsafe_code)</code> helper.</li>
               <li><strong>Rebootless GPU Switching:</strong> Primary <code>OpenGamingCollective/cardwire</code> backend with automatic fallback to legacy <code>supergfxd</code>.</li>
               <li><strong>Passive Gestures &amp; Telemetry Accuracy:</strong> Read-only <code>evdev</code> MT Protocol B 4/5-finger touchpad gesture engine (<code>0.00%</code> idle CPU, zero <code>EVIOCGRAB</code>, 20 bindings) and <strong>44/44</strong> independent telemetry cross-checks (catching ~450 MiB NVML v1 driver-reservation distortion via <code>nvmlDeviceGetMemoryInfo_v2</code>).</li>
-              <li><strong>Updates &amp; Packaging Parity:</strong> Added <code>dnf4</code>/<code>dnf5</code>, <code>pacman</code>, and <code>zypper</code> (with DOCTYPE/ENTITY rejection), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, <code>sysusers.d</code> parity, SLSA v1 attested <code>.deb</code> releases, <strong><code>2,689</code> Rust tests</strong>, and <strong><code>1,025</code> GJS assertions</strong> across 7 suites.</li>
+              <li><strong>Cockpit UI &amp; Updates Parity (<code>v1.8.0</code>):</strong> Full-width baseline-anchored Dashboard sparklines, segmented <code>MemoryAllocationRack</code>, balanced <code>Temperatures</code> hero with sleeping <code>D3cold</code> thermal rail, Couture Quiet specular rims, Morning parchment parity, session D-Bus uninstall guards, <code>dnf4</code>/<code>dnf5</code>/<code>pacman</code>/<code>zypper</code> updates, 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, SLSA v1 attested <code>.deb</code> releases, <strong><code>2,707</code> Rust tests</strong>, and <strong><code>1,025</code> GJS assertions</strong> across 7 suites.</li>
             </ul>
 
             <div class="article-callout">
@@ -279,7 +279,7 @@
 
             <h2 id="links">Links &amp; Methodology</h2>
             <ul>
-              <li><a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">Release v1.7.0 (SLSA-attested .deb)</a></li>
+              <li><a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.8.0" target="_blank" rel="noopener" class="text-link">Release v1.8.0 (SLSA-attested .deb)</a></li>
               <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener" class="text-link">Performance Methodology (PERFORMANCE.md)</a></li>
               <li><a href="https://github.com/hamza-gouda1/asusius/blob/main/docs/INSTALL.md" target="_blank" rel="noopener" class="text-link">Install &amp; Distro Packages (INSTALL.md)</a></li>
             </ul>
@@ -291,7 +291,7 @@
               <li><a href="#d3cold">1. D3cold Isolation</a></li>
               <li><a href="#smaps">2. smaps_rollup Footprint</a></li>
               <li><a href="#arena">3. Arena Disk Scanner</a></li>
-              <li><a href="#v170">4. v1.5.1 → v1.7.0</a></li>
+              <li><a href="#v180">4. v1.5.1 → v1.8.0</a></li>
               <li><a href="#links">Links &amp; Methodology</a></li>
             </ol>
           </aside>

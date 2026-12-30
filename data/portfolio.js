@@ -25,15 +25,15 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.7.0",
+    version: "v1.8.0",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware · Direct /sys + GTK4 + MCP",
-    captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,689 Rust · 1,025 GJS tests",
+    captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,707 Rust · 1,025 GJS tests",
     fieldNoteUrl: "writing/asusius-rust-d3cold/",
     fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
     fieldNoteReadTime: "5 min read",
-    tryLabel: "Install Latest Release (GitHub v1.7.0 .deb)",
-    tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.7.0/asusius_1.7.0_amd64.deb && sudo apt install ./asusius_1.7.0_amd64.deb",
+    tryLabel: "Install Latest Release (GitHub v1.8.0 .deb)",
+    tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.8.0/asusius_1.8.0_amd64.deb && sudo apt install ./asusius_1.8.0_amd64.deb",
     tryNote: "SLSA v1 attested .deb from GitHub Releases. Preview safely without ASUS hardware via ASUSIUS_FAKE_WORLD=1 asusius-gui.",
     pipeline: [
       { label: "GTK4 / Adwaita", detail: "21-page pure-Rust reactive UI (Cairo default, MAX_LIVE_PAGES=2 LRU) isolated from QA harness code (--features qa)." },
@@ -55,7 +55,7 @@ export const FLAGSHIP_PROJECTS = [
         unit: " MiB",
         note: "−90.3% Pss_Anon · 0 B swap",
         beforeExplain: "The earlier Python + PyGObject GUI (v0.4.0 Cairo) held 261.1 MiB RSS, 208.2 MiB private heap, and 125.4 MiB swap.",
-        afterExplain: "Pure-Rust GTK4 v1.7.0 runs at 73.79 MiB RSS / 37.00 MiB PSS / 20.23 MiB Pss_Anon with 0 B swap; live asusiusd idles at 5.97 MiB RSS (v1.5.8) with 0 /dev/nvidia* FDs."
+        afterExplain: "Matched local pure-Rust GTK4 run (v1.7.0) measured 73.79 MiB RSS / 37.00 MiB PSS / 20.23 MiB Pss_Anon with 0 B swap; v1.8.0 Ubuntu 24.04 CI measured 54.47 MiB RSS / 38.82 MiB PSS / 14.68 MiB Pss_Anon; live asusiusd idles at 5.97 MiB RSS (v1.5.8) with 0 /dev/nvidia* FDs."
       },
       {
         label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)",
@@ -73,7 +73,7 @@ export const FLAGSHIP_PROJECTS = [
       }
     ],
     summary:
-      "Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates #![forbid(unsafe_code)]): direct /sys + USB HID Aura + cardwire rebootless GPU switching (asusd optional), 5.97 MiB live daemon RSS (v1.5.8, 0 /dev/nvidia* FDs in D3cold), 124.5× faster CLI startup, passive evdev 4/5-finger gestures, a 24-tool hardened MCP server, SLSA-attested .deb releases, and 3,819 verified checks.",
+      "Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates #![forbid(unsafe_code)]): direct /sys + USB HID Aura + cardwire rebootless GPU switching (asusd optional), 5.97 MiB live daemon RSS (v1.5.8, 0 /dev/nvidia* FDs in D3cold), 124.5× faster CLI startup, passive evdev 4/5-finger gestures, a 24-tool hardened MCP server, SLSA-attested .deb releases, and 3,837 verified checks.",
     categories: ["systems", "desktop"],
     stack: ["Rust Workspace (5/6 0 unsafe)", "Direct /sys + USB HID", "GTK 4 / Libadwaita", "cardwire D-Bus", "24-Tool Hardened MCP", "SLSA CI · Deb/RPM/Arch/Nix"],
     media: {
@@ -87,7 +87,7 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Live Daemon (v1.5.8)", value: "5.97 MiB RSS · 3.64 MiB PSS" },
       { label: "CLI / MCP Startup", value: "0.62 ms (124.5×) · 1.00 ms (58.4×)" },
       { label: "GUI Private Heap", value: "208.2 → 20.23 MiB (0 B swap)" },
-      { label: "Automated Suites", value: "2,689 Rust · 1,025 GJS" },
+      { label: "Automated Suites", value: "2,707 Rust · 1,025 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter (5 viewports)" },
       { label: "Safety & Audit", value: "5/6 crates 0 unsafe · 44/44 tel" }
     ],
@@ -95,13 +95,13 @@ export const FLAGSHIP_PROJECTS = [
       "5 of 6 crates enforce #![forbid(unsafe_code)] (unsafe confined to 5 narrow FFI/ioctl islands in asusius-sys). Daemon alone dropped from Python 21.41 MiB to Rust 4.46 MiB (temp XDG, −79%) and idles live at 5.97 MiB VmRSS / 3.64 MiB PSS / 0.56 MiB Pss_Anon (v1.5.8, 0.033% idle CPU, 0 /dev/nvidia* FDs).",
       "CLI startup dropped 77.17 → 0.62 ms (124.5×), MCP init 58.38 → 1.00 ms (58.4×), and systemd-oomd kills (290.9 MiB peak) were eliminated (17.6 MiB cgroup peak via serialized updates + trim_heap()).",
       "24-tool MCP server (2025-06-18) enforces prompt-injection sanitization, dual 0600 audit logs, parameter-hash approvals, and Revoke all kill switch. IPC speaks v1 NDJSON over flock + SO_PEERCRED Unix sockets.",
-      "Includes passive evdev MT Protocol B 4/5-finger gestures (0.00% idle CPU, 20 bindings), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, 44/44 independent telemetry checks, 2,689 Rust tests, 1,025 GJS assertions, and 105/105 Mutter QA."
+      "Includes passive evdev MT Protocol B 4/5-finger gestures (0.00% idle CPU, 20 bindings), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, 44/44 independent telemetry checks, 2,707 Rust tests, 1,025 GJS assertions, and 105/105 Mutter QA."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic config.json ConfigPatch writes, v1 NDJSON SO_PEERCRED IPC, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.7.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" },
+      { label: "Releases (v1.8.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.8.0" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
       { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" }
@@ -651,10 +651,10 @@ export const WRITING_ARTICLES = [
   },
   {
     slug: "asusius-rust-d3cold",
-    title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.7.0)",
+    title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.8.0)",
     meta: "Case Study · Asusius · 5 min",
     url: "writing/asusius-rust-d3cold/",
-    keywords: "writing postmortem case study deep dive writeup asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.7.0"
+    keywords: "writing postmortem case study deep dive writeup asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.8.0"
   },
   {
     slug: "gaze-turbo-v4l2",
@@ -696,7 +696,7 @@ export const ENGAGEMENTS = [
       "Reproducible before/after benchmark harness verifying latency, memory, and zero regression."
     ],
     proofProjects: [
-      { label: "Asusius v1.7.0", projectSlug: "asusius" },
+      { label: "Asusius v1.8.0", projectSlug: "asusius" },
       { label: "gaze-turbo", projectSlug: "gaze-turbo" },
       { label: "RTL8852CE Coex", projectSlug: "rtl8852ce-bt-coex" }
     ],
@@ -713,7 +713,7 @@ export const ENGAGEMENTS = [
       "Automated headless Mutter UI QA checks covering light/dark contrast, layout, and resize regressions."
     ],
     proofProjects: [
-      { label: "Asusius v1.7.0", projectSlug: "asusius" },
+      { label: "Asusius v1.8.0", projectSlug: "asusius" },
       { label: "Bordeaux GNOME v0.4.8", projectSlug: "bordeaux-gnome" },
       { label: "Hippocrene v0.1.8", projectSlug: "hippocrene" }
     ],

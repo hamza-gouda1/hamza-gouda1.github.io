@@ -21,7 +21,7 @@
   <title>Hamza Gouda — Systems, Rust &amp; AI Infrastructure Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Hamza Gouda: systems, Rust, C, database, and AI infrastructure engineering (Asusius v1.7.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs, and commercial web platforms."
+    content="Portfolio of Hamza Gouda: systems, Rust, C, database, and AI infrastructure engineering (Asusius v1.8.0, Espial v0.4.0, Bordeaux GNOME v0.4.8, Hippocrene v0.1.8), Realtek rtw89 kernel patches, 11 merged upstream code PRs, 10 active PRs, and commercial web platforms."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/">
   <link id="site-favicon" rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -246,8 +246,8 @@
               <div class="deck-panel" id="deck-panel-kernel" role="tabpanel" aria-labelledby="deck-tab-kernel" data-deck-panel="kernel" data-deck-pos="active">
                 <button type="button" class="deck-row" data-deck-project="asusius">
                   <div class="deck-row-top">
-                    <strong class="deck-row-title">Asusius v1.7.0</strong>
-                    <span class="deck-row-metric mono">2,689 Rust · 105 Mutter</span>
+                    <strong class="deck-row-title">Asusius v1.8.0</strong>
+                    <span class="deck-row-metric mono">2,707 Rust · 105 Mutter</span>
                   </div>
                   <p class="deck-row-sub">Pure-Rust daemon &amp; 21-page GTK4 UI · direct <code>/sys</code> + USB HID Aura</p>
                   <div class="deck-row-meta mono">
@@ -413,8 +413,8 @@
             <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
           </button>
           <button type="button" class="hero-metric" data-metric-action="inspect-asusius">
-            <span class="hero-metric-val mono">3,819 QA Checks</span>
-            <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.7)</span>
+            <span class="hero-metric-val mono">3,837 QA Checks</span>
+            <span class="hero-metric-lbl">Rust · GJS · Mutter (Asusius v1.8)</span>
             <span class="hero-metric-arrow mono" aria-hidden="true">↗</span>
           </button>
           <button type="button" class="hero-metric" data-metric-action="filter-commercial">
@@ -482,9 +482,9 @@
             </div>
           </button>
           <div id="explain-asusius" class="telemetry-note" hidden aria-labelledby="pop-asusius-title">
-            <p class="eyebrow" id="pop-asusius-title">Summary · Asusius v1.7.0</p>
+            <p class="eyebrow" id="pop-asusius-title">Summary · Asusius v1.8.0</p>
             <p class="pop-copy">
-              Laptop control tools sit in memory all day and risk waking the discrete GPU, draining battery. Replacing the Python GUI (261.1 MiB RSS / 208.2 MiB private heap / 125.4 MiB swap) with pure Rust cut GUI private heap by 90.3% (20.23 MiB, 0 B swap, 73.79 MiB RSS), while the live daemon runs at 5.97 MiB RSS (v1.5.8 baseline) with zero /dev/nvidia* file descriptors.
+              Laptop control tools sit in memory all day and risk waking the discrete GPU, draining battery. Replacing the Python GUI (261.1 MiB RSS / 208.2 MiB private heap / 125.4 MiB swap) with pure Rust cut GUI private heap by 90.3% (20.23 MiB, 0 B swap, 73.79 MiB RSS in the v1.7.0 matched local run; v1.8.0 CI: 54.47 MiB RSS / 14.68 MiB Pss_Anon), while the live daemon runs at 5.97 MiB RSS (v1.5.8 baseline) with zero /dev/nvidia* file descriptors.
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="asusius" data-close-note="explain-asusius">Inspect Project &darr;</button>
@@ -684,17 +684,17 @@
             <div class="card-body">
               <div class="card-meta mono">
                 <span>Pure Rust · GTK4 + polkit + MCP</span>
-                <span class="card-version">v1.7.0</span>
+                <span class="card-version">v1.8.0</span>
               </div>
               <h3><button type="button" class="card-trigger" data-slug="asusius">Asusius</button></h3>
               <p class="card-summary">
                 Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates forbid unsafe_code): direct /sys + USB HID Aura, cardwire GPU switching, 24-tool approval-gated MCP server, passive evdev 4/5-finger gestures, and SLSA-attested .deb releases.
               </p>
-              <p class="card-statline mono">5.97 MiB daemon · 124.5× CLI startup · 2,689 Rust · 105/105 Mutter</p>
+              <p class="card-statline mono">5.97 MiB daemon · 124.5× CLI startup · 2,707 Rust · 105/105 Mutter</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/asusius" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.7.0" target="_blank" rel="noopener" class="text-link">v1.7.0</a>
+                  <a href="https://github.com/hamza-gouda1/asusius/releases/tag/v1.8.0" target="_blank" rel="noopener" class="text-link">v1.8.0</a>
                 </div>
                 <div class="card-footer-right">
                   <span class="card-cue mono">Inspect ↗</span>
@@ -1188,10 +1188,10 @@
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
-              From a 208.2 MiB Python GUI private heap to 20.23 MiB (0 B swap), a 5.97 MiB live daemon (v1.5.8) with zero <code>/dev/nvidia*</code> FDs, arena disk scanning (967.1 → 93.4 MiB), and Standalone <code>/sys</code> + USB HID Aura in <code>v1.7.0</code>.
+              From a 208.2 MiB Python GUI private heap to 20.23 MiB (0 B swap), a 5.97 MiB live daemon (v1.5.8) with zero <code>/dev/nvidia*</code> FDs, arena disk scanning (967.1 → 93.4 MiB), and Standalone <code>/sys</code> + cockpit polish in <code>v1.8.0</code>.
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.7.0 · 2,689 tests</span>
+              <span class="mono" style="font-size:12px;color:var(--muted);">v1.5.1 → v1.8.0 · 2,707 tests</span>
               <span class="note-btn mono" aria-hidden="true">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>
