@@ -426,10 +426,10 @@ const UPSTREAM_GROUPS = {
   },
   "rust-gnome": {
     title: "Rust Systems & GNOME",
-    eyebrow: "3 Active Open Engineering PRs · Rust & GJS",
+    eyebrow: "4 Active Open Engineering PRs · Rust & GJS",
     summary:
-      "Active upstream fixes across Wasmer EdgeJS (WASIX numeric fs flags), uutils/coreutils (concurrent rm -rf ENOENT safety), and Ubuntu Dash-to-Dock (Overview window-picker scroll).",
-    prIds: ["edgejs-201", "coreutils-17553", "dash-to-dock-2818"]
+      "Active upstream fixes across Proofline CLI (Clerk refresh CAS/flock race), Wasmer EdgeJS (WASIX numeric fs flags), uutils/coreutils (concurrent rm -rf ENOENT safety), and Ubuntu Dash-to-Dock (Overview window-picker scroll).",
+    prIds: ["proofline-230", "edgejs-201", "coreutils-17553", "dash-to-dock-2818"]
   }
 };
 

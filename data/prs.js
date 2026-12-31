@@ -860,12 +860,51 @@ export const UPSTREAM_PRS = [
       "Added Bordeaux GNOME alphabetically under **Colorschemes** in `readme.md` linking to `hamza-gouda1/bordeaux-gnome`."
     ],
     verification:
-      "Merged by @Sparkenstein (2026-12-09). Bordeaux GNOME is now at v0.4.8 with 399/399 WCAG 2.1 contrast checks.",
+      "Merged by @Sparkenstein (2026-12-09). Bordeaux GNOME is now at v0.4.9 with 399/399 WCAG 2.1 contrast checks.",
     flow: [
       { label: "Public Release", detail: "Bordeaux GNOME shipped 3 WCAG-verified variants + Rust GTK4 Studio." },
       { label: "Alphabetical Entry", detail: "Submitted clean 1-line addition under **Colorschemes**." },
       { label: "Maintainer Review", detail: "Reviewed and accepted by `@Sparkenstein`." },
       { label: "Featured Listing", detail: "Bordeaux GNOME listed in `fosslife/awesome-ricing`." }
+    ]
+  },
+  {
+    id: "proofline-230",
+    shortLabel: "proofline#230",
+    repo: "prooflinedev/cli",
+    num: 230,
+    url: "https://github.com/prooflinedev/cli/pull/230",
+    title: "fix(credentials): keep Clerk renewals only when slot is unchanged",
+    category: "open",
+    statusBadge: "Open PR · Rust",
+    language: "Rust",
+    subsystem: "Credentials / Concurrency",
+    diffStat: "+1058 / -29",
+    changedFiles: 3,
+    date: "2026-12-31",
+    files: [
+      "src/credentials.rs",
+      "src/credentials/file.rs",
+      "tests/clerk_renewal_race.rs"
+    ],
+    brief:
+      "Prevented an in-flight Clerk token refresh from undoing a concurrent `logout`, overwriting a newer sign-in, or leaving corrupt/unsafe credential stores touched — using slot compare-and-swap in the keychain record and `flock`-locked conditional replacement on Unix credential files.",
+    problem:
+      "`renewed` previously persisted refreshed Clerk tokens unconditionally with `store_stored`. If another `proofline` process ran `logout`, a scoped login, or a newer Clerk sign-in while the refresh HTTP request was in flight, the stale renewal overwrote that change.",
+    rootCause:
+      "Although `Stores::change` re-read the origin record to protect sibling slots, the slot being renewed was never compared against the record the refresh started from — and neither the keychain path nor the Unix credential file checked whether the slot still held `before`.",
+    fixSteps: [
+      "Added `Stores::replace_if_unchanged` to update the keychain slot only when it still equals `before`, leaving corrupt records and changed slots untouched.",
+      "Added `CredentialFile::write_if_unchanged` checking directory ownership before acquiring `directory.lock()`, skipping missing dirs/files without creating them, refusing corrupt or unsafe files untouched, and writing via atomic `0600` tempfile replacement only when the entry matches `before`.",
+      "Added `store_renewed` and `adopt_current` to track the originating store (preventing fallback shadowing of a recovered keychain), keep `FileSwap` inside `#[cfg(unix)]` so Windows builds stay warning-free, and reuse the existing Clerk-refused rule on superseded writes."
+    ],
+    verification:
+      "Open PR #230 fixing issue #193. Verified 4/5 new Linux `axum`+`oneshot` race tests fail on unmodified `main` and pass with the fix; `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`, and `cargo test --locked` (706 passed, 0 failed, 2 ignored) pass locally. Upstream CI awaits maintainer approval.",
+    flow: [
+      { label: "In-Flight Refresh", detail: "CLI starts Clerk token refresh from an expired stored record `before`." },
+      { label: "Concurrent Logout / Login", detail: "Another `proofline` process signs out or writes a newer credential while HTTP waits." },
+      { label: "CAS + Directory Lock", detail: "Re-reads keychain record or `flock`-locked `credentials.json` (owner-checked first) and checks slot == `before`." },
+      { label: "Newer State Kept", detail: "Writes only if unchanged; otherwise leaves newer state intact and adopts same-org unexpired tokens." }
     ]
   }
 ];

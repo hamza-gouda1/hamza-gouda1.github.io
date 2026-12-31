@@ -25,15 +25,15 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "asusius",
     title: "Asusius",
-    version: "v1.8.0",
+    version: "v1.9.0",
     isPrivate: false,
     eyebrow: "Pure-Rust Hardware · Direct /sys + GTK4 + MCP",
-    captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,707 Rust · 1,025 GJS tests",
+    captionStat: "5.97 MiB live daemon (v1.5.8) · 5/6 crates forbid unsafe · 124.5× CLI · 2,734 Rust · 1,028 GJS tests",
     fieldNoteUrl: "writing/asusius-rust-d3cold/",
     fieldNoteTitle: "Rewriting Asusius in Pure Rust Without Waking D3cold",
     fieldNoteReadTime: "5 min read",
-    tryLabel: "Install Latest Release (GitHub v1.8.0 .deb)",
-    tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.8.0/asusius_1.8.0_amd64.deb && sudo apt install ./asusius_1.8.0_amd64.deb",
+    tryLabel: "Install Latest Release (GitHub v1.9.0 .deb)",
+    tryCmd: "curl -fLO https://github.com/hamza-gouda1/asusius/releases/download/v1.9.0/asusius_1.9.0_amd64.deb && sudo apt install ./asusius_1.9.0_amd64.deb",
     tryNote: "SLSA v1 attested .deb from GitHub Releases. Preview safely without ASUS hardware via ASUSIUS_FAKE_WORLD=1 asusius-gui.",
     pipeline: [
       { label: "GTK4 / Adwaita", detail: "21-page pure-Rust reactive UI (Cairo default, MAX_LIVE_PAGES=2 LRU) isolated from QA harness code (--features qa)." },
@@ -55,7 +55,7 @@ export const FLAGSHIP_PROJECTS = [
         unit: " MiB",
         note: "−90.3% Pss_Anon · 0 B swap",
         beforeExplain: "The earlier Python + PyGObject GUI (v0.4.0 Cairo) held 261.1 MiB RSS, 208.2 MiB private heap, and 125.4 MiB swap.",
-        afterExplain: "Matched local pure-Rust GTK4 run (v1.7.0) measured 73.79 MiB RSS / 37.00 MiB PSS / 20.23 MiB Pss_Anon with 0 B swap; v1.8.0 Ubuntu 24.04 CI measured 54.47 MiB RSS / 38.82 MiB PSS / 14.68 MiB Pss_Anon; live asusiusd idles at 5.97 MiB RSS (v1.5.8) with 0 /dev/nvidia* FDs."
+        afterExplain: "Matched local pure-Rust GTK4 run (v1.7.0) measured 73.79 MiB RSS / 37.00 MiB PSS / 20.23 MiB Pss_Anon with 0 B swap; v1.9.0 local run measured 74.30 MiB RSS / 20.73 MiB Pss_Anon (5-sweep soak +0.27 MiB drift); v1.8.0 Ubuntu 24.04 CI measured 54.47 MiB RSS / 14.68 MiB Pss_Anon; live asusiusd idles at 5.97 MiB RSS (v1.5.8) with 0 /dev/nvidia* FDs."
       },
       {
         label: "Live / Disk Scan Peak (v1.5.3 → v1.5.4)",
@@ -73,7 +73,7 @@ export const FLAGSHIP_PROJECTS = [
       }
     ],
     summary:
-      "Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates #![forbid(unsafe_code)]): direct /sys + USB HID Aura + cardwire rebootless GPU switching (asusd optional), 5.97 MiB live daemon RSS (v1.5.8, 0 /dev/nvidia* FDs in D3cold), 124.5× faster CLI startup, passive evdev 4/5-finger gestures, a 24-tool hardened MCP server, SLSA-attested .deb releases, and 3,837 verified checks.",
+      "Six-crate pure-Rust replacement for ASUS Armoury Crate/asusd (5/6 crates #![forbid(unsafe_code)]): direct /sys + USB HID Aura + cardwire rebootless GPU switching (asusd optional), unit-first Cairo telemetry & :focus:focus-visible hygiene, 5.97 MiB live daemon RSS (v1.5.8, 0 /dev/nvidia* FDs in D3cold), 124.5× faster CLI startup, passive evdev 4/5-finger gestures, a 24-tool hardened MCP server, SLSA-attested .deb releases, and 3,867 verified checks.",
     categories: ["systems", "desktop"],
     stack: ["Rust Workspace (5/6 0 unsafe)", "Direct /sys + USB HID", "GTK 4 / Libadwaita", "cardwire D-Bus", "24-Tool Hardened MCP", "SLSA CI · Deb/RPM/Arch/Nix"],
     media: {
@@ -87,7 +87,7 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Live Daemon (v1.5.8)", value: "5.97 MiB RSS · 3.64 MiB PSS" },
       { label: "CLI / MCP Startup", value: "0.62 ms (124.5×) · 1.00 ms (58.4×)" },
       { label: "GUI Private Heap", value: "208.2 → 20.23 MiB (0 B swap)" },
-      { label: "Automated Suites", value: "2,707 Rust · 1,025 GJS" },
+      { label: "Automated Suites", value: "2,734 Rust · 1,028 GJS" },
       { label: "Wayland UI QA", value: "105/105 Mutter (5 viewports)" },
       { label: "Safety & Audit", value: "5/6 crates 0 unsafe · 44/44 tel" }
     ],
@@ -95,13 +95,13 @@ export const FLAGSHIP_PROJECTS = [
       "5 of 6 crates enforce #![forbid(unsafe_code)] (unsafe confined to 5 narrow FFI/ioctl islands in asusius-sys). Daemon alone dropped from Python 21.41 MiB to Rust 4.46 MiB (temp XDG, −79%) and idles live at 5.97 MiB VmRSS / 3.64 MiB PSS / 0.56 MiB Pss_Anon (v1.5.8, 0.033% idle CPU, 0 /dev/nvidia* FDs).",
       "CLI startup dropped 77.17 → 0.62 ms (124.5×), MCP init 58.38 → 1.00 ms (58.4×), and systemd-oomd kills (290.9 MiB peak) were eliminated (17.6 MiB cgroup peak via serialized updates + trim_heap()).",
       "24-tool MCP server (2025-06-18) enforces prompt-injection sanitization, dual 0600 audit logs, parameter-hash approvals, and Revoke all kill switch. IPC speaks v1 NDJSON over flock + SO_PEERCRED Unix sockets.",
-      "Includes passive evdev MT Protocol B 4/5-finger gestures (0.00% idle CPU, 20 bindings), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, 44/44 independent telemetry checks, 2,707 Rust tests, 1,025 GJS assertions, and 105/105 Mutter QA."
+      "Includes passive evdev MT Protocol B 4/5-finger gestures (0.00% idle CPU, 20 bindings), 13 DMI quirk profiles, Deb/RPM/Arch/Nix/Flatpak packaging, 44/44 independent telemetry checks, 2,734 Rust tests, 1,028 GJS assertions, and 105/105 Mutter QA."
     ],
     architecture:
       "Six-crate workspace (asusius-core, asusius-sys, asusius-helper, asusiusd, asusius-cli, asusius-gui) separating hardware sysfs access, atomic config.json ConfigPatch writes, v1 NDJSON SO_PEERCRED IPC, polkit elevation, and GTK4 UI state.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/asusius" },
-      { label: "Releases (v1.8.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.8.0" },
+      { label: "Releases (v1.9.0)", url: "https://github.com/hamza-gouda1/asusius/releases/tag/v1.9.0" },
       { label: "Performance Docs", url: "https://github.com/hamza-gouda1/asusius/blob/main/docs/PERFORMANCE.md" },
       { label: "Serverdex (#2/445 · Grade A)", url: "https://serverdex.io/server/io-github-hamza-gouda1-asusius" },
       { label: "mcprush (Grade A)", url: "https://mcprush.com/hamza-gouda1/asusius-mcp" }
@@ -276,14 +276,14 @@ export const FLAGSHIP_PROJECTS = [
   {
     slug: "espial",
     title: "Espial",
-    version: "v0.4.0",
+    version: "v0.5.0",
     isPrivate: false,
     eyebrow: "Quota Telemetry & Read-Only MCP · Rust",
-    captionStat: "2.21 MiB stripped · 3 direct crates · 0 unsafe · 8 providers (7 built-in + custom) · 97 Rust tests",
+    captionStat: "2.51 MiB stripped · 3 direct crates · 0 unsafe · 8 providers + token analytics · 117 Rust tests",
     fieldNoteUrl: null,
     tryLabel: "Install Official Crate (crates.io)",
     tryCmd: "cargo install espial",
-    tryNote: "Stripped 2.21 MiB binary (0 unsafe, v0.4.0). Or download the tarball + GNOME Shell extension from GitHub Releases.",
+    tryNote: "Stripped 2.51 MiB binary (0 unsafe, v0.5.0). Or download the tarball + GNOME Shell extension from GitHub Releases.",
     pipeline: [
       { label: "8 Providers / 0700 Homes", detail: "Table-driven HTTPS adapters (7 built-in + custom HTTPS) with 0700 isolated auth homes and 6 cookie-scraping candidates deliberately excluded." },
       { label: "espial Core (3 direct crates)", detail: "Zero-unsafe Rust using only serde, serde_json, and ureq (rustls/ring) — no async runtime, no OpenSSL, no datetime crate, no MCP SDK." },
@@ -293,7 +293,7 @@ export const FLAGSHIP_PROJECTS = [
     ],
     deltas: [],
     summary:
-      "Multi-account AI quota monitor in a 2.21 MiB stripped Rust binary (0 unsafe, 3 direct crates, no async runtime, no OpenSSL, no datetime or MCP SDK crates). Supports 8 providers (7 built-in + declarative custom HTTPS) with 0700 isolated homes, a cache-first read-only stdio MCP server (60/min rate limit, token/JWT redaction), zero-polling GNOME Shell UI, and SLSA build provenance attestations.",
+      "Multi-account AI quota monitor and local token-usage analytics in a 2.51 MiB stripped Rust binary (0 unsafe, 3 direct crates, no async runtime, no OpenSSL, no datetime or MCP SDK crates). Supports 8 providers (7 built-in + declarative custom HTTPS) with 0700 isolated homes, GNOME Usage view + daily budgets, a cache-first read-only stdio MCP server (get_usage_report, 60/min rate limit, token/JWT redaction), zero-polling GNOME Shell UI, and SLSA build provenance attestations.",
     categories: ["systems", "desktop"],
     stack: ["Rust (3 direct crates)", "No Async / No OpenSSL", "8 Providers (7+custom)", "Read-Only MCP", "SLSA CI · crates.io", "0 unsafe"],
     media: {
@@ -304,12 +304,12 @@ export const FLAGSHIP_PROJECTS = [
       alt: "Venetian ochre watchtower oculus with a brass spyglass overlooking the sea representing Espial."
     },
     metrics: [
-      { label: "Stripped Binary", value: "2.21 MiB (v0.4.0)" },
+      { label: "Stripped Binary", value: "2.51 MiB (v0.5.0)" },
       { label: "Direct Crates", value: "3 (53 locked, 0 unsafe)" },
       { label: "Providers", value: "8 (7 built-in + custom)" },
       { label: "MCP Limits", value: "64 KiB · 60 calls/min" },
       { label: "GNOME Shell", value: "Zero timer poll (46)" },
-      { label: "Automated Tests", value: "97 Rust (26 mock HTTP)" }
+      { label: "Automated Tests", value: "117 Rust (107 unit + 10 int)" }
     ],
     highlights: [
       "Zero-async std::thread::scope fan-out with only 3 direct crates (serde, serde_json, ureq + rustls/ring), zero OpenSSL linkage (libc + libgcc_s only), custom RFC 3339 parser, and hand-rolled JSON-RPC 2.0 MCP server.",
@@ -323,13 +323,13 @@ export const FLAGSHIP_PROJECTS = [
       { label: "crates.io", url: "https://crates.io/crates/espial" },
       { label: "Glama", url: "https://glama.ai/mcp/servers/hamza-gouda1/espial" },
       { label: "mcpservers.org", url: "https://mcpservers.org/servers/hamza-gouda1/espial" },
-      { label: "Release v0.4.0", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.4.0" }
+      { label: "Release v0.5.0", url: "https://github.com/hamza-gouda1/espial/releases/tag/v0.5.0" }
     ]
   },
   {
     slug: "bordeaux-gnome",
     title: "Bordeaux GNOME & Studio",
-    version: "v0.4.8",
+    version: "v0.4.9",
     isPrivate: false,
     eyebrow: "GNOME 46–49 Design System · Rust + GLSL",
     captionStat: "Featured in awesome-ricing (#97) · 0 fps idle GLSL · 844 KiB Rust Studio · 399/399 WCAG pairs",
@@ -373,14 +373,14 @@ export const FLAGSHIP_PROJECTS = [
       "Compiles declarative sRGB TOML palette tokens (with runtime OKLCH icon-halo clamping) into GNOME Shell, GTK3/4, boot targets, and 15 dev tools via reversible atomic writes and a 3-crate zero-daemon Rust workspace.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/bordeaux-gnome" },
-      { label: "Release v0.4.8", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.8" },
+      { label: "Release v0.4.9", url: "https://github.com/hamza-gouda1/bordeaux-gnome/releases/tag/v0.4.9" },
       { label: "awesome-ricing (#97)", url: "https://github.com/fosslife/awesome-ricing/pull/97" }
     ]
   },
   {
     slug: "hippocrene",
     title: "Hippocrene",
-    version: "v0.1.8",
+    version: "v0.1.9",
     isPrivate: false,
     eyebrow: "GNOME 46 Top-Bar Player · GLSL + Zero-Crate Rust Audio",
     captionStat: "287 KiB zero-crate helper · +179.86 MB GPU spike fixed · 0 fps paused (0.19% i915) · 0.02% fullscreen",
@@ -412,7 +412,7 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Runtime Helper PSS", value: "3.11–3.16 MB · 0.20–0.33% CPU" },
       { label: "GPU Spike Fixed", value: "+179.86 MB → 0 FBO" },
       { label: "Paused / Fullscreen", value: "0.19% / 0.02% i915" },
-      { label: "Automated Suites", value: "22 GJS · 10 Rust · 25 QA" },
+      { label: "Automated Suites", value: "23 GJS · 10 Rust · 25 QA" },
       { label: "Leak Soaks", value: "200-cycle · 1,000-track" }
     ],
     highlights: [
@@ -424,7 +424,7 @@ export const FLAGSHIP_PROJECTS = [
       "Drives damped springs analytically without feedback buffers and cleanly unhooks timers, signals, and the 287 KiB PR_SET_PDEATHSIG-guarded Rust audio helper across lock, fullscreen, and disable boundaries.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/hippocrene" },
-      { label: "Release v0.1.8", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.8" },
+      { label: "Release v0.1.9", url: "https://github.com/hamza-gouda1/hippocrene/releases/tag/v0.1.9" },
       { label: "Performance Notes", url: "https://github.com/hamza-gouda1/hippocrene/blob/main/docs/PERFORMANCE.md" }
     ]
   },
@@ -651,10 +651,10 @@ export const WRITING_ARTICLES = [
   },
   {
     slug: "asusius-rust-d3cold",
-    title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.8.0)",
+    title: "Rewriting Asusius in Pure Rust Without Waking D3cold (v1.5.1 → v1.9.0)",
     meta: "Case Study · Asusius · 5 min",
     url: "writing/asusius-rust-d3cold/",
-    keywords: "writing postmortem case study deep dive writeup asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.8.0"
+    keywords: "writing postmortem case study deep dive writeup asusius rust d3cold nvidia gpu smaps_rollup gtk4 mutter v1.9.0"
   },
   {
     slug: "gaze-turbo-v4l2",
@@ -677,6 +677,7 @@ export const UPSTREAM_CONTRIBUTIONS = [
   { repo: "tursodatabase/turso#14110", url: "https://github.com/tursodatabase/turso/pull/14110", scope: "Skip NotExists for RowSet DELETE on virtual tables (248/248 CI green, Autofixer LGTM)", status: "Open PR · CI Green" },
   { repo: "tursodatabase/turso#14316", url: "https://github.com/tursodatabase/turso/pull/14316", scope: "Populate pg_tables.hasindexes from pg_class.relhasindex (271/271 CI green)", status: "Open PR · CI Green" },
   { repo: "huggingface/candle#4300", url: "https://github.com/huggingface/candle/pull/4300", scope: "x86 TileQ5K repacked matmul (4.9–5.0× AVX-VNNI, 3.5–6.8× AVX2)", status: "Open PR · LGTM" },
+  { repo: "prooflinedev/cli#230", url: "https://github.com/prooflinedev/cli/pull/230", scope: "Keep Clerk renewals only when slot is unchanged — CAS + flock (706 Rust tests)", status: "Open PR" },
   { repo: "uutils/coreutils#17553", url: "https://github.com/uutils/coreutils/pull/17553", scope: "fix/rm: ignore concurrent ENOENT under rm -rf (rebased, 102/102 CI green)", status: "Open PR" },
   { repo: "wasmerio/edgejs#201", url: "https://github.com/wasmerio/edgejs/pull/201", scope: "Default numeric fs flags without access mode to O_RDONLY (V8 Linux/macOS/WASIX CI green)", status: "Open PR" },
   { repo: "seanmonstar/reqwest#3164", url: "https://github.com/seanmonstar/reqwest/pull/3164", scope: "HTTP/3 0-RTT early data via quinn::Connecting::into_0rtt", status: "Open PR" },
@@ -696,7 +697,7 @@ export const ENGAGEMENTS = [
       "Reproducible before/after benchmark harness verifying latency, memory, and zero regression."
     ],
     proofProjects: [
-      { label: "Asusius v1.8.0", projectSlug: "asusius" },
+      { label: "Asusius v1.9.0", projectSlug: "asusius" },
       { label: "gaze-turbo", projectSlug: "gaze-turbo" },
       { label: "RTL8852CE Coex", projectSlug: "rtl8852ce-bt-coex" }
     ],
@@ -713,9 +714,9 @@ export const ENGAGEMENTS = [
       "Automated headless Mutter UI QA checks covering light/dark contrast, layout, and resize regressions."
     ],
     proofProjects: [
-      { label: "Asusius v1.8.0", projectSlug: "asusius" },
-      { label: "Bordeaux GNOME v0.4.8", projectSlug: "bordeaux-gnome" },
-      { label: "Hippocrene v0.1.8", projectSlug: "hippocrene" }
+      { label: "Asusius v1.9.0", projectSlug: "asusius" },
+      { label: "Bordeaux GNOME v0.4.9", projectSlug: "bordeaux-gnome" },
+      { label: "Hippocrene v0.1.9", projectSlug: "hippocrene" }
     ],
     mailSubject: "GTK4 / GNOME Wayland UI Sprint"
   },
@@ -730,7 +731,7 @@ export const ENGAGEMENTS = [
       "Deterministic offline regression eval harness wired for repeatable before/after model or prompt comparisons."
     ],
     proofProjects: [
-      { label: "Espial v0.4.0", projectSlug: "espial" },
+      { label: "Espial v0.5.0", projectSlug: "espial" },
       { label: "BirdSeye", projectSlug: "birdseye" },
       { label: "Lex Suprema", projectSlug: "lex-suprema" }
     ],
