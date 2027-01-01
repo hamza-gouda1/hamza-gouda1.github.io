@@ -333,7 +333,7 @@
                 <button type="button" class="deck-row" data-deck-project="gaze-turbo">
                   <div class="deck-row-top">
                     <strong class="deck-row-title">gaze-turbo</strong>
-                    <span class="deck-row-metric mono">7 PRs · 74.0 MB cgroup</span>
+                    <span class="deck-row-metric mono">7 PRs · 66.5 MB cgroup</span>
                   </div>
                   <p class="deck-row-sub">V4L2 <code>mmap</code> GREY capture + shared ONNX pool (<code>269.7 MiB</code> VSZ)</p>
                   <div class="deck-row-meta mono">
@@ -574,7 +574,7 @@
             <div class="telemetry-nums mono">
               <span class="telemetry-before">~830 ms</span>
               <span class="telemetry-arrow">→</span>
-              <span class="telemetry-after" data-count-from="830" data-count-to="324.0" data-count-decimals="1" data-count-suffix=" ms">324.0 ms</span>
+              <span class="telemetry-after" data-count-from="830" data-count-to="327.1" data-count-decimals="1" data-count-suffix=" ms">327.1 ms</span>
             </div>
             <span class="telemetry-viz telemetry-latency" aria-hidden="true">
               <span class="lat-ticks"></span>
@@ -585,7 +585,7 @@
                 </span>
               </span>
               <span class="lat-row lat-row--after">
-                <span class="lat-bar lat-bar--after" style="--w: 39%;">
+                <span class="lat-bar lat-bar--after" style="--w: 39.4%;">
                   <span class="lat-sweep lat-sweep--after"></span>
                   <span class="lat-lock-ring"></span>
                 </span>
@@ -603,7 +603,7 @@
           <div id="explain-gaze" class="telemetry-note" hidden aria-labelledby="pop-gaze-title">
             <p class="eyebrow" id="pop-gaze-title">Summary · gaze-turbo</p>
             <p class="pop-copy">
-              Stage 1 merged 5 upstream PRs into GunduLabs/gaze, cutting stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ) to v0.6.1 (537.3 ms PAM, 9 threads, 839.4 MiB VSZ). Stage 2's 4-file (+11 KiB) overlay adds active-IR strobe liveness to reach 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (269.7 MiB VSZ, near the ~296 ms camera floor).
+              3-way FX608JHR v0.7.0 PAM A/B (2027-01-01, N=5 sudo): stock v0.7.0 measured 806.7 ms p50 (1,037.6 MiB VSZ, 84.8–94.8 MB cgroup); gaze-turbo's 4-file (+11 KiB) overlay cuts this to 406.3 ms default 2-frame strobe (269.7 MiB VSZ, −74%) and 327.1 ms 1-frame strobe (323.0 ms CLI, 66.5–68.0 MB cgroup, −28% peak; near the ~296 ms camera floor). Historical v0.5.3 started at ~830 ms, 65 threads, 4.56 GiB VSZ before 7 upstream PRs.
             </p>
             <div class="pop-actions">
               <button type="button" class="btn-primary telemetry-jump" data-jump-project="gaze-turbo" data-close-note="explain-gaze">Inspect Project &darr;</button>
@@ -756,9 +756,9 @@
               </div>
               <h3><button type="button" class="card-trigger" data-slug="gaze-turbo">gaze-turbo</button></h3>
               <p class="card-summary">
-                Profiled Linux IR face unlock and merged 7 PRs into GunduLabs/gaze — cutting v0.5.3 baseline (~830 ms, 4.56 GiB VSZ, 65 threads) to 537 ms (839 MiB, 9 threads). A 4-file (+11 KiB) overlay adds active-IR strobe liveness for 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (269.7 MiB VSZ, 74.0 MB cgroup).
+                Profiled Linux IR face unlock and merged 7 PRs into GunduLabs/gaze. On FX608JHR v0.7.0 (3-way PAM A/B, 2027-01-01), cut stock 806.7 ms p50 (1,038 MiB VSZ, 94.8 MB peak) to 406.3 ms default 2-frame strobe (269.7 MiB VSZ) and 327.1 ms 1-frame strobe (323.0 ms CLI, 66.5–68.0 MB cgroup) in a 4-file (+11 KiB) overlay.
               </p>
-              <p class="card-statline mono">7 Merged PRs · ~830 → 324.0 ms (−61%) · 4.56 GiB → 270 MiB VSZ</p>
+              <p class="card-statline mono">7 Merged PRs · 806.7 → 327.1 ms PAM (−59%) · 1,038 → 270 MiB VSZ</p>
               <div class="card-footer">
                 <div class="card-links">
                   <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">GitHub</a>
@@ -1202,14 +1202,14 @@
 
           <article class="ledger-card ledger-card--interactive">
             <div class="ledger-head">
-              <h3><a href="writing/gaze-turbo-v4l2/" class="card-trigger">Cutting IR Face Unlock: ~830&nbsp;ms → 324&nbsp;ms</a></h3>
+              <h3><a href="writing/gaze-turbo-v4l2/" class="card-trigger">Cutting IR Face Unlock: ~830&nbsp;ms → 327&nbsp;ms PAM</a></h3>
               <span class="badge mono">5 min</span>
             </div>
             <p class="card-summary">
-              Two-stage optimization in <code>gaze-turbo</code>: 5 upstream PRs cut <code>v0.5.3</code> (4.56 GiB VSZ) to <code>v0.6.1</code> (839.4 MiB), then a 4-file (+11 KiB) overlay hit 324.0 ms warm CLI &amp; 269.7 MiB VSZ.
+              Two-stage optimization in <code>gaze-turbo</code>: 7 upstream PRs plus a 4-file (+11 KiB) overlay cut stock <code>v0.7.0</code> PAM p50 from 806.7 ms (1,038 MiB VSZ) to 406.3 ms default / 327.1 ms 1-frame (323.0 ms CLI).
             </p>
             <div class="card-footer">
-              <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 74.0 MB cgroup</span>
+              <span class="mono" style="font-size:12px;color:var(--muted);">7 PRs merged · 66.5 MB cgroup</span>
               <span class="note-btn mono" aria-hidden="true">
                 <svg class="btn-icon btn-icon--trace" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><polyline points="6.5 14 10 10.5 13 13.5 17.5 8.5"/></svg>
                 <span>Case Study</span>

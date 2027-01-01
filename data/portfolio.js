@@ -196,9 +196,9 @@ export const FLAGSHIP_PROJECTS = [
     version: "v0.7.0 base",
     isPrivate: false,
     eyebrow: "Rust Biometric Latency · 7 Merged Upstream PRs",
-    captionStat: "7 PRs merged · ~830 → 324.0 ms (−61%) · 4.56 GiB → 269.7 MiB VSZ · +11 KiB delta",
+    captionStat: "7 PRs merged · 806.7 → 327.1 ms PAM (−59%) · 1,038 → 269.7 MiB VSZ · +11 KiB delta",
     fieldNoteUrl: "writing/gaze-turbo-v4l2/",
-    fieldNoteTitle: "Cutting Linux IR Face Unlock from ~830 ms to 324 ms",
+    fieldNoteTitle: "Cutting Linux IR Face Unlock from ~830 ms to 327 ms PAM",
     fieldNoteReadTime: "5 min read",
     tryLabel: "Build & Install Overlay (Requires GunduLabs/gaze v0.7.0+)",
     tryCmd: "git clone --depth 1 https://github.com/hamza-gouda1/gaze-turbo.git && cd gaze-turbo && cargo build --release --locked -p gazed && ./scripts/install-local.sh --skip-build --usb-wake 3277:0096",
@@ -208,40 +208,40 @@ export const FLAGSHIP_PROJECTS = [
       { label: "Stage 1: Upstream PRs", detail: "5 PRs (#1099–#1102, #1119) cut v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ) to v0.6.1 (537.3 ms, 9 threads, 839.4 MiB)." },
       { label: "Stage 2: Strobe Overlay", detail: "4-file (+11 KiB) fork adds active-IR strobe liveness, 1.5% clip margin, parallel lid+seat preflight, and MALLOC_ARENA_MAX=2." },
       { label: "TPM / PAM Isolation", detail: "Preserves TPM-sealed AES-256-GCM templates and check-pam-link.sh zero-ORT linkage in libpam_gaze.so." },
-      { label: "324.0 ms / 269.7 MiB", detail: "Reaches 415.5 ms default 2-frame PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (N=10, 74.0 MB cgroup)." }
+      { label: "327.1 ms / 66.5 MB", detail: "Reaches 406.3 ms default 2-frame PAM, 327.1 ms 1-frame PAM, and 323.0 ms warm CLI (v0.7.0 3-way A/B, 2027-01-01)." }
     ],
     deltas: [
       {
-        label: "Unlock p50 Latency (v0.5.3 → Stage 1 → Stage 2)",
-        before: "~830 ms",
-        after: "324.0 ms",
+        label: "Real PAM p50 Latency (v0.7.0 Stock → 1-Frame Overlay)",
+        before: "806.7 ms",
+        after: "327.1 ms",
         beforePct: 100,
-        afterPct: 39,
-        beforeNum: 830,
-        afterNum: 324.0,
+        afterPct: 40.5,
+        beforeNum: 806.7,
+        afterNum: 327.1,
         decimals: 1,
         unit: " ms",
-        note: "−61% total · ~296 ms cam floor",
-        beforeExplain: "Stock v0.5.3 held 65 threads and 4.56 GiB VSZ, spending ~830 ms (777–896 ms, spikes >2 s) per unlock before the 5 upstream PRs landed.",
-        afterExplain: "Stage 1 cut to 537.3 ms PAM (539.0 ms CLI). Stage 2's 4-file overlay reached 415.5 ms default PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (v0.7.0, N=10)."
+        note: "−59% vs p50 · ~296 ms cam floor",
+        beforeExplain: "Stock v0.7.0 (sudo N=5, 2027-01-01) hit 806.7 ms p50 (539.3–2166.4 ms; mean 999.7 ms, 1 CLI liveness timeout) under strict 2-pair 0.02 eye-motion liveness.",
+        afterExplain: "4-file (+11 KiB) overlay measured 406.3 ms default 2-frame PAM (−50%) and 327.1 ms 1-frame PAM (323.7–335.1 ms, −59%; 323.0 ms warm CLI)."
       },
       {
-        label: "Daemon Virtual Memory (v0.5.3 → v0.7.0 Overlay)",
-        before: "4,669 MiB",
+        label: "Daemon Virtual Memory (v0.7.0 Stock → 2-Frame Overlay)",
+        before: "1,037.6 MiB",
         after: "269.7 MiB",
         beforePct: 100,
-        afterPct: 6,
-        beforeNum: 4669,
+        afterPct: 26,
+        beforeNum: 1037.6,
         afterNum: 269.7,
         decimals: 1,
         unit: " MiB",
-        note: "−94% VSZ · 74.0 MB cgroup",
-        beforeExplain: "Stock v0.5.3 initialized eager ONNX sessions and per-session spin pools (4.56 GiB VSZ, 149 MB swap, 65 threads).",
-        afterExplain: "Stage 1 dropped to 839.4 MiB VSZ (0 B swap, 9 threads); Stage 2 MALLOC_ARENA_MAX=2 reached 269.7 MiB VSZ (74.0 MB cgroup, 10 threads)."
+        note: "−74% VSZ · −28% cgroup peak (1-frame)",
+        beforeExplain: "Stock v0.7.0 used 1,037.6 MiB VSZ and 84.8 / 94.8 MB cgroup peak (historical v0.5.3 used 4.56 GiB VSZ, 149 MB swap, 65 threads).",
+        afterExplain: "With MALLOC_ARENA_MAX=2: 2-frame strobe used 269.7 MiB VSZ (87.1 MB peak); 1-frame strobe used 285.7 MiB VSZ (66.5 / 68.0 MB cgroup peak, 0 B swap)."
       }
     ],
     summary:
-      "Two-stage Linux IR face-unlock optimization with 7 PRs merged upstream in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Stage 1 cut stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ, 149 MB swap) to v0.6.1 (537.3 ms PAM, 9 threads, 839.4 MiB). Stage 2's 4-file (+11 KiB) overlay adds active-IR strobe liveness and MALLOC_ARENA_MAX=2 for 415.5 ms default 2-frame PAM, 325.0 ms 1-frame PAM, and 324.0 ms warm CLI (v0.7.0, N=10, 74.0 MB cgroup, 269.7 MiB VSZ).",
+      "Two-stage Linux IR face-unlock optimization with 7 PRs merged upstream in GunduLabs/gaze (#1099–#1102, #1119, #1317, #1318). Stage 1 cut stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ, 149 MB swap) to v0.6.1 (537.3 ms PAM, 9 threads, 839.4 MiB). In the live 2027-01-01 FX608JHR v0.7.0 3-way PAM A/B (N=5 sudo, N=10 CLI), Stage 2's 4-file (+11 KiB) overlay cut stock v0.7.0 (806.7 ms PAM, 1,037.6 MiB VSZ, 94.8 MB peak) to 406.3 ms default 2-frame PAM (269.7 MiB VSZ) and 327.1 ms 1-frame PAM (323.0 ms CLI, 66.5–68.0 MB cgroup).",
     categories: ["systems"],
     stack: ["Rust", "V4L2 mmap GREY/NV12", "ONNX Runtime", "Linux PAM", "1,118 Rust + 96 KDE PAM", "0 advisories (445 crates)"],
     media: {
@@ -253,24 +253,24 @@ export const FLAGSHIP_PROJECTS = [
     },
     metrics: [
       { label: "Upstream PRs", value: "7 merged (GunduLabs/gaze)" },
-      { label: "Stage 1 (v0.5.3 → 0.6.1)", value: "~830 → 537 ms · 4.56 GiB → 839 MiB" },
-      { label: "Default 2-Frame PAM", value: "415.5 ms · 263.3 MiB VSZ" },
-      { label: "v0.7.0 Warm CLI (N=10)", value: "p50 324.0 ms · 10/10 pass" },
-      { label: "Fork Binary Delta", value: "4 files · +11 KiB (+0.07%)" },
+      { label: "Stock v0.7.0 PAM (N=5)", value: "p50 806.7 ms · 1,037.6 MiB VSZ" },
+      { label: "Default 2-Frame PAM", value: "406.3 ms (−50%) · 269.7 MiB VSZ" },
+      { label: "1-Frame PAM / Warm CLI", value: "327.1 ms PAM · 323.0 ms CLI (10/10)" },
+      { label: "Cgroup Peak (1-Frame)", value: "66.5 / 68.0 MB (−28% vs stock)" },
       { label: "Tests & Audit", value: "1,118 Rust · 96 PAM · 0 advisories" }
     ],
     highlights: [
       "Stage 1 (5 upstream PRs: #1099–#1102, #1119) shipped in v0.6.0/v0.6.1, cutting stock v0.5.3 (~830 ms, 65 threads, 4.56 GiB VSZ, 149 MB swap) to 537.3 ms PAM / 539.0 ms CLI, 9 threads, 839.4 MiB VSZ, 0 B swap. PRs #1317/#1318 landed on main.",
       "Stage 2 fork delta over v0.7.0 touches just 4 Rust files (+11,032 B / +0.07% stripped gazed), adding active-IR strobe liveness, 1.5% edge clip margin, parallel lid+seat preflight, and MALLOC_ARENA_MAX=2.",
-      "Matched comparisons: Warm CLI 539.0 → 408.5 → 324.0 ms (v0.7.0 N=10, 74.0 MB cgroup, 269.7 MiB VSZ, 0 B swap); Real PAM sudo (v0.6.1 N=3) 537.3 → 415.5 ms default 2-frame / 325.0 ms 1-frame. Full 3-way v0.7.0 PAM A/B pending.",
-      "Preserves TPM-sealed AES-256-GCM templates, check-pam-link.sh zero-ORT linkage in libpam_gaze.so, 96 KDE PAM harness cases, and 0 cargo-audit advisories across 445 crates."
+      "Live 3-way v0.7.0 FX608JHR A/B (2027-01-01, N=5 sudo PAM / N=10 warm CLI, USB power/control=on): stock 806.7 ms PAM (9/10 CLI, 1 liveness timeout, 1,037.6 MiB VSZ, 94.8 MB peak) → default 2-frame 406.3 ms PAM / 468.0 ms CLI (269.7 MiB VSZ, 87.1 MB peak) → 1-frame 327.1 ms PAM / 323.0 ms CLI (285.7 MiB VSZ, 66.5–68.0 MB cgroup).",
+      "Preserves TPM-sealed AES-256-GCM templates, check-pam-link.sh zero-ORT linkage in libpam_gaze.so, 96 KDE PAM harness cases, and 0 cargo-audit advisories across 445 crates (incl. zbus 6.12.0 clearing RUSTSEC-2026-0724/-0740)."
     ],
     architecture:
       "Removes cold ONNX session creation, redundant BGR-to-RGB pixel copies on monochrome IR streams, and serialized D-Bus probing from the interactive PAM critical path.",
     links: [
       { label: "GitHub Repository", url: "https://github.com/hamza-gouda1/gaze-turbo" },
       { label: "Upstream GunduLabs/gaze", url: "https://github.com/GunduLabs/gaze" },
-      { label: "Verified Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#live-on-hardware-v070-benchmark-fx608jhr-2026-12-26" }
+      { label: "Verified Benchmarks", url: "https://github.com/hamza-gouda1/gaze-turbo#live-3-way-on-hardware-ab-v070-fx608jhr-2027-01-01" }
     ]
   },
   {
@@ -658,7 +658,7 @@ export const WRITING_ARTICLES = [
   },
   {
     slug: "gaze-turbo-v4l2",
-    title: "Cutting Linux IR Face Unlock from ~830 ms to 324 ms (and Upstreaming 7 PRs)",
+    title: "Cutting Linux IR Face Unlock from ~830 ms to 327 ms PAM (and Upstreaming 7 PRs)",
     meta: "Case Study · gaze-turbo · 5 min",
     url: "writing/gaze-turbo-v4l2/",
     keywords: "writing postmortem case study deep dive writeup gaze turbo v4l2 onnx pam latency rust 7 prs"

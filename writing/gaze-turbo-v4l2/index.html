@@ -18,20 +18,20 @@
       document.documentElement.dataset.theme = "dark";
     }
   </script>
-  <title>Cutting Linux IR Face Unlock from ~830 ms to 324 ms — Hamza Gouda</title>
+  <title>Cutting Linux IR Face Unlock from ~830 ms to 327 ms PAM — Hamza Gouda</title>
   <meta
     name="description"
-    content="Two-stage case study on Linux V4L2/ONNX IR face unlock in gaze-turbo: 5 upstream PRs cut v0.5.3 (~830 ms, 4.56 GiB VSZ) to v0.6.1 (537 ms, 839 MiB), then a 4-file (+11 KiB) overlay reached 324.0 ms warm CLI and 269.7 MiB VSZ."
+    content="Two-stage case study on Linux V4L2/ONNX IR face unlock in gaze-turbo: 7 merged upstream PRs plus a 4-file (+11 KiB) overlay cut stock v0.7.0 PAM p50 from 806.7 ms (1,037.6 MiB VSZ) to 406.3 ms default / 327.1 ms 1-frame (323.0 ms CLI, 66.5–68.0 MB cgroup)."
   >
   <link rel="canonical" href="https://hamza-gouda1.github.io/writing/gaze-turbo-v4l2/">
   <link id="site-favicon" rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Cutting Linux IR Face Unlock from ~830 ms to 324 ms">
+  <meta property="og:title" content="Cutting Linux IR Face Unlock from ~830 ms to 327 ms PAM">
   <meta
     property="og:description"
-    content="Two-stage optimization yielding 7 merged upstream PRs in GunduLabs/gaze: ~830 → 324.0 ms (−61%), 4.56 GiB → 269.7 MiB VSZ (−94%), 65 → 9–10 threads."
+    content="Two-stage optimization yielding 7 merged upstream PRs in GunduLabs/gaze: stock v0.7.0 806.7 ms → 406.3 ms default / 327.1 ms 1-frame PAM (323.0 ms CLI), 1,037.6 → 269.7 MiB VSZ (−74%)."
   >
   <meta property="og:url" content="https://hamza-gouda1.github.io/writing/gaze-turbo-v4l2/">
   <meta property="og:image" content="https://hamza-gouda1.github.io/assets/art-gaze.jpg">
@@ -142,13 +142,13 @@
       <article>
         <header class="article-header">
           <p class="eyebrow">Engineering Case Study &middot; Rust, V4L2 &amp; ONNX &middot; 5 min read</p>
-          <h1>Cutting Linux IR Face Unlock from <code>~830 ms</code> to <code>324 ms</code> (and Upstreaming 7 PRs)</h1>
+          <h1>Cutting Linux IR Face Unlock from <code>~830 ms</code> to <code>327 ms</code> PAM (and Upstreaming 7 PRs)</h1>
           <p class="article-subtitle">
-            Stage 1 merged 5 upstream PRs into <code>GunduLabs/gaze</code>, cutting stock <code>v0.5.3</code> (<code>~830 ms</code>, <code>65</code> threads, <code>4.56 GiB</code> VSZ) to <code>v0.6.1</code> (<code>537.3 ms</code> PAM, <code>9</code> threads, <code>839.4 MiB</code>). Stage 2's 4-file (<code>+11 KiB</code>) overlay adds active-IR strobe liveness to hit <code>415.5 ms</code> default PAM, <code>325.0 ms</code> 1-frame PAM, and <code>324.0 ms</code> warm CLI (<code>269.7 MiB</code> VSZ).
+            Stage 1 merged 7 upstream PRs into <code>GunduLabs/gaze</code> (cutting historical <code>v0.5.3</code> <code>~830 ms</code>, <code>65</code> threads, <code>4.56 GiB</code> VSZ down to <code>v0.6.1</code> <code>537.3 ms</code> PAM / <code>839.4 MiB</code>). In the live <code>2027-01-01</code> <code>v0.7.0</code> 3-way PAM A/B, Stage 2's 4-file (<code>+11 KiB</code>) overlay cut stock <code>806.7 ms</code> PAM (<code>1,037.6 MiB</code> VSZ) to <code>406.3 ms</code> default 2-frame and <code>327.1 ms</code> 1-frame PAM (<code>323.0 ms</code> CLI, <code>66.5–68.0 MB</code> cgroup).
           </p>
           <div class="article-meta mono">
             <span>Author: Hamza Gouda</span>
-            <span>Updated: 2026-12-29</span>
+            <span>Updated: 2027-01-01</span>
             <span>Repository: <a href="https://github.com/hamza-gouda1/gaze-turbo" target="_blank" rel="noopener" class="text-link">gaze-turbo (v0.7.0 base)</a></span>
           </div>
         </header>
@@ -156,40 +156,40 @@
         <div class="article-layout">
           <div class="article-body">
             <p>
-              Every millisecond in a PAM authentication prompt feels twice as long because you're staring at a lock screen waiting for <code>sudo</code> to return. On my ASUS TUF Gaming F16 (<code>FX608JHR</code>, active-strobe IR camera <code>3277:0096</code> running <code>640×360 GREY @ 15.0 fps</code>), each frame is <code>66.7 ms</code> wide. Stock <code>GunduLabs/gaze v0.5.3</code> started at <strong><code>~830 ms</code></strong> and <strong><code>4.56 GiB</code></strong> VSZ (<code>65</code> threads); Stage 1 landed 5 upstream PRs to reach <code>v0.6.1</code> at <strong><code>537.3 ms</code></strong> PAM / <strong><code>839.4 MiB</code></strong> VSZ, and Stage 2's active-IR overlay on <code>v0.7.0</code> pushed unlock down to <strong><code>415.5 ms</code></strong> default PAM, <strong><code>325.0 ms</code></strong> 1-frame PAM, and <strong><code>324.0 ms</code></strong> warm CLI at <strong><code>269.7 MiB</code></strong> VSZ.
+              Every millisecond in a PAM authentication prompt feels twice as long because you're staring at a lock screen waiting for <code>sudo</code> to return. On my ASUS TUF Gaming F16 (<code>FX608JHR</code>, active-strobe IR camera <code>3277:0096</code> running <code>640×360 GREY @ 15.0 fps</code>), each frame is <code>66.7 ms</code> wide. Stock <code>GunduLabs/gaze v0.5.3</code> started at <strong><code>~830 ms</code></strong> and <strong><code>4.56 GiB</code></strong> VSZ (<code>65</code> threads); after 7 merged upstream PRs, the live <code>2027-01-01</code> <code>v0.7.0</code> 3-way on-hardware A/B measured stock <code>v0.7.0</code> at <strong><code>806.7 ms</code></strong> PAM (<code>539.3–2166.4 ms</code>, <code>1,037.6 MiB</code> VSZ), while Stage 2's active-IR overlay hit <strong><code>406.3 ms</code></strong> default 2-frame PAM (<strong><code>269.7 MiB</code></strong> VSZ) and <strong><code>327.1 ms</code></strong> 1-frame PAM (<strong><code>323.0 ms</code></strong> warm CLI, <strong><code>66.5–68.0 MB</code></strong> cgroup peak).
             </p>
 
-            <figure class="bench-figure" aria-label="gaze-turbo two-stage latency and daemon VSZ benchmarks">
+            <figure class="bench-figure" aria-label="gaze-turbo v0.7.0 3-way real PAM latency and daemon VSZ benchmarks">
               <div class="bench-group">
-                <p class="bench-kicker mono">Median unlock latency · ms (lower is better; ~296 ms cam floor)</p>
+                <p class="bench-kicker mono">Median real PAM unlock latency · ms (v0.7.0 sudo N=5; ~296 ms cam floor)</p>
                 <div class="bench-list">
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Stock v0.5.3 (before Stage 1 upstream PRs · 65 threads)</span>
+                      <span class="bench-label">Stock v0.5.3 (historical baseline · 65 threads)</span>
                       <span class="bench-val bench-val--bad mono">~830 ms</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 100%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Stock v0.6.1 PAM (after 5 upstream PRs · N=3; CLI 539.0 ms)</span>
-                      <span class="bench-val mono">537.3 ms</span>
+                      <span class="bench-label">Stock v0.7.0 PAM (2-pair 0.02 · floor 539.3 ms, mean 999.7 ms)</span>
+                      <span class="bench-val mono">806.7 ms</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 64.7%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--bad" style="--w: 97.2%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">gaze-turbo default 2-frame strobe PAM (v0.6.1 · N=3)</span>
-                      <span class="bench-val mono">415.5 ms</span>
+                      <span class="bench-label">gaze-turbo default 2-frame strobe PAM (CLI 468.0 ms)</span>
+                      <span class="bench-val mono">406.3 ms</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 50.1%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 49.0%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">gaze-turbo v0.7.0 1-frame warm CLI (N=10; v0.6.1 PAM 325.0 ms)</span>
-                      <span class="bench-val bench-val--good mono">324.0 ms</span>
+                      <span class="bench-label bench-label--strong">gaze-turbo --single-frame-strobe PAM (CLI 323.0 ms)</span>
+                      <span class="bench-val bench-val--good mono">327.1 ms</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 39.0%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 39.4%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -206,26 +206,26 @@
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label">Stock v0.6.1 (9 threads · 0 B swap)</span>
-                      <span class="bench-val mono">839.4 MiB</span>
+                      <span class="bench-label">Stock v0.7.0 (10 threads · 84.8 / 94.8 MB cgroup)</span>
+                      <span class="bench-val mono">1,037.6 MiB</span>
                     </div>
-                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 18.0%;"></div></div>
+                    <div class="bench-track"><div class="bench-fill bench-fill--mid" style="--w: 22.2%;"></div></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-row-head">
-                      <span class="bench-label bench-label--strong">v0.7.0 overlay (10 threads · 74.0 MB cgroup · 0 B swap)</span>
+                      <span class="bench-label bench-label--strong">v0.7.0 2-frame overlay (87.1 MB peak · 1-frame 285.7 MiB / 68.0 MB)</span>
                       <span class="bench-val bench-val--good mono">269.7 MiB</span>
                     </div>
                     <div class="bench-track"><div class="bench-fill bench-fill--good" style="--w: 5.8%;"></div></div>
                   </div>
                 </div>
               </div>
-              <figcaption class="mono">Separate scales per group · FX608JHR, USB 3277:0096 @ 15.0 fps. Warm CLI and Real PAM sudo runs labeled separately (v0.7.0 3-way PAM A/B pending).</figcaption>
+              <figcaption class="mono">Separate scales per group · FX608JHR, USB 3277:0096 @ 15.0 fps, power/control=on (2027-01-01 3-way A/B).</figcaption>
             </figure>
 
             <h2 id="baseline">1. Baseline &amp; Two-Stage Attribution</h2>
             <p>
-              Before touching any code, I separated software latency from camera physics. On <code>3277:0096</code> at <code>15.0 fps</code>, UVC stream startup plus capturing a single illuminated strobe frame sets a hard physical floor around <strong><code>~296 ms</code></strong>. Stage 1 removed cold ONNX sessions, redundant monochrome copies, and serialized D-Bus probing via 5 upstream PRs (<code>v0.5.3 → v0.6.1</code>: <code>~830 → 537.3 ms</code> PAM, <code>65 → 9</code> threads, <code>4.56 GiB → 839.4 MiB</code> VSZ, <code>149 MB → 0 B</code> swap). Stage 2 added active-IR strobe liveness, a <code>1.5%</code> clip margin, parallel lid+seat preflight, and <code>MALLOC_ARENA_MAX=2</code> in a 4-file (<code>+11 KiB</code>) overlay (<code>537.3 → 415.5 / 325.0 ms</code> PAM, <code>324.0 ms</code> warm CLI, <code>269.7 MiB</code> VSZ).
+              Before touching any code, I separated software latency from camera physics. On <code>3277:0096</code> at <code>15.0 fps</code>, UVC stream startup plus capturing a single illuminated strobe frame sets a hard physical floor around <strong><code>~296 ms</code></strong>. Stage 1 removed cold ONNX sessions, redundant monochrome copies, and serialized D-Bus probing via 5 upstream PRs (<code>v0.5.3 → v0.6.1</code>: <code>~830 → 537.3 ms</code> PAM, <code>65 → 9</code> threads, <code>4.56 GiB → 839.4 MiB</code> VSZ, <code>149 MB → 0 B</code> swap). Stage 2 added active-IR strobe liveness, a <code>1.5%</code> clip margin, parallel lid+seat preflight, and <code>MALLOC_ARENA_MAX=2</code> in a 4-file (<code>+11 KiB</code>) overlay. On <code>v0.7.0</code>, daemon-side <code>Claimed→Released</code> timings confirmed the same ordering across all 15 <code>sudo</code> runs: <code>784.0 ms</code> stock vs <code>382.9 ms</code> default 2-frame vs <code>302.6 ms</code> 1-frame.
             </p>
 
             <h2 id="upstream">2. Seven PRs Merged Upstream into <code>GunduLabs/gaze</code></h2>
@@ -282,15 +282,14 @@
               </table>
             </div>
 
-            <h2 id="v070">3. Active-IR Strobe Liveness &amp; Live <code>v0.7.0</code> Numbers</h2>
+            <h2 id="v070">3. Active-IR Strobe Liveness &amp; Live <code>v0.7.0</code> 3-Way A/B (2027-01-01)</h2>
             <p>
-              Rebased cleanly onto <code>GunduLabs/gaze v0.7.0</code> (<code>1,118</code> Rust tests passing, <code>0</code> advisories across <code>445</code> crates, stripped binary delta <code>+11,032 B</code> / <code>+0.07%</code>), the live FX608JHR overlay (<code>--single-frame-strobe</code>, <code>MALLOC_ARENA_MAX=2</code>, <code>XDG_CACHE_HOME=/var/cache/gaze</code>) measured:
+              Rebased cleanly onto <code>GunduLabs/gaze v0.7.0</code> (<code>1,118</code> Rust tests passing, <code>0</code> advisories across <code>445</code> crates including <code>zbus 6.12.0</code>, stripped binary delta <code>+11,032 B</code> / <code>+0.07%</code>), the live FX608JHR 3-way A/B (<code>USB power/control=on</code>, <code>N=10</code> warm CLI, <code>N=5</code> real <code>sudo</code> PAM) measured:
             </p>
             <ul>
-              <li><strong>Warm CLI (<code>N=10</code>):</strong> <code>10/10</code> pass · <code>min 323 ms</code> · <strong><code>p50 324.0 ms</code></strong> · <code>p95/max 1618 ms</code> · <code>mean 487.7 ms</code>.</li>
-              <li><strong>Cgroup memory (<code>current</code> / <code>peak</code>):</strong> <strong><code>74.0 MB</code> / <code>74.1 MB</code></strong> (down from <code>141.9 MB</code> pre-upgrade single-frame run).</li>
-              <li><strong>Daemon memory:</strong> <code>102.5 MiB</code> RSS · <strong><code>269.7 MiB</code> VSZ</strong> · <code>0 B</code> swap · <code>10</code> threads.</li>
-              <li><strong>Liveness sample:</strong> <code>mode=single-frame-strobe, strobe_confirmed=true, strobe_delta=70, sim=0.8151</code>.</li>
+              <li><strong>Stock <code>v0.7.0</code>:</strong> CLI <code>9/10</code> pass, <code>p50 537 ms</code> (<code>533–3651 ms</code>, 1 liveness timeout) · PAM <code>5/5</code>, <strong><code>p50 806.7 ms</code></strong> (<code>539.3–2166.4 ms</code>, mean <code>999.7 ms</code>) · <code>1,037.6 MiB</code> VSZ · <code>84.8 / 94.8 MB</code> cgroup peak · <code>103.9 MiB</code> RSS · <code>10</code> threads.</li>
+              <li><strong>Default 2-frame strobe (<code>MALLOC_ARENA_MAX=2</code>):</strong> CLI <code>10/10</code>, <code>p50 468.0 ms</code> (<code>401–806 ms</code>) · PAM <code>5/5</code>, <strong><code>p50 406.3 ms</code></strong> (<code>−50%</code> vs p50, <code>−25%</code> vs floor; <code>404.0–1350.2 ms</code>) · <strong><code>269.7 MiB</code> VSZ</strong> (<code>−74%</code>) · <code>84.9 / 87.1 MB</code> cgroup peak (<code>−8%</code>) · <code>mode=strobe-1pair, strobe_delta=44, sim=0.7349</code>.</li>
+              <li><strong><code>--single-frame-strobe</code>:</strong> CLI <code>10/10</code>, <strong><code>p50 323.0 ms</code></strong> (<code>321–327 ms</code>) · PAM <code>5/5</code>, <strong><code>p50 327.1 ms</code></strong> (<code>−59%</code> vs p50, <code>−39%</code> vs floor; <code>323.7–335.1 ms</code>) · <code>285.7 MiB</code> VSZ (<code>−72.5%</code>) · <strong><code>66.5 / 68.0 MB</code> cgroup peak</strong> (<code>−28%</code>) · <code>mode=single-frame-strobe, strobe_delta=47, sim=0.8080</code>.</li>
             </ul>
 
             <h2 id="security">4. Security Boundaries &amp; Honest Trade-Offs</h2>
